@@ -9,6 +9,7 @@ const sitemapLocations = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
 export async function assemblePortal(out, manifest) {
   await cp(path.join(root, 'shared/public'), out, { recursive: true });
   await cp(path.join(root, 'shared/portal.css'), path.join(out, 'portal.css'));
+  await cp(path.join(root, 'shared/context7.json'), path.join(out, 'context7.json'));
   const site = new URL(manifest.siteUrl);
   await cp(path.join(root, 'shared/verification', searchConsoleFile), path.join(out, searchConsoleFile));
   const attributes = analyticsAttributes(manifest.siteUrl, manifest.indexable, await catalogue());
