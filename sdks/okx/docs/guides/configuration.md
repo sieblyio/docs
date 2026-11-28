@@ -17,6 +17,14 @@ The SDK supports `market: 'GLOBAL'`, `'prod'` (the global default), `'OPENAPI_GL
 
 Set `market` to the region where your account is registered. The SDK selects the URLs for you. Products and endpoints vary by region; choosing another region does not change your account's eligibility. Use the same region for REST, subscriptions and WebSocket API commands.
 
+### Error 50119 "API key doesn't exist" {#error-50119}
+
+If public requests work but every private request fails with `50119`, the key usually belongs to a regional account (EEA or US) while the client is still using the global default. Keys only work in the region where they were created. Set `market` to that region on every REST and WebSocket client:
+
+```ts
+const client = new RestClient({ apiKey, apiSecret, apiPass, market: 'EEA' }); // or 'US'
+```
+
 ## Demo trading
 
 Set `demoTrading: true` on each REST and WebSocket client to opt into simulated trading. Use API keys created for OKX demo trading, not live keys. The SDK supplies the REST simulation header and selects demo WebSocket routes; do not add manual headers or endpoint URLs.
