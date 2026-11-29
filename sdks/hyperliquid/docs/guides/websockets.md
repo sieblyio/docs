@@ -34,7 +34,7 @@ Subscribe to `l2Book` to stream an order book for one coin. Save this example as
 
 <<< @/../examples/stream-l2book.ts
 
-Each `l2Book` message carries a full snapshot of up to 20 levels per side, not a diff, so replace your local book with `event.data.levels` on every message. `levels[0]` holds bids from best to worst and `levels[1]` holds asks from best to worst. Each level has `px` (price), `sz` (size) and `n` (number of orders) as strings. After a reconnect the client resubscribes and the next message is a fresh snapshot, so no extra recovery step is needed.
+The default `l2Book` subscription sends full snapshots of up to 20 levels per side. The separate faster `l2` feed can send diffs. Replace your local book with `event.data.levels` on every `l2Book` message. `levels[0]` holds bids from best to worst and `levels[1]` holds asks from best to worst. Each level has `px` (price) and `sz` (size) as strings, and `n` (number of orders) as a number. After a reconnect the client resubscribes and the next message is a fresh snapshot, so no extra recovery step is needed.
 
 Set `nSigFigs` (2 to 5) to aggregate price levels, for example `{ type: 'l2Book', coin: 'BTC', nSigFigs: 4 }`. `mantissa` (1, 2 or 5) is accepted only when `nSigFigs` is 5. For only the top of the book, subscribe to `bbo` instead. For a one-off read without a stream, use [`getOrderBook()`](/guides/market-data#l2-order-book).
 
