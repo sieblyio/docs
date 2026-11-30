@@ -64,6 +64,16 @@ Hyperliquid settles perpetual funding every hour, so the `funding` field from `g
 
 Use `BTC` for a native perpetual, `@107` for a native Spot identifier, or a `dex:COIN` name for a HIP-3 market. `getOrderBook`, `getCandles` and `getFundingHistory` can resolve readable Spot aliases through metadata. Other Info methods and stream subscriptions pass `coin` through unchanged.
 
+## HIP-3 perp DEXs {#hip-3}
+
+HIP-3 DEXs are builder-deployed perpetual exchanges that run beside the main perp DEX. `getPerpDexs` lists them, with `null` in the first slot for the main DEX. `getPerpAssetContexts` returns the markets and live contexts of one DEX when you pass its name as `dex`. Market names carry the DEX prefix, such as `xyz:XYZ100`.
+
+<<< @/../examples/hip3-dexs.ts
+
+Account reads are per DEX too. `getPerpAccountSummary` without `dex` answers for the main perp DEX only, so an account that trades on a HIP-3 DEX can look flat there. Ask each DEX by name, as the loop above does. Some DEXs currently list only delisted markets, so check `isDelisted` before you show them.
+
+[getPerpDexs reference](/api/classes/RestClient#getperpdexs) · [getPerpAssetContexts reference](/api/classes/RestClient#getperpassetcontexts) · [getPerpAccountSummary reference](/api/classes/RestClient#getperpaccountsummary)
+
 ## Asset IDs {#asset-ids}
 
 Orders, cancels and leverage updates identify a market by a numeric asset ID. Order methods in the SDK accept a readable name and resolve it for you. Call `resolveAsset` when you need the ID itself, for example to match `asset` fields in raw actions or logs.
