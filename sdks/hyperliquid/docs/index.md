@@ -9,7 +9,7 @@ import sdk from './.vitepress/generated.json';
 
 # Hyperliquid API SDK
 
-[`@siebly/hyperliquid-api`](https://www.npmjs.com/package/@siebly/hyperliquid-api) provides JavaScript and TypeScript clients for Hyperliquid market data, account queries, signed trading actions and WebSocket subscriptions.
+[`@siebly/hyperliquid-api`](https://www.npmjs.com/package/@siebly/hyperliquid-api) is a Hyperliquid JavaScript SDK for Node.js, with TypeScript types included, covering Hyperliquid market data, account queries, signed trading actions and WebSocket subscriptions.
 
 Start with a public price request, then add account access, orders or streaming updates as needed.
 
@@ -46,4 +46,4 @@ See [Clients](/clients) for setup and cleanup, or the [API reference](/reference
 
 [Error handling](/guides/errors) covers failed requests and rejected orders. [Production usage](/guides/production) covers retries, recovery and shutdown. Start with [Troubleshooting](/guides/troubleshooting) for a specific failure.
 
-For a longer walkthrough, see the [Hyperliquid JavaScript tutorial on Siebly.io](https://siebly.io/sdk/hyperliquid/javascript/tutorial).
+For an overview of the [Hyperliquid JavaScript SDK](https://siebly.io/sdk/hyperliquid/javascript) and a longer walkthrough, see the [Hyperliquid JavaScript tutorial on Siebly.io](https://siebly.io/sdk/hyperliquid/javascript/tutorial).
