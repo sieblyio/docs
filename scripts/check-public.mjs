@@ -2,12 +2,12 @@ import { readFile, readdir, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ids } from './context.mjs';
-import { searchConsoleFile } from '../shared/site-services.mjs';
+import { searchConsoleFile, indexNowFile, indexNowKey } from '../shared/site-services.mjs';
 import { checkStarter, environmentFiles } from './environments.mjs';
 
 export async function checkPublic(directory) {
   const entries = await readdir(directory, { recursive: true });
-  const allowedRoots = new Set([...ids, 'brand', 'index.html', '404.html', 'favicon.svg', 'portal.css', 'analytics.js', searchConsoleFile, 'robots.txt', 'llms.txt', 'sitemap.xml', 'build-manifest.json', 'context7.json', '.nojekyll']);
+  const allowedRoots = new Set([...ids, 'brand', 'index.html', '404.html', 'favicon.svg', 'portal.css', 'analytics.js', searchConsoleFile, indexNowFile, 'robots.txt', 'llms.txt', 'sitemap.xml', 'build-manifest.json', 'context7.json', '.nojekyll']);
   const allowedExtensions = new Set(['.html', '.js', '.css', '.json', '.xml', '.txt', '.svg', '.png', '.jpg', '.webp', '.woff', '.woff2', '.ico']);
   const privateDirectories = new Set(['node_modules', 'scripts', 'sdks', 'shared', 'compatibility', 'results', 'verification', 'tmp', 'src']);
   const allowedJson = new Set(['build-manifest.json', 'context7.json', ...ids.map((id) => `${id}/hashmap.json`)]);
@@ -39,6 +39,7 @@ export async function checkPublic(directory) {
     if (!manifest.releases?.[id] || manifest.releases[id].version !== manifest.sdks[id]?.version) throw new Error(`Missing matching release provenance: ${id}`);
   }
   if (!entries.includes('.nojekyll')) throw new Error('Missing .nojekyll');
+  if (entries.includes(indexNowFile) && (await readFile(path.join(directory, indexNowFile), 'utf8')).trim() !== indexNowKey) throw new Error('Incorrect IndexNow key file.');
   console.log(`Verified ${files} generated public files; no authored Markdown, private builder, logs or local paths.`);
   return { files };
 }

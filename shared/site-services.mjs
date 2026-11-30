@@ -1,4 +1,6 @@
 export const searchConsoleFile = 'google0fafc2e8f296be03.html';
+export const indexNowKey = 'ec8e6109313ceaf412c782a3ef9d5eb2';
+export const indexNowFile = `${indexNowKey}.txt`;
 
 export function analyticsAttributes(siteUrl, indexable, catalogue = []) {
   if (!indexable) return undefined;
