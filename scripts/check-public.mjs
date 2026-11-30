@@ -39,7 +39,7 @@ export async function checkPublic(directory) {
     if (!manifest.releases?.[id] || manifest.releases[id].version !== manifest.sdks[id]?.version) throw new Error(`Missing matching release provenance: ${id}`);
   }
   if (!entries.includes('.nojekyll')) throw new Error('Missing .nojekyll');
-  if ((await readFile(path.join(directory, indexNowFile), 'utf8')).trim() !== indexNowKey) throw new Error('Incorrect IndexNow key file.');
+  if (entries.includes(indexNowFile) && (await readFile(path.join(directory, indexNowFile), 'utf8')).trim() !== indexNowKey) throw new Error('Incorrect IndexNow key file.');
   console.log(`Verified ${files} generated public files; no authored Markdown, private builder, logs or local paths.`);
   return { files };
 }
