@@ -5,7 +5,7 @@
   if (window.sieblyDocsAnalytics) return;
 
   const sdks = JSON.parse(settings.sdkCatalogue || '[]');
-  const events = Object.freeze({ copy: 'content_copy', select: 'content_select', navigate: 'navigation_click', search: 'docs_search', notFound: 'page_not_found' });
+  const events = Object.freeze({ copy: 'content_copy', select: 'content_select', navigate: 'navigation_click', search: 'docs_search', notFound: 'page_not_found', chatOpen: 'context7_widget_open', chatAsk: 'context7_widget_ask' });
   const parameterKeys = new Set(['content_group', 'page_location', 'page_path', 'page_family', 'exchange', 'section_id', 'content_id', 'content_type', 'copy_result', 'selection_type', 'option_id', 'destination_type', 'destination_host', 'destination_path', 'destination_id', 'search_result', 'search_result_count', 'search_result_position']);
   const copyTimers = new WeakMap();
   let current;
@@ -219,8 +219,23 @@
     }
     send(events.copy, { ...parameters, copy_result: succeeded ? 'success' : 'failure' }, context);
   }
+  const widgetEnabled = settings.context7Widget === 'true';
+  // The official widget has no callbacks or DOM events. Its shadow root is
+  // closed, so clicks retarget to the #context7-widget host. Count a press
+  // on the floating button only, not clicks inside the open panel.
+  function isContext7ButtonClick(event) {
+    const size = 56, inset = 20;
+    const x = event.clientX, y = event.clientY;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return false;
+    return x >= window.innerWidth - inset - size && x <= window.innerWidth - inset
+      && y >= window.innerHeight - inset - size && y <= window.innerHeight - inset;
+  }
   function click(event) {
     if (!(event.target instanceof Element)) return;
+    if (widgetEnabled && event.type === 'click' && event.target.id === 'context7-widget') {
+      if (isContext7ButtonClick(event)) send(events.chatOpen, { section_id: 'context7_widget' });
+      return;
+    }
     const button = event.target.closest('.vp-doc div[class*="language-"] > button.copy');
     if (button && event.type === 'click') {
       // The default VitePress handler does not expose its clipboard promise.
@@ -248,6 +263,21 @@
   script.src = `https://www.googletagmanager.com/gtag/js?id=${settings.measurementId}`;
   document.head.appendChild(script);
 
+  if (widgetEnabled && typeof window.fetch === 'function') {
+    const originalFetch = window.fetch;
+    window.fetch = function (...args) {
+      try {
+        const request = args[0];
+        const url = typeof request === 'string' ? request : request && request.url;
+        const method = String(args[1]?.method || request?.method || 'GET').toUpperCase();
+        const parsed = typeof url === 'string' ? new URL(url, location.href) : null;
+        if (method === 'POST' && parsed && parsed.hostname === 'context7.com' && parsed.pathname === '/api/v2/widget/chat') {
+          send(events.chatAsk, { section_id: 'context7_widget' });
+        }
+      } catch { /* Analytics must not interrupt the visitor's action. */ }
+      return originalFetch.apply(this, args);
+    };
+  }
   document.addEventListener('click', click, true);
   document.addEventListener('auxclick', click, true);
   document.addEventListener('change', (event) => {

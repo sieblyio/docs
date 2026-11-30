@@ -2,7 +2,7 @@ import path from 'node:path';
 import { testingNavigation } from './testing-navigation.mjs';
 import { coinbaseSidebar } from './coinbase-sidebar.mjs';
 import { sourceCommentMarkup } from './markdown.mjs';
-import { analyticsAttributes } from './site-services.mjs';
+import { analyticsAttributes, context7WidgetAttributes } from './site-services.mjs';
 import { docsStartupHtml, relativePageImports } from './page-modules.mjs';
 
 export default function siteConfig(data, docs) {
@@ -10,6 +10,7 @@ export default function siteConfig(data, docs) {
   const sdkId = catalogue.find((entry) => entry.packageName === sdk.packageName).id;
   const site = new URL(siteUrl);
   const analytics = analyticsAttributes(originUrl, indexable, catalogue);
+  const widget = context7WidgetAttributes();
   const groups = [
     { text: 'Getting started', items: [
       { text: 'Introduction', link: '/' }, { text: 'Quickstart', link: '/getting-started' }, { text: 'Clients', link: '/clients' },
@@ -66,6 +67,7 @@ export default function siteConfig(data, docs) {
       .map((item) => ({ ...item, url: new URL(item.url.replace(/^\//, ''), site).href })) } : undefined,
     head: [
       ...(analytics ? [['script', analytics]] : []),
+      ...(widget ? [['script', widget]] : []),
       ['link', { rel: 'icon', type: 'image/svg+xml', href: `${site.pathname}favicon.svg` }],
       ['meta', { name: 'robots', content: indexable ? 'index,follow' : 'noindex,nofollow' }],
       ['meta', { name: 'theme-color', content: '#ffffff', media: '(prefers-color-scheme: light)' }],
