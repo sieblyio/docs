@@ -122,6 +122,8 @@ npm run check:public
 
 After a successful GitHub Pages deployment, the `search` job indexes the pages in the deployed sitemap that fall outside `/api/`. It converts the rendered article to Markdown so included examples match the page. Search results carry the GitHub Pages URL in `item.metadata.source_url`. The job skips unchanged documents and removes retired guides that it previously uploaded.
 
+The `indexnow` job then waits until that published revision is live and submits documentation URLs to [IndexNow](https://www.indexnow.org/) so Bing can pick them up quickly. The build snapshots the live sitemap first, and the job submits new URLs plus any whose lastmod changed. The combined sitemap does not currently include lastmod, so the job falls back to the built sitemap, capped at 10,000 URLs, and skips the request if the list is empty. The ownership key is a public file at the docs root; IndexNow fetches it to verify the ping. A failed IndexNow request is logged and does not fail the deployment.
+
 The main-only `github-pages` environment supplies the `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_SEARCH_INSTANCE` variables and the `CLOUDFLARE_AI_SEARCH_TOKEN` secret with AI Search Edit permission. If an indexing step fails, rerun the failed job while its revision is still deployed.
 
 Set **Settings > Pages > Source** to **GitHub Actions** and allow deployments from `main` in the `github-pages` environment.
