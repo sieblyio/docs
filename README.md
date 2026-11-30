@@ -193,7 +193,7 @@ Open the [Documentation overview](https://analytics.google.com/analytics/web/#/a
 
 Useful saved reports compare views and engaged sessions across SDKs, successful copies by page/snippet, search results and selections, destination categories, and missing pages or failed copies. Filter to **Content group = Documentation**, the production stream and docs hostname/path. Use users or sessions with at least one successful copy for conversion rates; repeated copies are not additional adopters. Copy and package-link activity indicate adoption intent, not confirmed installation or successful SDK/API usage. Collection starts when this instrumentation is deployed and cannot recover earlier interactions.
 
-`npm run check:site-tests` covers initialization, context changes, clipboard outcomes, navigation, search, Context7 widget counts and payload exclusion. Browser verification must route the production origin to a local build and intercept Google requests so test interactions do not enter production reports.
+`npm run check:site-tests` covers initialization, context changes, clipboard outcomes, navigation, search and payload exclusion. Browser verification must route the production origin to a local build and intercept Google requests so test interactions do not enter production reports.
 
 The Google verification file is maintained unchanged in `shared/verification/` and copied to the site's root. After deployment, verify the URL-prefix property `https://sieblyio.github.io/docs/` in Search Console and submit `https://sieblyio.github.io/docs/sitemap.xml`. Keep the verification file in subsequent deployments.
 

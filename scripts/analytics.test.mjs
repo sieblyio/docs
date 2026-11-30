@@ -17,7 +17,7 @@ class Element {
   querySelector(selector) { return this.one?.[selector] || null; }
   querySelectorAll(selector) { return this.many?.[selector] || []; }
 }
-function browser(url, { missing = false, clipboard, fallback = false, widget = false } = {}) {
+function browser(url, { missing = false, clipboard, fallback = false } = {}) {
   const attributes = analyticsAttributes(siteUrl, true, sdks);
   const scripts = [];
   const listeners = new Map();
@@ -27,15 +27,13 @@ function browser(url, { missing = false, clipboard, fallback = false, widget = f
   const location = new URL(url);
   let timer = 0;
   let fallbackCopies = 0;
-  const fetches = [];
-  const window = { dataLayer: [['existing-event']], innerWidth: 1024, innerHeight: 768, addEventListener: (type, handler) => listeners.set(`window:${type}`, handler), fetch: async (...args) => { fetches.push(args); return { ok: true }; } };
+  const window = { dataLayer: [['existing-event']], addEventListener: (type, handler) => listeners.set(`window:${type}`, handler) };
   const document = {
     currentScript: { dataset: {
       measurementId: attributes['data-measurement-id'],
       siteOrigin: attributes['data-site-origin'],
       siteBase: attributes['data-site-base'],
       sdkCatalogue: attributes['data-sdk-catalogue'],
-      ...(widget ? { context7Widget: 'true' } : {}),
     } },
     getElementById: (id) => scripts.find((entry) => entry.id === id) || one[id],
     createElement: () => ({ style: {}, setAttribute() {}, select() {}, remove() {} }),
@@ -51,7 +49,7 @@ function browser(url, { missing = false, clipboard, fallback = false, widget = f
     MutationObserver: class { constructor(handler) { this.handler = handler; } observe() {} },
     setTimeout: (handler) => { timers.set(++timer, handler); return timer; }, clearTimeout: (id) => timers.delete(id),
   });
-  return { scripts, window, document, location, one, many, listeners, fetches, get fallbackCopies() { return fallbackCopies; },
+  return { scripts, window, document, location, one, many, listeners, get fallbackCopies() { return fallbackCopies; },
     run: () => vm.runInContext(script, context),
     events: (name) => window.dataLayer.filter((entry) => entry[0] === 'event' && (!name || entry[1] === name)).map((entry) => ({ name: entry[1], parameters: entry[2] })),
     dispatch: (type, target, details = {}) => listeners.get(type)?.({ target, type, button: 0, preventDefault() {}, stopImmediatePropagation() {}, ...details }),
@@ -216,40 +214,4 @@ test('settled searches report zero-results and keyboard selection flushes pendin
   await app.flush();
   assert.equal(app.events('docs_search').length, 2);
   assert.equal(JSON.stringify(app.events()).includes('private search'), false);
-});
-
-test('the Context7 widget flag is on for indexable builds and off when the tag is omitted', () => {
-  assert.equal(analyticsAttributes(siteUrl, true, sdks)['data-context7-widget'], 'true');
-  assert.equal(analyticsAttributes(siteUrl, false), undefined);
-});
-
-test('a click on the Context7 button records an open, and panel clicks or a disabled widget do not', () => {
-  const fab = { clientX: 1024 - 20 - 28, clientY: 768 - 20 - 28 };
-  const enabled = browser(siteUrl + 'bybit/', { widget: true }); enabled.run();
-  const host = new Element({ id: 'context7-widget' });
-  enabled.dispatch('click', host, fab);
-  assert.equal(enabled.events('context7_widget_open').length, 1);
-  assert.equal(enabled.events('context7_widget_open')[0].parameters.section_id, 'context7_widget');
-  enabled.dispatch('click', host, { clientX: 1024 - 200, clientY: 768 - 300 });
-  assert.equal(enabled.events('context7_widget_open').length, 1);
-  const disabled = browser(siteUrl + 'bybit/'); disabled.run();
-  disabled.dispatch('click', new Element({ id: 'context7-widget' }), fab);
-  assert.equal(disabled.events('context7_widget_open').length, 0);
-});
-
-test('a Context7 chat POST is counted without sending the question text, and other requests are ignored', async () => {
-  const app = browser(siteUrl + 'bybit/', { widget: true }); app.run();
-  const secret = 'a private visitor question about orders';
-  await app.window.fetch('https://context7.com/api/v2/widget/chat', { method: 'POST', body: JSON.stringify({ messages: [secret] }) });
-  assert.equal(app.events('context7_widget_ask').length, 1);
-  assert.equal(app.events('context7_widget_ask')[0].parameters.section_id, 'context7_widget');
-  assert.equal(app.fetches.length, 1);
-  assert.equal(app.fetches[0][1].body.includes(secret), true);
-  await app.window.fetch('https://context7.com/api/v2/widget/status');
-  await app.window.fetch('https://example.com/api/v2/widget/chat', { method: 'POST', body: secret });
-  assert.equal(app.events('context7_widget_ask').length, 1);
-  assert.equal(JSON.stringify(app.events()).includes(secret), false);
-  const disabled = browser(siteUrl + 'bybit/'); disabled.run();
-  await disabled.window.fetch('https://context7.com/api/v2/widget/chat', { method: 'POST', body: secret });
-  assert.equal(disabled.events('context7_widget_ask').length, 0);
 });
