@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 
 const publisher = 'sieblyio/docs';
 const prefix = 'siebly-docs__';
+const submitted = new Set(['queued', 'running', 'completed']);
 
 export async function sync(bundle, items) {
   const remote = await items.list();
@@ -22,7 +23,8 @@ export async function sync(bundle, items) {
   let changed = 0;
   for (const [key, page] of desired) {
     const old = existing.get(key);
-    if (old?.status === 'completed' && !old.next_action && old.metadata?.content_digest === page.digest && old.metadata?.source_url === page.url) continue;
+    // A matching item that is still queued or running is already on its way. Uploading it again would restart its indexing.
+    if (submitted.has(old?.status) && old.next_action !== 'DELETE' && old.metadata?.content_digest === page.digest && old.metadata?.source_url === page.url) continue;
     const form = new FormData();
     form.set('file', new Blob([page.text], { type: 'text/markdown' }), key);
     form.set('metadata', JSON.stringify({ publisher, source_url: page.url, content_digest: page.digest }));
@@ -40,7 +42,12 @@ export async function sync(bundle, items) {
           item.metadata?.content_digest !== page.digest || item.metadata?.source_url !== page.url) pending.push(key);
     }
     if (!pending.length) break;
-    if (Date.now() >= deadline) throw new Error('Still waiting for ' + pending.length + ' documents, including ' + pending[0]);
+    if (Date.now() >= deadline) {
+      // Indexing continues on Cloudflare after the job ends, so a slow queue should not fail the deploy.
+      // Retired pages stay until a later run sees every page indexed.
+      console.log('::warning::AI Search is still indexing ' + pending.length + ' documents, including ' + pending[0] + '. Uploaded ' + changed + ' and left removals for the next run.');
+      return;
+    }
     console.log('Waiting for ' + pending.length + ' indexed documents.');
     await delay(10_000);
   }
