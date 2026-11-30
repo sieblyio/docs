@@ -10,7 +10,7 @@ export const context7Widget = {
   // Brand colour from --siebly-blue-dark (hsl(217 91% 60%)).
   color: '#3c83f6',
   placeholder: 'Ask about the Siebly SDKs...',
-  welcomeMessage: 'Hi. Ask me about the Siebly SDKs, including guides, examples and API details.',
+  welcomeMessage: "Hi. Ask me about the Siebly SDKs, including guides, examples and API details, or how to get the most out of exchange APIs and WebSockets for what you're building.",
 };
 
 export function context7WidgetAttributes() {
