@@ -38,7 +38,7 @@ The Binance API is the same REST and WebSocket interface in every language. This
 
 ### Why not build your own Binance client? {#why-not-diy}
 
-A basic signed request is easy to write. The work is everything after it: timestamp and recvWindow errors, key types (HMAC, RSA and Ed25519), WebSocket disconnects and resubscribes, listen key and user data stream upkeep, rate limits, and keeping up when Binance changes an endpoint. That work never really finishes, and it's the part most hand-rolled clients get wrong in production.
+A basic signed request is easy to write. The work is everything after it: timestamp and recvWindow errors, key types (HMAC, RSA and Ed25519), WebSocket disconnects and resubscribes, listen key and user data stream upkeep, rate limits, and keeping up when Binance changes an endpoint. That work never really finishes, and it becomes a real maintenance burden over time, especially at scale when a platform runs several exchange integrations in production. Lean on ours instead, and spend your time on what matters.
 
 If you build with AI coding agents, the same applies to your usage limits. Every hour or token spent rebuilding, debugging and maintaining exchange connectivity is one not spent on your actual product. Point your agent at this SDK and it can get straight to your trading logic.
 
