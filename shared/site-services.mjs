@@ -23,6 +23,7 @@ export function context7WidgetAttributes() {
     'data-color': context7Widget.color,
     'data-placeholder': context7Widget.placeholder,
     'data-welcome-message': context7Widget.welcomeMessage,
+    'data-width': '640',
   };
 }
 
