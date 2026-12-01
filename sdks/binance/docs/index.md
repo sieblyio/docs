@@ -42,7 +42,7 @@ A basic signed request is easy to write. The work is everything after it: timest
 
 If you build with AI coding agents, the same applies to your usage limits. Every hour or token spent rebuilding, debugging and maintaining exchange connectivity is one not spent on your actual product. Point your agent at this SDK and it can get straight to your trading logic.
 
-The common concerns, answered:
+Frequently raised questions:
 
 - **Dependencies:** a small, well known set (`ws`, `axios`, `isomorphic-ws` and `nanoid`), each pinned to an exact version, so an install never pulls in an untested update.
 - **Track record:** maintained since 2017 and used heavily in production, with test suites that run against the live REST and WebSocket APIs.
