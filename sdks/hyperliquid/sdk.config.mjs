@@ -7,6 +7,7 @@ export default {
   clients: ['RestClient', 'WebsocketClient', 'WebsocketAPIClient'],
   exampleDependencies: ['ethers'],
   guides: [
+    { text: 'API key and API wallet', link: '/guides/api-key' },
     { text: 'Order management', link: '/guides/orders' },
     { text: 'Account updates (WebSocket)', link: '/guides/private-streams' },
     { text: 'WebSocket API requests', link: '/guides/websocket-api' },

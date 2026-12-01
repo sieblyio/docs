@@ -1,9 +1,9 @@
 ---
-title: Hyperliquid SDK authentication and account addresses
-description: Query Hyperliquid accounts by address, find the Hyperliquid equivalent of an API key, and configure private keys, API wallets, vaults or custom signers for signed actions.
+title: "Hyperliquid API wallets and signatures with the SDK"
+description: "Authenticate to the Hyperliquid API with the SDK. Use an API wallet (agent wallet) and account address in place of an API key, and let the SDK sign exchange actions."
 ---
 
-# Account access and balances {#authentication}
+# Hyperliquid API wallets and signatures with the SDK {#authentication}
 
 Public market data and account queries do not require a signature. Exchange actions, such as placing or cancelling an order, require a private key or signer.
 
@@ -39,6 +39,8 @@ Hyperliquid does not issue an API key and secret pair. The equivalent is an API 
 The API wallet only signs. Account data belongs to the main account, so always set `accountAddress`. Without it, account methods throw `The signer is not a Hyperliquid account on this network. Set accountAddress when using an API wallet.` A key that is not approved for the account is rejected with `User or API Wallet 0x... does not exist.` (see [common rejection messages](/guides/errors)).
 
 Use a separate API wallet for each trading process, because Hyperliquid tracks nonces per signer. After an API wallet is replaced or expires, generate a new one instead of reusing the old address.
+
+The [API key and API wallet guide](/guides/api-key) walks through creating and approving an API wallet, then checking it with the SDK on Mainnet or Testnet.
 
 ## API wallets and vaults
 

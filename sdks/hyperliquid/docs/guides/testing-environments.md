@@ -1,9 +1,11 @@
 ---
-title: "Hyperliquid Testnet"
-description: "Choose supported Hyperliquid testing services, configure clients and understand their limitations."
+title: "Hyperliquid Testnet with the SDK"
+description: "Use Hyperliquid Testnet with the SDK. Point REST and WebSocket clients at Testnet, approve a Testnet API wallet and understand how Testnet differs from Mainnet."
 ---
 
-# Testnet {#testing-environments}
+# Hyperliquid Testnet with the SDK {#testing-environments}
+
+Hyperliquid Testnet runs the same REST and WebSocket API as Mainnet, with separate balances and API wallet approvals. In the SDK, one option switches every client to Testnet.
 
 ## Available environments
 

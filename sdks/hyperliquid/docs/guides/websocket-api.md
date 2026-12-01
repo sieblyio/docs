@@ -1,9 +1,9 @@
 ---
-title: "Hyperliquid WebSocket API requests"
-description: "Use awaitable Hyperliquid WebSocket API operations and distinguish requests from streaming subscriptions."
+title: "Hyperliquid WebSocket API in the SDK"
+description: "Use the Hyperliquid WebSocket API in the SDK for awaitable request-response calls over a socket. This is separate from WebSocket streaming subscriptions."
 ---
 
-# WebSocket API requests
+# Hyperliquid WebSocket API in the SDK {#websocket-api-requests}
 
 `WebsocketAPIClient` extends `RestClient` and sends the same methods through Hyperliquid's WebSocket POST protocol. Public queries do not require a signer; exchange actions still require the [appropriate signer](/guides/authentication).
 

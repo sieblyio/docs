@@ -1,9 +1,9 @@
 ---
-title: Hyperliquid SDK production usage
-description: Configure request timeouts, handle uncertain order outcomes, recover WebSocket subscriptions and shut down Hyperliquid SDK clients cleanly.
+title: "Hyperliquid API SDK in production"
+description: "Run the Hyperliquid API SDK in production: request timeouts, uncertain order outcomes, WebSocket recovery and clean shutdown."
 ---
 
-# Production usage
+# Hyperliquid API SDK in production {#production-usage}
 
 | Concern | SDK behavior | Application responsibility |
 | --- | --- | --- |

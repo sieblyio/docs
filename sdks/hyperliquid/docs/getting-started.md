@@ -1,9 +1,9 @@
 ---
-title: Hyperliquid Node.js quickstart with JavaScript
-description: Install @siebly/hyperliquid-api and make your first REST request in Node.js. Read the BTC mid price with plain JavaScript, without a wallet, private key or TypeScript compiler.
+title: "Hyperliquid API SDK quickstart in JavaScript"
+description: "Call the Hyperliquid API from the JavaScript SDK in Node.js with one REST request. Read the BTC mid price in plain JavaScript, with no wallet, private key or TypeScript compiler."
 ---
 
-# Node.js quickstart with JavaScript
+# Hyperliquid API SDK quickstart in JavaScript {#node-js-quickstart-with-javascript}
 
 Install [`@siebly/hyperliquid-api`](https://www.npmjs.com/package/@siebly/hyperliquid-api) and retrieve the BTC mid price with one REST request in Node.js. The example is plain JavaScript and needs no TypeScript compiler, wallet or private key.
 

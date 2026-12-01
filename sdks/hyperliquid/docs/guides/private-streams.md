@@ -1,9 +1,9 @@
 ---
-title: Subscribe to Hyperliquid account order updates
-description: Receive account order changes and fills with WebsocketClient on Mainnet or Testnet.
+title: "Hyperliquid account updates in the SDK"
+description: "Receive Hyperliquid account order updates and fills over WebSocket with the SDK, on Mainnet or Testnet. No private key or signature required."
 ---
 
-# Subscribe to account order updates
+# Hyperliquid account updates in the SDK {#subscribe-to-account-order-updates}
 
 Use `WebsocketClient` to receive `orderUpdates` and `userFills` for a Hyperliquid account. These subscriptions work on Mainnet and Testnet, use the managed account address and do not require a private key or signature.
 

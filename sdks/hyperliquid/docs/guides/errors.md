@@ -1,9 +1,9 @@
 ---
-title: Hyperliquid SDK error handling
-description: Handle Hyperliquid HTTP and WebSocket errors, inspect status and response fields, and check individual order results.
+title: "Hyperliquid API errors in the SDK"
+description: "Handle Hyperliquid API errors in the SDK: HTTP and WebSocket failures, status and response fields, and individual order results."
 ---
 
-# Error handling
+# Hyperliquid API errors in the SDK {#error-handling}
 
 Handle rejected request promises with `try` / `catch`. Streaming clients also report failures through the `exception` event.
 

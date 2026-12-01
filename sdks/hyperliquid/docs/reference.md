@@ -1,9 +1,9 @@
 ---
-title: Hyperliquid SDK API reference
-description: Browse the public clients, request parameters, response types and WebSocket events exported by @siebly/hyperliquid-api.
+title: "Hyperliquid API SDK reference"
+description: "Reference for the Hyperliquid API SDK: client methods, parameters, response types and WebSocket events, in JavaScript and TypeScript."
 ---
 
-# API reference
+# Hyperliquid API SDK reference {#api-reference}
 
 Client methods, parameters and response types exported by [`@siebly/hyperliquid-api`](https://www.npmjs.com/package/@siebly/hyperliquid-api). The same API works in JavaScript and TypeScript.
 

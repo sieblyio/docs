@@ -1,9 +1,9 @@
 ---
-title: "Hyperliquid order management"
-description: Submit and cancel a post-only BTC perpetual order through REST, and follow order updates and fills over WebSocket.
+title: "Hyperliquid API orders with the SDK"
+description: "Place and cancel a post-only BTC perpetual order through the Hyperliquid API with the SDK, on Testnet by default, and follow order updates and fills over WebSocket."
 ---
 
-# Order management {#place-and-cancel-a-testnet-order}
+# Hyperliquid API orders with the SDK {#place-and-cancel-a-testnet-order}
 
 Place a BTC perpetual limit order with `RestClient` and cancel any remaining quantity. Run the account stream alongside these REST commands to follow order updates and fills.
 

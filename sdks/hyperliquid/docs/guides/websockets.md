@@ -1,9 +1,9 @@
 ---
-title: Hyperliquid WebSocket subscriptions in Node.js
-description: Stream Hyperliquid prices and l2Book order books with WebsocketClient, handle events and close connections cleanly. Compare streaming subscriptions with awaitable WebSocket API requests.
+title: "Hyperliquid WebSocket streams in the SDK"
+description: "Subscribe to Hyperliquid WebSocket streams in the SDK for live mid prices and l2Book order books. Reconnects and resubscribes are handled by the SDK. JavaScript examples."
 ---
 
-# Public streams (WebSocket) {#websocket-subscriptions}
+# Hyperliquid WebSocket streams in the SDK {#websocket-subscriptions}
 
 The SDK provides two WebSocket clients. Use `WebsocketClient` to subscribe to updates, or `WebsocketAPIClient` to await individual request responses.
 
