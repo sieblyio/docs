@@ -36,6 +36,8 @@ The Binance API is the same REST and WebSocket interface in every language. This
 - The same client works in Node.js, Bun, Deno, Cloudflare Workers, and browser apps.
 - Signing, reconnects and rate-limit headers are handled by the SDK.
 
+If you build with AI coding agents, starting from a proven SDK also saves time and tokens. The SDK has been maintained since 2017 and is used heavily in production, so signing, reconnect and resubscribe logic, and the edge cases in between, are already solved. Your agent can spend its effort on your trading logic instead of rebuilding, debugging and maintaining exchange connectivity from scratch.
+
 The [quickstart](/getting-started) is a public price request in plain JavaScript. No API key is required.
 
 ## Next steps
