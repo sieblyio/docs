@@ -1,9 +1,9 @@
 ---
-title: "Binance SDK troubleshooting"
-description: "Diagnose Binance installation, authentication, response and WebSocket problems."
+title: "Binance API SDK troubleshooting"
+description: "Fix common Binance API SDK problems: invalid keys or signatures, timestamp errors, HTTP 429 rate limits, and WebSocket feeds that stay quiet."
 ---
 
-# Troubleshooting
+# Binance API SDK troubleshooting
 
 ## Common symptoms
 

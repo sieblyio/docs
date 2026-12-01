@@ -1,11 +1,11 @@
 ---
-title: "Binance WebSocket subscriptions"
-description: "Subscribe to Binance ticker updates, handle connection events and close the client."
+title: "Binance WebSocket streams in the SDK"
+description: "Subscribe to Binance WebSocket streams in the SDK for live tickers, depth and trades. Reconnects are handled by the SDK. JavaScript examples."
 ---
 
-# Public streams (WebSocket) {#websocket-subscriptions}
+# Binance WebSocket streams in the SDK {#websocket-subscriptions}
 
-Subscribe to BTCUSDT Spot ticker updates. This public stream requires no API key.
+Subscribe to BTCUSDT Spot ticker updates. This public stream requires no API key. For request-response calls over a socket, such as placing an order, use the [WebSocket API](/guides/websocket-api) instead.
 
 ## Subscribe to a ticker
 

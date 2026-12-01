@@ -1,9 +1,9 @@
 ---
-title: "Binance market data with JavaScript"
-description: "Read Binance Spot prices and order-book snapshots with binance."
+title: "Binance API market data with the SDK"
+description: "Read Binance API market data with the SDK over REST: tickers, order books and klines. Public endpoints, no API key required. JavaScript examples."
 ---
 
-# Public market data (REST) {#market-data}
+# Binance API market data with the SDK {#market-data}
 
 Public prices and order books do not require API keys. These examples use BTCUSDT in the Spot market.
 
@@ -24,6 +24,12 @@ Each bid and ask contains a price and quantity as decimal strings. The example p
 If JavaScript numbers suit your application, the SDK can convert known numeric strings with `beautifyResponses: true`; see [response formatting](/guides/configuration#preserve-decimal-precision). The raw values above remain useful for exact decimal arithmetic.
 
 For a live order book, combine this snapshot with [WebSocket depth updates](/guides/websockets) using Binance's update-ID rules.
+
+## Read klines (candlesticks) {#klines}
+
+<<< @/../examples/klines.ts
+
+`getKlines()` returns an array of candlesticks for the symbol and interval. Each row is an array; index 0 is the open time in milliseconds and index 4 is the close price as a string. No API key is required.
 
 ## Choose the correct instrument
 

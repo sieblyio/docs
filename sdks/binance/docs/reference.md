@@ -1,9 +1,9 @@
 ---
-title: "Binance SDK API reference"
-description: "Public client methods, parameters and response types for binance."
+title: "Binance API SDK reference"
+description: "Reference for the Binance API SDK: client methods, parameters and response types for Spot, futures and WebSockets, in JavaScript and TypeScript."
 ---
 
-# API reference
+# Binance API SDK reference
 
 Client methods, parameters and response types exported by [`binance`](https://www.npmjs.com/package/binance). The same API works in JavaScript and TypeScript.
 

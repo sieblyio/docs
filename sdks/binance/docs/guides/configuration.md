@@ -1,9 +1,9 @@
 ---
-title: "Binance SDK configuration"
-description: "Select Binance environments and configure request timeouts and client options."
+title: "Binance API SDK configuration"
+description: "Configure the Binance API SDK: production, Testnet or demo, timeouts, recvWindow, and response formatting."
 ---
 
-# Configuration
+# Binance API SDK configuration
 
 For HTTP, HTTPS or SOCKS routing in Node.js, see [Use a proxy](/guides/proxies).
 

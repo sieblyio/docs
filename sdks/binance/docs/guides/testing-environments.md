@@ -1,9 +1,9 @@
 ---
-title: "Binance Spot Testnet and demo trading"
-description: "Choose supported Binance testing services, configure clients and understand their limitations."
+title: "Binance Testnet and demo trading with the SDK"
+description: "Use Binance Testnet and demo (paper) trading with the SDK, for Spot and futures. Create Testnet API keys and point the SDK at the right environment."
 ---
 
-# Spot Testnet and demo trading {#testing-environments}
+# Binance Testnet and demo trading with the SDK {#testing-environments}
 
 ## Available environments
 
@@ -25,6 +25,12 @@ Create API credentials in [Binance Demo Trading](https://developers.binance.com/
 <<< @/../examples/demo-clients.ts
 
 This example constructs Spot clients without sending requests. For Futures, choose `USDMClient` or `CoinMClient` and the corresponding WebSocket market. Keep demo credentials separate from production and Spot Testnet credentials.
+
+## Futures Testnet and futures demo {#futures-testnet}
+
+Binance's futures documentation calls its demo host a testnet. In the SDK, use `demoTrading: true` on `USDMClient` or `CoinMClient` (and the matching WebSocket clients) with futures demo credentials. Leave `testnet` false or omitted for those clients; the two flags select different environments. Spot Testnet credentials will not work here.
+
+Create a futures demo key in [Binance Demo Trading](https://developers.binance.com/en/docs/products/spot/demo-mode/general-info), then follow the [Futures API guide](/guides/futures-api) and the [USD-M order walkthrough](/guides/usdm-orders).
 
 ## Coverage and limitations
 
