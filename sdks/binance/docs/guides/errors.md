@@ -1,9 +1,9 @@
 ---
-title: "Binance SDK error handling"
-description: "Interpret Binance API responses, HTTP failures and transport errors."
+title: "Binance API errors in the SDK"
+description: "Read Binance API errors, HTTP failures and transport problems in the SDK, including HTTP 429 rate-limit responses."
 ---
 
-# Error handling
+# Binance API errors in the SDK
 
 ## HTTP and transport failures
 

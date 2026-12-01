@@ -1,11 +1,16 @@
 ---
-title: "Binance SDK authentication"
-description: "Configure Binance credentials and select the matching environment."
+title: "Binance API authentication and signatures with the SDK"
+description: "Authenticate to the Binance API with the SDK. Use an API key and secret, and let the SDK sign private REST and WebSocket requests."
 ---
 
-# Account access and balances {#authentication}
+# Binance API authentication and signatures with the SDK {#authentication}
 
 Public market data needs no credentials. Account queries and trading require an API key with the relevant permissions.
+
+## Create an API key
+
+Create the key in Binance API Management, set permissions and IP restrictions, then store the key and secret as environment variables. The [API key setup guide](/guides/api-key) walks through that process for production, Testnet and demo keys. Creating the client does not by itself prove that the key works; use the check below.
+
 
 ## Configure credentials
 

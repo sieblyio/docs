@@ -313,8 +313,16 @@ export default {
   ],
   "guides": [
     {
+      "text": "API key setup",
+      "link": "/guides/api-key"
+    },
+    {
       "text": "Order management",
       "link": "/guides/orders"
+    },
+    {
+      "text": "Futures API",
+      "link": "/guides/futures-api"
     },
     {
       "text": "USD-M futures order management",
@@ -327,6 +335,10 @@ export default {
     {
       "text": "WebSocket API requests",
       "link": "/guides/websocket-api"
+    },
+    {
+      "text": "Rate limits",
+      "link": "/guides/rate-limits"
     }
   ]
 };

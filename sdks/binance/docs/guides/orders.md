@@ -1,9 +1,9 @@
 ---
-title: "Binance order management"
-description: "Place and cancel a Spot order through REST, and follow its lifecycle through private WebSocket events."
+title: "Binance API Spot orders with the SDK"
+description: "Place, query and cancel Spot orders on the Binance API with the SDK over REST, and follow fills on the user data stream. JavaScript examples."
 ---
 
-# Order management {#place-your-first-spot-testnet-order}
+# Binance API Spot orders with the SDK {#place-your-first-spot-testnet-order}
 
 Use `MainClient` to place one `LIMIT_MAKER` order and cancel its remaining quantity. Run the private user data stream alongside these REST commands to see the order accepted, filled or cancelled.
 

@@ -1,9 +1,9 @@
 ---
-title: "Binance private user data streams"
-description: "Receive Spot account and order updates with the WebSocket API."
+title: "Binance user data stream in the SDK"
+description: "Subscribe to the Binance user data stream in the SDK for account and order updates, using subscribeUserDataStream() on Spot. JavaScript examples."
 ---
 
-# Subscribe to private account updates
+# Binance user data stream in the SDK
 
 Use `WebsocketAPIClient` to receive Spot account and order events through Binance's WebSocket API. This walkthrough uses production Spot; the client also supports Spot Testnet. Private account events are separate from public market-data subscriptions. Binance removed Spot's older listen-key REST and WebSocket API operations on 20 February 2026 at 07:00 UTC; use `subscribeUserDataStream()` for Spot. See the [Spot API changelog](https://github.com/binance/binance-spot-api-docs/blob/master/CHANGELOG.md#2026-01-21).
 

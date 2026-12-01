@@ -1,9 +1,9 @@
 ---
-title: "Binance WebSocket API requests"
-description: "Use awaitable Binance WebSocket API operations and distinguish requests from streaming subscriptions."
+title: "Binance WebSocket API in the SDK"
+description: "Use the Binance WebSocket API in the SDK for request-response calls (place and query orders over a socket). This is separate from WebSocket market streams."
 ---
 
-# WebSocket API requests
+# Binance WebSocket API in the SDK
 
 `WebsocketAPIClient` returns promises for supported Binance WebSocket API operations. The available methods differ from the REST clients; use the [client reference](/api/classes/WebsocketAPIClient) to check support for the product and operation you need.
 

@@ -1,9 +1,9 @@
 ---
-title: "Binance SDK clients"
-description: "Choose a REST or WebSocket client for your Binance integration."
+title: "Binance API SDK clients"
+description: "Choose a client in the Binance API SDK for Spot, USD-M futures, COIN-M futures, Portfolio Margin, or WebSocket streams and requests."
 ---
 
-# Clients
+# Binance API SDK clients
 
 Binance has separate REST clients for Spot, futures and Portfolio Margin. WebSocket clients handle streaming updates and request-response operations.
 

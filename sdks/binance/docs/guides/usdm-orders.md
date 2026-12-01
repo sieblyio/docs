@@ -1,11 +1,11 @@
 ---
-title: Binance USD-M futures order management
-description: Initialize futures account state, observe private WebSocket events, and place or cancel orders with USDMClient.
+title: "Binance Futures API USD-M orders with the SDK"
+description: "Place and cancel USD-M futures orders on the Binance Futures API with the SDK (USDMClient), and follow position updates on the user data stream."
 ---
 
-# USD-M futures order management {#place-and-manage-a-usd-m-futures-order}
+# Binance Futures API USD-M orders with the SDK {#place-and-manage-a-usd-m-futures-order}
 
-Use `USDMClient` for Binance's USD-M futures markets. This walkthrough reads starting account state, follows private WebSocket updates, and uses REST to place and cancel a BTCUSDT perpetual order.
+Use `USDMClient` for Binance's USD-M futures markets. For the USD-M and COIN-M overview, see the [Futures API guide](/guides/futures-api). This walkthrough reads starting account state, follows private WebSocket updates, and uses REST to place and cancel a BTCUSDT perpetual order.
 
 The order script makes one REST request per command. In a persistent application, keep the user data stream connected and track account and order state locally. Use REST reads to initialize state, recover missed updates or resolve uncertain outcomes, not after every order.
 

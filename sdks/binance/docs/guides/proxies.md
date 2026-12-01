@@ -1,9 +1,9 @@
 ---
-title: "Binance SDK proxies"
-description: "Configure HTTP, HTTPS and SOCKS proxies for the Binance SDK in Node.js."
+title: "Binance API SDK proxies in Node.js"
+description: "Configure HTTP, HTTPS and SOCKS proxies for the Binance API SDK in Node.js."
 ---
 
-# Use a proxy
+# Binance API SDK proxies in Node.js
 
 <!--@include: @/.vitepress/shared/proxies/scope.md-->
 
