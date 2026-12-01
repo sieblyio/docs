@@ -9,7 +9,7 @@ Place a BTC perpetual limit order with `RestClient` and cancel any remaining qua
 
 The example uses separate commands to place, cancel and check an order. In a persistent application, keep the account stream connected and track orders and fills locally. Use REST reads for startup, recovery and unresolved requests rather than after every order.
 
-This walkthrough uses Mainnet. The `place` command submits a real order. To use Testnet instead, set `testnet: true` on the REST and WebSocket clients and use the corresponding account and signer.
+This walkthrough uses [Testnet](/guides/testing-environments#testnet) by default, so the `place` command does not risk real funds. Mainnet and Testnet have separate balances and separate API wallet approvals. To place a real Mainnet order, set `HYPERLIQUID_TESTNET=false` and use a Mainnet account and API wallet.
 
 A post-only order is rejected if it would immediately take liquidity. Once resting, it can fill before cancellation. Cancelling an order does not reverse fills or close an existing position.
 
@@ -17,7 +17,7 @@ Before placing orders, use the [account read example](/guides/authentication) to
 
 ## Set up
 
-Use Node.js 24, a funded Hyperliquid account and an API wallet authorized for that account. See [API wallets and account addresses](/guides/authentication#api-wallets-and-vaults).
+Use Node.js 24, a Testnet account with test USDC and an API wallet approved for that account on Testnet. See [API wallets and account addresses](/guides/authentication#api-wallets-and-vaults) and the [Testnet faucet notes](/guides/testing-environments#coverage-and-limitations).
 
 Install the [`@siebly/hyperliquid-api`](https://www.npmjs.com/package/@siebly/hyperliquid-api) npm package:
 
@@ -28,15 +28,16 @@ npm install @siebly/hyperliquid-api
 Create a private `.env` file and add it to `.gitignore`:
 
 ```dotenv
+HYPERLIQUID_TESTNET=true # Set to false only for a real Mainnet order
 HYPERLIQUID_ACCOUNT_ADDRESS=0x1111111111111111111111111111111111111111 # Example managed account
-HYPERLIQUID_PRIVATE_KEY=0x2222222222222222222222222222222222222222222222222222222222222222 # Public example key; use your API wallet key
+HYPERLIQUID_API_WALLET_KEY=0x2222222222222222222222222222222222222222222222222222222222222222 # Public example key; use your API wallet key
 HYPERLIQUID_ORDER_SIZE=0.001 # BTC; illustrative size
 HYPERLIQUID_LIMIT_PRICE=60000 # USD; adjust for the current market
 ```
 
 The address and key above are illustrative. Use the authorized API wallet's key and the account it manages. Signing runs locally in Node.js.
 
-Set a size in BTC and a buy price below the current BTC best bid. The example passes both values as decimal strings; the exchange applies its current [tick and lot size rules](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/tick-and-lot-size).
+Set a size in BTC and a buy price below the current BTC best bid. The example passes both values as decimal strings; the exchange applies its current [tick and lot size rules](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/tick-and-lot-size). Hyperliquid also rejects orders worth less than 10 USDC (price times size), on Testnet as well as Mainnet, so keep the order value above that minimum.
 
 ## Save the example
 
@@ -46,7 +47,7 @@ Save the following as `orders.mts`. Node.js 24 runs this TypeScript file directl
 
 ## Place the order
 
-Start the [account order stream](/guides/private-streams) in another terminal for the same account. Wait for the server subscription acknowledgements for `orderUpdates` and `userFills`. Keep it running while you try the commands; the demonstration stops after 60 seconds.
+Start the [account order stream](/guides/private-streams) in another terminal for the same account, using the same `.env` file so it follows the same network. Wait for the server subscription acknowledgements for `orderUpdates` and `userFills`. Keep it running while you try the commands; the demonstration stops after 60 seconds.
 
 ```sh
 node --env-file=.env orders.mts place

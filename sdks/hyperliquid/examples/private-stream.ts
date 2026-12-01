@@ -7,7 +7,9 @@ async function main() {
       'Set HYPERLIQUID_ACCOUNT_ADDRESS to the managed account address.',
     );
   }
-  const ws = new WebsocketClient({});
+  const ws = new WebsocketClient({
+    testnet: process.env.HYPERLIQUID_TESTNET === 'true',
+  });
 
   let stopped = false;
   const timer = setTimeout(stop, 60_000);

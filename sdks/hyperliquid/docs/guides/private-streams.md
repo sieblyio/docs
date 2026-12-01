@@ -9,7 +9,7 @@ Use `WebsocketClient` to receive `orderUpdates` and `userFills` for a Hyperliqui
 
 ## Connect to the account stream
 
-This example uses Mainnet. To use Testnet, set `testnet: true` and use the Testnet account address. Use Node.js 24 with the [`@siebly/hyperliquid-api`](https://www.npmjs.com/package/@siebly/hyperliquid-api) npm package installed. Set the account address in a local `.env` file:
+This example uses Mainnet. To use Testnet, add `HYPERLIQUID_TESTNET=true` to `.env` and use the Testnet account address. Use Node.js 24 with the [`@siebly/hyperliquid-api`](https://www.npmjs.com/package/@siebly/hyperliquid-api) npm package installed. Set the account address in a local `.env` file:
 
 ```dotenv
 HYPERLIQUID_ACCOUNT_ADDRESS=0x1111111111111111111111111111111111111111 # Use your managed account address

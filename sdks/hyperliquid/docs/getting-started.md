@@ -39,6 +39,27 @@ The request uses Mainnet by default and returns prices as strings.
 
 For import errors, failed requests or a missing BTC price, see [Troubleshooting](/guides/troubleshooting).
 
+## Place a Testnet order {#place-a-testnet-order}
+
+Orders and other signed actions need an API wallet. Create one on the [Testnet API page](https://app.hyperliquid-testnet.xyz/API), approve it for your Testnet account and fund that account with test USDC. Hyperliquid has no API key and secret; see [Account access](/guides/authentication#api-keys).
+
+Save this as `testnet-order.mjs` next to `prices.mjs`. It reads the BTC mid price and places a post-only buy 20% below it, so the order rests on the book instead of filling:
+
+<<< @/../examples/testnet-order.ts{js}
+
+Put your Testnet API wallet key and account address in a private `.env` file, add it to `.gitignore`, then run the script:
+
+```dotenv
+HYPERLIQUID_ACCOUNT_ADDRESS=0x1111111111111111111111111111111111111111 # Your Testnet account
+HYPERLIQUID_API_WALLET_KEY=0x2222222222222222222222222222222222222222222222222222222222222222 # Your Testnet API wallet key
+```
+
+```sh
+node --env-file=.env testnet-order.mjs
+```
+
+Check `response.data.statuses[0]` for `resting`, `filled` or `error`. The [order management guide](/guides/orders) covers cancelling, account streams and recovery.
+
 ## Module formats
 
 The `.mjs` extension tells Node.js to use ES modules and `import`. For CommonJS, use a `.cjs` file with `const { RestClient } = require('@siebly/hyperliquid-api')` and keep the async `main()` function. The [complete Node.js project](/environments/node) includes both formats. TypeScript projects can use the same imports and the included type definitions; the [Node.js TypeScript guide](/environments/typescript) adds a compiler configuration and build commands.
