@@ -28,8 +28,8 @@ const orders = {
     request: "await client.submitNewOrder({ category: 'SPOT', symbol: 'BTCUSDT', side: 'buy', orderType: 'limit', timeInForce: 'post_only', price, qty: quantity, autoBorrow: 'no' })",
   },
   hyperliquid: {
-    credentials: ['HYPERLIQUID_PRIVATE_KEY', 'HYPERLIQUID_ACCOUNT_ADDRESS'],
-    options: 'privateKey: env.HYPERLIQUID_PRIVATE_KEY, accountAddress: env.HYPERLIQUID_ACCOUNT_ADDRESS',
+    credentials: ['HYPERLIQUID_API_WALLET_KEY', 'HYPERLIQUID_ACCOUNT_ADDRESS'],
+    options: 'privateKey: env.HYPERLIQUID_API_WALLET_KEY, accountAddress: env.HYPERLIQUID_ACCOUNT_ADDRESS',
     environment: 'Hyperliquid production',
     request: "await client.submitLimitOrder({ symbol: 'BTC', side: 'buy', price, size: quantity, postOnly: true })",
   },

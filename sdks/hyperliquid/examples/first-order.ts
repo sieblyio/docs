@@ -16,9 +16,11 @@ function createClient(action: string): RestClient {
   const accountAddress = requiredEnvVar('HYPERLIQUID_ACCOUNT_ADDRESS');
   // Status queries do not require a signing key.
   const privateKey =
-    action === 'status' ? undefined : requiredEnvVar('HYPERLIQUID_PRIVATE_KEY');
+    action === 'status' ? undefined : requiredEnvVar('HYPERLIQUID_API_WALLET_KEY');
+  // Testnet unless HYPERLIQUID_TESTNET=false. Mainnet orders use real funds.
+  const testnet = process.env.HYPERLIQUID_TESTNET !== 'false';
   return new RestClient(
-    { accountAddress, privateKey },
+    { accountAddress, privateKey, testnet },
     { timeout: 10_000 },
   );
 }

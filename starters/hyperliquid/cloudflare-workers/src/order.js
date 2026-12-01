@@ -28,13 +28,13 @@ export default {
         { status: 400 },
       );
     }
-    if (!env.HYPERLIQUID_PRIVATE_KEY || !env.HYPERLIQUID_ACCOUNT_ADDRESS) {
+    if (!env.HYPERLIQUID_API_WALLET_KEY || !env.HYPERLIQUID_ACCOUNT_ADDRESS) {
       return new Response('Missing exchange credentials', { status: 503 });
     }
 
     const client = new RestClient(
       {
-        privateKey: env.HYPERLIQUID_PRIVATE_KEY,
+        privateKey: env.HYPERLIQUID_API_WALLET_KEY,
         accountAddress: env.HYPERLIQUID_ACCOUNT_ADDRESS,
       },
       { fetchOptions: { cache: 'no-store' } },
