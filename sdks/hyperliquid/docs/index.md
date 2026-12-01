@@ -60,7 +60,7 @@ If you build with AI coding agents, the same applies to your usage limits. Every
 Frequently raised questions:
 
 - **Dependencies:** a short list of well known packages: `ws`, `isomorphic-ws` and `axios` for networking, `ethers` and `@msgpack/msgpack` for signing, `fflate` for compressed WebSocket messages, and `events`. The network libraries `ws` and `axios` are pinned to exact versions.
-- **Track record:** built and maintained by Siebly, the team behind the `binance` JavaScript SDK, which has been on npm since 2017. Every change runs test suites against the live Hyperliquid REST and WebSocket APIs.
+- **Track record:** built and maintained by Siebly, the team behind 10 open-source exchange SDKs dating back to 2017, with over 4.8 million npm downloads and more than 1,900 GitHub stars so far. Every change runs test suites against the live Hyperliquid REST and WebSocket APIs.
 - **Lock-in:** MIT licensed and fully typed. Trading methods accept Hyperliquid's own coin names and asset IDs, so the official API docs still map directly to your code.
 - **Size of change:** you can adopt it for one part of your app, such as market data or account streams, without rewriting the rest.
 
