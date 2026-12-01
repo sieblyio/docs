@@ -36,7 +36,18 @@ The Binance API is the same REST and WebSocket interface in every language. This
 - The same client works in Node.js, Bun, Deno, Cloudflare Workers, and browser apps.
 - Signing, reconnects and rate-limit headers are handled by the SDK.
 
-If you build with AI coding agents, starting from a proven SDK also saves time and tokens. The SDK has been maintained since 2017 and is used heavily in production, so signing, reconnect and resubscribe logic, and the edge cases in between, are already solved. Your agent can spend its effort on your trading logic instead of rebuilding, debugging and maintaining exchange connectivity from scratch.
+### Why not build your own Binance client? {#why-not-diy}
+
+A basic signed request is easy to write. The work is everything after it: timestamp and recvWindow errors, key types (HMAC, RSA and Ed25519), WebSocket disconnects and resubscribes, listen key and user data stream upkeep, rate limits, and keeping up when Binance changes an endpoint. That work never really finishes, and it's the part most hand-rolled clients get wrong in production.
+
+If you build with AI coding agents, the same applies to your usage limits. Every hour or token spent rebuilding, debugging and maintaining exchange connectivity is one not spent on your actual product. Point your agent at this SDK and it can get straight to your trading logic.
+
+The common concerns, answered:
+
+- **Dependencies:** a small, well known set (`ws`, `axios`, `isomorphic-ws` and `nanoid`), each pinned to an exact version, so an install never pulls in an untested update.
+- **Track record:** maintained since 2017 and used heavily in production, with test suites that run against the live REST and WebSocket APIs.
+- **Lock-in:** MIT licensed and fully typed, with method names that follow the Binance endpoints, so the official API docs still map directly to your code.
+- **Size of change:** you can adopt it for one part of your app, such as market data or user data streams, without rewriting the rest.
 
 The [quickstart](/getting-started) is a public price request in plain JavaScript. No API key is required.
 
