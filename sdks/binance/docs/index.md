@@ -45,7 +45,7 @@ If you build with AI coding agents, the same applies to your usage limits. Every
 Frequently raised questions:
 
 - **Dependencies:** a small, well known set (`ws`, `axios`, `isomorphic-ws` and `nanoid`), each pinned to an exact version, so an install never pulls in an untested update.
-- **Track record:** maintained since 2017 and used heavily in production, with test suites that run against the live REST and WebSocket APIs.
+- **Track record:** maintained since 2017 and used heavily in production, by Siebly, the team behind 10 open-source exchange SDKs with over 4.8 million npm downloads and more than 1,900 GitHub stars so far. Test suites run against the live REST and WebSocket APIs.
 - **Lock-in:** MIT licensed and fully typed, with method names that follow the Binance endpoints, so the official API docs still map directly to your code.
 - **Size of change:** you can adopt it for one part of your app, such as market data or user data streams, without rewriting the rest.
 

@@ -1,9 +1,9 @@
 ---
-title: Hyperliquid SDK clients
-description: Choose a Hyperliquid client for HTTP requests, streaming subscriptions or awaitable WebSocket requests.
+title: "Hyperliquid API SDK clients"
+description: "Choose a client in the Hyperliquid API SDK for REST requests, WebSocket streams or awaitable WebSocket API requests, on Mainnet or Testnet."
 ---
 
-# Clients
+# Hyperliquid API SDK clients {#clients}
 
 The SDK exports three clients. Each supports Mainnet and Testnet; public queries do not require a signer.
 

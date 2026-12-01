@@ -1,13 +1,13 @@
 ---
-title: Hyperliquid API SDK for Node.js, JavaScript and TypeScript
-description: Use @siebly/hyperliquid-api in Node.js to query market data and accounts, submit signed actions, and receive WebSocket updates. Start with runnable JavaScript and TypeScript examples.
+title: "Hyperliquid API SDK documentation"
+description: "The leading community maintained open-source JavaScript and TypeScript SDK for the Hyperliquid API. Documentation for REST and WebSocket, including Testnet, API wallets and streams."
 ---
 
 <script setup>
 import sdk from './.vitepress/generated.json';
 </script>
 
-# Hyperliquid API SDK
+# Hyperliquid API SDK for JavaScript and TypeScript
 
 [`@siebly/hyperliquid-api`](https://www.npmjs.com/package/@siebly/hyperliquid-api) is a Hyperliquid JavaScript SDK for Node.js, with TypeScript types included, covering Hyperliquid market data, account queries, signed trading actions and WebSocket subscriptions.
 
@@ -41,6 +41,41 @@ See [Clients](/clients) for setup and cleanup, or the [API reference](/reference
 | Receive market updates               | [WebSocket subscriptions](/guides/websockets) |
 | Query accounts or configure a signer | [Authentication](/guides/authentication)      |
 | Choose a network and set timeouts    | [Configuration](/guides/configuration)        |
+
+## Why use JavaScript or TypeScript for the Hyperliquid API {#why-javascript}
+
+The Hyperliquid API is the same REST and WebSocket interface in every language. This is the leading community maintained open-source JavaScript and TypeScript SDK for that API:
+
+- One package covers perpetuals, Spot, HIP-3 markets, account queries, signed exchange actions, WebSocket streams and the WebSocket API.
+- Plain JavaScript runs in Node.js with no compile step. TypeScript types ship with the package if you want them later.
+- The same client works in Node.js, Bun, Deno, Cloudflare Workers, and browser apps.
+- Signing, nonces, asset IDs, reconnects and resubscribes are handled by the SDK, on Mainnet and Testnet.
+
+### Why not build your own Hyperliquid client? {#why-not-diy}
+
+A basic info request is easy to write. The work is everything after it: EIP-712 and MessagePack action signing, API wallet (agent wallet) approvals, nonces that stay unique per signer, mapping coin names to asset IDs across perpetuals, Spot and HIP-3, WebSocket heartbeats, reconnects and resubscribes, rate limits, and keeping up when Hyperliquid changes the API. That work never really finishes, and it becomes a real maintenance burden over time, especially at scale when a platform runs several exchange integrations in production. Lean on ours instead, and spend your time on what matters.
+
+If you build with AI coding agents, the same applies to your usage limits. Every hour or token spent rebuilding, debugging and maintaining exchange connectivity is one not spent on your actual product. Point your agent at this SDK and it can get straight to your trading logic.
+
+Frequently raised questions:
+
+- **Dependencies:** a short list of well known packages: `ws`, `isomorphic-ws` and `axios` for networking, `ethers` and `@msgpack/msgpack` for signing, `fflate` for compressed WebSocket messages, and `events`. The network libraries `ws` and `axios` are pinned to exact versions.
+- **Track record:** built and maintained by Siebly, the team behind 10 open-source exchange SDKs dating back to 2017, with over 4.8 million npm downloads and more than 1,900 GitHub stars so far. Every change runs test suites against the live Hyperliquid REST and WebSocket APIs.
+- **Lock-in:** MIT licensed and fully typed. Trading methods accept Hyperliquid's own coin names and asset IDs, so the official API docs still map directly to your code.
+- **Size of change:** you can adopt it for one part of your app, such as market data or account streams, without rewriting the rest.
+
+The [quickstart](/getting-started) is a public price request in plain JavaScript. No wallet or private key is required.
+
+## Next steps
+
+- [Run your first request](/getting-started).
+- [Read market data, order books and candles](/guides/market-data).
+- [Subscribe to WebSocket streams](/guides/websockets) or use the [WebSocket API](/guides/websocket-api).
+- [Set up an API wallet, the Hyperliquid API key](/guides/api-key), and [authenticate](/guides/authentication).
+- [Use Testnet](/guides/testing-environments).
+- [Stay within rate limits](/guides/rate-limits).
+- [Prepare for production](/guides/production) or [troubleshoot a problem](/guides/troubleshooting).
+- [Browse the complete API reference](/reference).
 
 ## Using the SDK
 

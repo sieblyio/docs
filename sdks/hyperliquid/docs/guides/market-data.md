@@ -1,9 +1,9 @@
 ---
-title: Hyperliquid market data in JavaScript
-description: Read Hyperliquid mid prices, L2 order books, recent trades, candle history and hourly funding rates, and resolve Spot and perpetual asset names.
+title: "Hyperliquid API market data with the SDK"
+description: "Read Hyperliquid API market data with the SDK over REST: mid prices, L2 order books, recent trades, candles and funding rates. No wallet required. JavaScript examples."
 ---
 
-# Public market data (REST) {#market-data}
+# Hyperliquid API market data with the SDK {#market-data}
 
 Use `RestClient` for public HTTP requests. These examples do not need account credentials.
 

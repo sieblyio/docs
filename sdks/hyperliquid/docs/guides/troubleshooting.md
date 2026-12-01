@@ -1,9 +1,9 @@
 ---
-title: Troubleshoot the Hyperliquid JavaScript SDK
-description: Resolve installation and import errors, missing account data, WebSocket subscription problems, request timeouts and rejected Hyperliquid orders.
+title: "Hyperliquid API SDK troubleshooting"
+description: "Troubleshoot the Hyperliquid API SDK: installation and import errors, missing account data, WebSocket subscriptions, request timeouts and rejected orders."
 ---
 
-# Troubleshooting
+# Hyperliquid API SDK troubleshooting {#troubleshooting}
 
 | Symptom | Start here |
 | --- | --- |

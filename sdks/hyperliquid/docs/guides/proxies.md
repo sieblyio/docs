@@ -1,9 +1,9 @@
 ---
-title: "Hyperliquid SDK proxies"
-description: "Configure HTTP, HTTPS and SOCKS proxies for the Hyperliquid SDK in Node.js."
+title: "Hyperliquid API SDK proxies in Node.js"
+description: "Configure HTTP, HTTPS and SOCKS proxies for the Hyperliquid API SDK in Node.js, for REST and WebSocket connections."
 ---
 
-# Use a proxy
+# Hyperliquid API SDK proxies in Node.js {#use-a-proxy}
 
 <!--@include: @/.vitepress/shared/proxies/scope.md-->
 

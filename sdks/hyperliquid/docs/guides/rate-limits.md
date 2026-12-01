@@ -1,9 +1,9 @@
 ---
-title: Hyperliquid API and WebSocket rate limits in Node.js
-description: Hyperliquid REST weights, WebSocket connection and subscription limits, the 60 second heartbeat and address-based action limits, with Node.js examples using the Hyperliquid SDK.
+title: "Hyperliquid API rate limits in the SDK"
+description: "Hyperliquid API rate limits in the SDK: REST weights, WebSocket connection and subscription limits, the 60 second heartbeat and address-based action limits."
 ---
 
-# Rate limits and heartbeats
+# Hyperliquid API rate limits and heartbeats in the SDK {#rate-limits-and-heartbeats}
 
 Hyperliquid limits traffic per IP address and signed actions per account address. This page lists the limits that affect a Node.js integration and shows how the SDK fits within them. The numbers come from [Hyperliquid's rate limit documentation](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/rate-limits-and-user-limits); check it before setting hard budgets.
 

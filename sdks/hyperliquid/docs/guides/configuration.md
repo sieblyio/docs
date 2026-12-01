@@ -1,9 +1,9 @@
 ---
-title: Configure the Hyperliquid SDK
-description: Set Hyperliquid networks, HTTP and WebSocket timeouts, reconnect delays and signing options.
+title: "Hyperliquid API SDK configuration"
+description: "Configure the Hyperliquid API SDK: Mainnet or Testnet, HTTP and WebSocket timeouts, reconnect delays and signing options."
 ---
 
-# Configuration
+# Hyperliquid API SDK configuration {#configuration}
 
 Pass options when constructing a client. Network selection and signing options belong in the first argument; `RestClient` accepts HTTP request options in a second argument.
 
