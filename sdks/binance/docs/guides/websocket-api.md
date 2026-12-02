@@ -9,6 +9,8 @@ description: "Use the Binance WebSocket API in the SDK for request-response call
 
 <!--@include: @/.vitepress/shared/clients/awaitable-websocket.md-->
 
+New to the Binance WebSocket API? [Does Binance have a WebSocket API?](/faq/does-binance-have-a-websocket-api) gives the short answer, with a working request.
+
 ## Requests and subscriptions
 
 A request returns one result. Use [public streams](/guides/websockets) for continuous market data and [account updates](/guides/private-streams) to follow account and order changes. Request responses do not replace these subscriptions.

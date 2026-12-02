@@ -64,3 +64,5 @@ The [quickstart](/getting-started) is a public price request in plain JavaScript
 - [Browse the complete API reference](/reference).
 
 For a longer walkthrough, see the [Binance JavaScript tutorial on Siebly.io](https://siebly.io/sdk/binance/javascript/tutorial).
+
+Looking for a quick answer? Read the [frequently asked questions](/faq/).

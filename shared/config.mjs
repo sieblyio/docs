@@ -143,6 +143,14 @@ export default function siteConfig(data, docs) {
           about: { '@type': 'SoftwareApplication', name: sdk.packageName, softwareVersion: sdk.version, applicationCategory: 'DeveloperApplication' },
         }).replace(/</g, '\\u003c')],
       );
+      // Question pages declare their answers in frontmatter so the page and its structured data share one source.
+      const faq = pageData.frontmatter.faq;
+      if (indexable && Array.isArray(faq) && faq.length) head.push(
+        ['script', { type: 'application/ld+json' }, JSON.stringify({
+          '@context': 'https://schema.org', '@type': 'FAQPage',
+          mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        }).replace(/</g, '\\u003c')],
+      );
       return head;
     },
   };

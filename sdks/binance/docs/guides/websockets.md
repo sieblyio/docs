@@ -40,3 +40,5 @@ The client reconnects and restores subscriptions. Use `reconnecting`, `reconnect
 Call `closeAll()` to close this client's connections. Clear application timers and stop new work during shutdown.
 
 [Production usage](/guides/production) · [WebsocketClient reference](/api/classes/WebsocketClient)
+
+Common questions: [Does Binance have a WebSocket API?](/faq/does-binance-have-a-websocket-api) and [How do I get Binance futures liquidations in Node.js?](/faq/how-do-i-get-binance-futures-liquidations-in-nodejs)
