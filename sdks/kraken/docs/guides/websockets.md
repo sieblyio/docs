@@ -5,7 +5,7 @@ description: "Subscribe to Kraken Spot ticker updates with automatic reconnects 
 
 # Public streams (WebSocket) {#websocket-subscriptions}
 
-`WebsocketClient` manages public and private subscriptions for Spot and Futures. This example subscribes to the public Spot v2 ticker for `BTC/USD`, without credentials.
+`WebsocketClient` manages public and private subscriptions for Spot and Futures. To stream the Kraken Spot v2 ticker for `BTC/USD`, call `subscribe()` with `WS_KEY_MAP.spotPublicV2`. Call `closeAll()` to close the stream on shutdown. This public subscription works without credentials.
 
 ## Subscribe to a ticker
 

@@ -120,7 +120,7 @@ npm run check:public
 
 ## Publishing
 
-After a successful GitHub Pages deployment, the `search` job indexes the pages in the deployed sitemap that fall outside `/api/`. It converts the rendered article to Markdown so included examples match the page. Search results carry the GitHub Pages URL in `item.metadata.source_url`. The job skips unchanged documents and removes retired guides that it previously uploaded.
+After a successful GitHub Pages deployment, the `search` job indexes the pages in the deployed sitemap outside `/api/`, plus the Bybit REST and WebSocket clients and the types named in Bybit guides or linked from the constructors and guide methods. It converts the rendered article to Markdown so included examples match the page. Search results carry the GitHub Pages URL in `item.metadata.source_url`. Bybit API references carry `doc_kind: api_reference`. For a reference-only lookup, pass `{"doc_kind":"api_reference"}` in `ai_search_options.retrieval.filters`. The instance defines `doc_kind` as a text metadata field. The job skips unchanged documents and removes retired pages that it previously uploaded.
 
 The `indexnow` job then waits until that published revision is live and submits documentation URLs to [IndexNow](https://www.indexnow.org/) so Bing can pick them up quickly. The build snapshots the live sitemap first, and the job submits new URLs plus any whose lastmod changed. The combined sitemap does not currently include lastmod, so the job falls back to the built sitemap, capped at 10,000 URLs, and skips the request if the list is empty. The ownership key is a public file at the docs root; IndexNow fetches it to verify the ping. A failed IndexNow request is logged and does not fail the deployment.
 
