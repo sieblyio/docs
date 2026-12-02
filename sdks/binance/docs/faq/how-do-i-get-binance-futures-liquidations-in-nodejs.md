@@ -51,7 +51,19 @@ const futures = new USDMClient({
 
 const orders = await futures.getForceOrders({ symbol: 'BTCUSDT', autoCloseType: 'LIQUIDATION' });
 console.log(orders.length, 'liquidation orders on this account');
+console.table(
+  orders.map((order) => ({
+    symbol: order.symbol,
+    side: order.side,
+    price: order.avgPrice,
+    quantity: order.executedQty,
+    total: order.cumQuote,
+    time: new Date(order.time).toISOString(),
+  })),
+);
 ```
+
+Each row shows the symbol, side, average fill price, filled quantity, total quote notional and time.
 
 ## Store a history
 
