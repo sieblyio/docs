@@ -7,6 +7,11 @@ const publisher = 'sieblyio/docs';
 const prefix = 'siebly-docs__';
 const submitted = new Set(['queued', 'running', 'completed']);
 
+function matchesPage(item, page) {
+  return item?.metadata?.content_digest === page.digest &&
+    item.metadata.source_url === page.url && item.metadata.doc_kind === page.docKind;
+}
+
 export async function sync(bundle, items) {
   const remote = await items.list();
   const existing = new Map(remote.map(item => [item.key, item]));
@@ -24,10 +29,10 @@ export async function sync(bundle, items) {
   for (const [key, page] of desired) {
     const old = existing.get(key);
     // A matching item that is still queued or running is already on its way. Uploading it again would restart its indexing.
-    if (submitted.has(old?.status) && old.next_action !== 'DELETE' && old.metadata?.content_digest === page.digest && old.metadata?.source_url === page.url) continue;
+    if (submitted.has(old?.status) && old.next_action !== 'DELETE' && matchesPage(old, page)) continue;
     const form = new FormData();
     form.set('file', new Blob([page.text], { type: 'text/markdown' }), key);
-    form.set('metadata', JSON.stringify({ publisher, source_url: page.url, content_digest: page.digest }));
+    form.set('metadata', JSON.stringify({ publisher, source_url: page.url, content_digest: page.digest, doc_kind: page.docKind }));
     await items.upload(form);
     changed++;
   }
@@ -39,7 +44,7 @@ export async function sync(bundle, items) {
       const item = indexed.get(key);
       if (item?.status === 'error' || item?.status === 'skipped') throw new Error(key + ': ' + (item.error || item.status));
       if (item?.status !== 'completed' || item.next_action || !item.chunks_count ||
-          item.metadata?.content_digest !== page.digest || item.metadata?.source_url !== page.url) pending.push(key);
+          !matchesPage(item, page)) pending.push(key);
     }
     if (!pending.length) break;
     if (Date.now() >= deadline) {
