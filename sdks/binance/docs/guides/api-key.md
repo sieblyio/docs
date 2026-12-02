@@ -60,4 +60,6 @@ The same `api_secret` option works on `USDMClient`, `WebsocketClient` and `Webso
 | IP or permission error | IP restrictions and the permissions granted to the key |
 | Timestamp outside receive window | Host clock sync, then `recvWindow` if needed. See [authentication](/guides/authentication#signing-and-timestamps) |
 
+For a step by step check of `-2015`, see [Why does Binance return error -2015?](/faq/why-does-binance-return-error-2015)
+
 [Authentication and signatures](/guides/authentication) · [Testnet and demo trading](/guides/testing-environments) · [Troubleshooting](/guides/troubleshooting)

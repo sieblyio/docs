@@ -25,6 +25,8 @@ For a futures demo environment (called a testnet in Binance futures documentatio
 
 Use the futures client for REST snapshots such as `getSymbolPriceTicker()` and `getOrderBook()`, and the matching WebSocket market for live updates. Public streams need no key. See [market data](/guides/market-data) and [WebSocket streams](/guides/websockets) for the pattern, then switch the client to `USDMClient` or `CoinMClient`.
 
+To collect liquidations from the futures streams, see [How do I get Binance futures liquidations in Node.js?](/faq/how-do-i-get-binance-futures-liquidations-in-nodejs)
+
 ## Place and cancel a USD-M order
 
 The [USD-M order walkthrough](/guides/usdm-orders) covers account reads, a post-only order, cancellation, position mode and recovery on production USD-M futures, with optional demo trading configuration.

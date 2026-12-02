@@ -11,7 +11,7 @@ description: "Fix common Binance API SDK problems: invalid keys or signatures, t
 | --- | --- |
 | Import or missing method | Install the [`binance`](https://www.npmjs.com/package/binance) package and choose the correct exported client; this is a different package from similarly named Binance libraries. |
 | Invalid symbol | Check Spot versus USD-M or COIN-M futures, and query that product's exchange information. |
-| Signature or key error | Match the key, market, environment, permissions and IP restrictions. |
+| Signature or key error | Match the key, market, environment, permissions and IP restrictions. For `-2015`, see [Why does Binance return error -2015?](/faq/why-does-binance-return-error-2015) |
 | Timestamp outside receive window | Synchronize the host clock and inspect latency before adjusting `recvWindow`. |
 | HTTP 429 or IP-ban response | Respect the server's retry guidance and current rate limits; avoid immediate retry loops. |
 | No WebSocket ticker events | Register `message` before subscribing, use the Spot subscription helper and inspect `exception`. |
