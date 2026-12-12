@@ -63,6 +63,32 @@ HYPERLIQUID_ORDER_ID=123456789 # Use the ID returned by your order
 
 Follow matching `orderUpdates` and `userFills` events as the order changes. The submission response can contain useful immediate results, while the stream continues to report later changes.
 
+## Canonical decimal strings for price and size {#canonical-decimal-strings}
+
+Hyperliquid announced on 5 December 2026 that, on the next network upgrade, "order price and size fields will only accept the canonical representation of the decimal strings", giving `"11.11"` as valid and `"0011.11"` and `"11.110"` as not valid ([announcement](https://t.me/hyperliquid_api/409)). A canonical decimal string has no trailing zeros after the decimal point, no leading zeros and no exponent.
+
+The SDK writes order prices, sizes and trigger prices in canonical form before signing, so you can pass values with trailing zeros and leave the formatting to it:
+
+| You pass | The SDK sends |
+| --- | --- |
+| `"1.50"` | `"1.5"` |
+| `"0.10000"` | `"0.1"` |
+| `"100.0"` | `"100"` |
+| `"46750.50"` | `"46750.5"` |
+
+Pass prices and sizes as strings in plain decimal notation. Exponent form (`"1e-5"`), leading zeros (`"0011.11"`), a leading decimal point (`".5"`) and a trailing decimal point with no digits after it (`"1."`) are rejected before signing with `Invalid decimal string`. Write them as `"0.00001"`, `"11.11"`, `"0.5"` and `"1"`.
+
+Example output from `submitLimitOrder` on SDK 1.0.5:
+
+```text
+price input         size input    p sent        s sent
+"1.50"              "0.10000"     1.5           0.1
+"100.0"             "1.0"         100           1
+"46750.50"          "0.00100"     46750.5       0.001
+```
+
+The [SDK migration guide for canonical decimal strings](https://blog.siebly.io/hyperliquid-canonical-decimal-strings-order-price-size-sdk/) covers more cases and a migration checklist.
+
 ## Cancel remaining quantity {#query-and-cancel}
 
 If the order still has open quantity, request cancellation:
