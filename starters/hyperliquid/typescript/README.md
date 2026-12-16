@@ -27,4 +27,4 @@ npm run stream
 
 Keep API keys out of public sandboxes.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/hyperliquid/environments/typescript.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/hyperliquid/environments/typescript.html).

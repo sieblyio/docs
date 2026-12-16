@@ -25,4 +25,4 @@ For CommonJS instead, run `node price.cjs` or `node stream.cjs`.
 
 The WebSocket example requires `DecompressionStream` support in your runtime.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/htx/environments/node.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/htx/environments/node.html).

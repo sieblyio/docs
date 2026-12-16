@@ -21,4 +21,4 @@ To receive one WebSocket price and close the connection:
 npm run stream
 ```
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/bybit/environments/typescript.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/bybit/environments/typescript.html).

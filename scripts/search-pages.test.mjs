@@ -6,13 +6,13 @@ import path from 'node:path';
 import { collectPages } from './search-pages.mjs';
 import { sync } from './publish-search.mjs';
 
-const base = 'https://sieblyio.github.io/docs/';
+const base = 'https://docs.siebly.com/';
 test('the sitemap selects the rendered article, keeps code and canonical links, and skips API pages', async t => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'search-pages-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  await writeFile(path.join(dir, 'build-manifest.json'), JSON.stringify({ indexable: true, siteUrl: base, documentationRevision: '123' }));
+  await writeFile(path.join(dir, 'build-manifest.json'), JSON.stringify({ indexable: true, siteUrl: 'https://sieblyio.github.io/docs/', documentationRevision: '123' }));
   await writeFile(path.join(dir, 'sitemap.xml'), '<urlset><url><loc>' + base + '</loc></url><url><loc>' + base + 'sdk/api/classes/Foo.html</loc></url></urlset>');
-  await writeFile(path.join(dir, 'index.html'), '<title>SDK guides</title><link rel="canonical" href="' + base + '"><nav>Unrelated navigation</nav><main><h1>SDK docs</h1><pre><code><span>const </span><span>ready = n &lt; 2;</span></code></pre><a href="bybit/">Bybit</a></main>');
+  await writeFile(path.join(dir, 'index.html'), '<title>SDK guides</title><link rel="canonical" href="' + base + '"><nav>Unrelated navigation</nav><main><h1>SDK docs</h1><pre><code><span>const </span><span>ready = n &lt; 2;</span></code></pre><a href="/docs/bybit/">Bybit</a></main>');
   const bundle = await collectPages(dir);
   assert.equal(bundle.pages.length, 1);
   assert.equal(bundle.pages[0].url, base);
@@ -65,7 +65,7 @@ test('Bybit references follow guide symbols and client signatures without crawli
   ]);
   const excluded = ['bybit/api/interfaces/Other.html', 'kraken/api/classes/WebsocketClient.html'];
   const routes = [...files.keys(), ...excluded];
-  await writeFile(path.join(dir, 'build-manifest.json'), JSON.stringify({ indexable: true, siteUrl: base, documentationRevision: '123' }));
+  await writeFile(path.join(dir, 'build-manifest.json'), JSON.stringify({ indexable: true, siteUrl: 'https://sieblyio.github.io/docs/', documentationRevision: '123' }));
   await writeFile(path.join(dir, 'sitemap.xml'), '<urlset>' + routes.map(route => '<url><loc>' + base + route + '</loc></url>').join('') + '</urlset>');
   for (const [route, body] of files) {
     await mkdir(path.dirname(path.join(dir, route)), { recursive: true });

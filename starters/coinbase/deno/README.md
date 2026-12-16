@@ -23,4 +23,4 @@ deno task stream
 
 These examples use Advanced Trade public market data. Keep authenticated calls on your Node.js server.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/coinbase/environments/deno.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/coinbase/environments/deno.html).

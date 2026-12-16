@@ -17,4 +17,4 @@ Open `http://localhost:3000/api/price`. A successful response contains the symbo
 
 These examples use Advanced Trade public market data. Keep authenticated calls on your Node.js server.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/coinbase/environments/next.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/coinbase/environments/next.html).

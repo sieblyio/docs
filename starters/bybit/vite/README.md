@@ -17,4 +17,4 @@ Open the local URL printed by Vite. The page shows a REST price and live WebSock
 
 Use **Stop stream** to close the price subscription.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/bybit/environments/vite.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/bybit/environments/vite.html).

@@ -62,7 +62,7 @@ test('Search Console verification stays exact and is excluded from page metadata
   await mkdir(scratch, { recursive: true });
   const directory = await mkdtemp(path.join(scratch, 'verification-check-'));
   try {
-    const siteUrl = 'https://sieblyio.github.io/docs/';
+    const siteUrl = 'https://docs.siebly.com/';
     await writeFile(path.join(directory, 'build-manifest.json'), JSON.stringify({ siteUrl, indexable: true, sdks: {} }));
     await writeFile(path.join(directory, 'index.html'), `<html><head><title>Docs</title><meta name="description" content="SDK docs"><link rel="canonical" href="${siteUrl}"><script type="application/ld+json">{}</script></head><body><h1>Docs</h1></body></html>`);
     await writeFile(path.join(directory, 'sitemap.xml'), `<urlset><url><loc>${siteUrl}</loc></url></urlset>`);

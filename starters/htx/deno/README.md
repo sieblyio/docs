@@ -23,4 +23,4 @@ deno task stream
 
 The WebSocket example requires `DecompressionStream` support in your runtime.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/htx/environments/deno.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/htx/environments/deno.html).

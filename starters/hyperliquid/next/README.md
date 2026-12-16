@@ -15,4 +15,4 @@ npm run dev
 
 Open `http://localhost:3000/api/price`. A successful response contains the symbol and price as JSON.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/hyperliquid/environments/next.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/hyperliquid/environments/next.html).

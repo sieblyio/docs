@@ -21,4 +21,4 @@ These examples use Advanced Trade public market data. Keep authenticated calls o
 
 Keep `coinbase-public-auth.cjs` and both Metro configuration files. They configure the app for public market data and disable Node-only JWT signing.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/coinbase/environments/expo.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/coinbase/environments/expo.html).

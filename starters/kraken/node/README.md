@@ -29,4 +29,4 @@ For CommonJS instead, run `node price.cjs` or `node stream.cjs`.
 
 Keep API keys out of public sandboxes.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/kraken/environments/node.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/kraken/environments/node.html).

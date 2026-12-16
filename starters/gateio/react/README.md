@@ -25,4 +25,4 @@ Keep authenticated calls on your server. Keep the supplied Vite configuration an
 
 Keep API keys out of public sandboxes.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/gateio/environments/react.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/gateio/environments/react.html).

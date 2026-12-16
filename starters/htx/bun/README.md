@@ -23,4 +23,4 @@ bun run stream
 
 The WebSocket example requires `DecompressionStream` support in your runtime.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/htx/environments/bun.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/htx/environments/bun.html).

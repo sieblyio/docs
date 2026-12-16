@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { canonicalBase } from './docs-urls.mjs';
 import { testingNavigation } from './testing-navigation.mjs';
 import { coinbaseSidebar } from './coinbase-sidebar.mjs';
 import { sourceCommentMarkup } from './markdown.mjs';
@@ -9,6 +10,7 @@ export default function siteConfig(data, docs) {
   const { sdk, siteUrl, originUrl, indexable, catalogue } = data;
   const sdkId = catalogue.find((entry) => entry.packageName === sdk.packageName).id;
   const site = new URL(siteUrl);
+  const canonical = new URL(`${sdkId}/`, canonicalBase(originUrl));
   const analytics = analyticsAttributes(originUrl, indexable, catalogue);
   const widget = context7WidgetAttributes();
   const groups = [
@@ -52,7 +54,7 @@ export default function siteConfig(data, docs) {
       { text: 'GitHub repository', link: sdk.repository },
     ] },
   ];
-  const pageUrl = (relative) => new URL(relative.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html'), site).href;
+  const pageUrl = (relative) => new URL(relative.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '.html'), canonical).href;
   return {
     title: `${sdk.name} SDK`, titleTemplate: ':title | Siebly Docs',
     description: `JavaScript and TypeScript documentation for the Siebly ${sdk.name} SDK.`,
@@ -62,9 +64,9 @@ export default function siteConfig(data, docs) {
     markdown: { config: sourceCommentMarkup },
     vite: { plugins: [relativePageImports] },
     transformHtml: docsStartupHtml,
-    sitemap: indexable ? { hostname: site.origin, transformItems: (items) => items
+    sitemap: indexable ? { hostname: canonical.origin, transformItems: (items) => items
       .filter((item) => !item.url.endsWith('404.html'))
-      .map((item) => ({ ...item, url: new URL(item.url.replace(/^\//, ''), site).href })) } : undefined,
+      .map((item) => ({ ...item, url: new URL(item.url.replace(/^\//, ''), canonical).href })) } : undefined,
     head: [
       ...(analytics ? [['script', analytics]] : []),
       ...(widget ? [['script', widget]] : []),

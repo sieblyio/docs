@@ -23,4 +23,4 @@ npm run stream
 
 For CommonJS instead, run `node price.cjs` or `node stream.cjs`.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/bybit/environments/node.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/bybit/environments/node.html).

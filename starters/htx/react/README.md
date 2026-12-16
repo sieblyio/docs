@@ -19,4 +19,4 @@ Use **Stop stream** to close the price subscription.
 
 Public WebSocket streams require `DecompressionStream`. Browser REST access depends on HTX CORS policy. Keep credentials and trading operations on your server.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/htx/environments/react.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/htx/environments/react.html).

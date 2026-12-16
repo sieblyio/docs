@@ -72,7 +72,7 @@ async function main() {
   const live = new URL('build-manifest.json', bundle.siteUrl);
   live.searchParams.set('revision', revision);
   const published = await fetch(live, { signal: AbortSignal.timeout(30_000) });
-  if (!published.ok || (await published.json()).documentationRevision !== revision) throw new Error('GitHub Pages does not serve the expected build revision.');
+  if (!published.ok || (await published.json()).documentationRevision !== revision) throw new Error('The canonical site does not serve the expected build revision.');
   const endpoint = 'https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(account) +
     '/ai-search/namespaces/default/instances/' + encodeURIComponent(instance) + '/items';
   async function request(suffix, options = {}) {

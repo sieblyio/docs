@@ -17,4 +17,4 @@ Open the local URL printed by Wrangler. Each request returns the symbol and publ
 
 The separate `src/order.js` handler can submit live orders with production credentials. Follow the guide to configure secrets and review order parameters before using `npm run dev:orders`. Starting the server does not submit an order.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/okx/environments/cloudflare-workers.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/okx/environments/cloudflare-workers.html).

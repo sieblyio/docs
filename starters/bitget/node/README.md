@@ -31,4 +31,4 @@ This example uses public market data. Keep authenticated account and trading cal
 
 Keep API keys out of public sandboxes.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/bitget/environments/node.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/bitget/environments/node.html).

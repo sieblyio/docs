@@ -21,4 +21,4 @@ To receive one WebSocket price and close the connection:
 bun run stream
 ```
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/kraken/environments/bun.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/kraken/environments/bun.html).

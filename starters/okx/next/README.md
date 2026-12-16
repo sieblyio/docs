@@ -17,4 +17,4 @@ Open `http://localhost:3000/api/price`. A successful response contains the symbo
 
 This example uses public market data. Keep authenticated account and trading calls on your server. See the guide for this runtime’s requirements and limitations.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/okx/environments/next.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/okx/environments/next.html).

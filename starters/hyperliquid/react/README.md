@@ -23,4 +23,4 @@ Use **Stop stream** to close the price subscription.
 
 Keep API keys out of public sandboxes.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/hyperliquid/environments/react.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/hyperliquid/environments/react.html).

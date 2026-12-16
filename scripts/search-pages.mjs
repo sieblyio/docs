@@ -3,6 +3,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'node-html-parser';
 import { NodeHtmlMarkdown } from 'node-html-markdown';
+import { canonicalBase, atDocsRoot, docsUrl } from '../shared/docs-urls.mjs';
 import bybit from '../sdks/bybit/sdk.config.mjs';
 
 const markdown = new NodeHtmlMarkdown();
@@ -10,7 +11,8 @@ const markdown = new NodeHtmlMarkdown();
 async function readArticle(dist, base, url) {
   const route = url.pathname.slice(base.pathname.length);
   const file = path.join(dist, !route || route.endsWith('/') ? route + 'index.html' : route);
-  const doc = parse(await readFile(file, 'utf8'));
+  const html = await readFile(file, 'utf8');
+  const doc = parse(base.href === docsUrl ? atDocsRoot(html) : html);
   const main = doc.querySelector('main');
   if (!main?.querySelector('h1') || doc.querySelector('link[rel=canonical]')?.getAttribute('href') !== url.href) {
     throw new Error('Missing article or incorrect canonical: ' + url.href);
@@ -81,7 +83,7 @@ async function bybitReferences(dist, base, urls, guides) {
 export async function collectPages(dist) {
   const manifest = JSON.parse(await readFile(path.join(dist, 'build-manifest.json'), 'utf8'));
   if (!manifest.indexable) throw new Error('Search requires an indexable Pages build.');
-  const base = new URL(manifest.siteUrl);
+  const base = canonicalBase(manifest.siteUrl);
   const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
   const pages = [];
   const bybitApi = [];

@@ -27,4 +27,4 @@ Keep `sdk.vite.config.js`: it excludes Node-only JWT signing from this public-da
 
 Keep API keys out of public sandboxes.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/coinbase/environments/react.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/coinbase/environments/react.html).

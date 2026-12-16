@@ -23,4 +23,4 @@ npm run stream
 
 The WebSocket example requires `DecompressionStream` support in your runtime.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/htx/environments/typescript.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/htx/environments/typescript.html).

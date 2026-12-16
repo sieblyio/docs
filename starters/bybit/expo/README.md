@@ -17,4 +17,4 @@ Use an Expo Go version that supports the Expo SDK in `package.json`. Press **i**
 
 Use **Stop stream** to close the price subscription.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/bybit/environments/expo.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/bybit/environments/expo.html).

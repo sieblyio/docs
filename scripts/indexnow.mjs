@@ -2,13 +2,13 @@ import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
+import { docsUrl } from '../shared/docs-urls.mjs';
 import { indexNowKey, indexNowFile } from '../shared/site-services.mjs';
 
-export const indexNowHost = 'sieblyio.github.io';
+export const indexNowHost = new URL(docsUrl).host;
 export const indexNowEndpoint = 'https://api.indexnow.org/indexnow';
 export const indexNowLimit = 10_000;
-export const indexNowKeyLocation = `https://${indexNowHost}/docs/${indexNowFile}`;
-const defaultSiteUrl = 'https://sieblyio.github.io/docs/';
+export const indexNowKeyLocation = new URL(indexNowFile, docsUrl).href;
 
 const decode = (value) => value.replaceAll('&amp;', '&').replaceAll('&apos;', "'").replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 
@@ -26,8 +26,7 @@ export function parseSitemap(xml) {
 export function isDocsUrl(url) {
   try {
     const parsed = new URL(url);
-    return parsed.protocol === 'https:' && parsed.hostname === indexNowHost &&
-      (parsed.pathname === '/docs' || parsed.pathname.startsWith('/docs/')) &&
+    return parsed.href.startsWith(docsUrl) &&
       !parsed.search && !parsed.hash;
   } catch {
     return false;
@@ -53,7 +52,7 @@ export function selectIndexNowUrls(built, live) {
 }
 
 export async function snapshotSitemaps({
-  siteUrl = process.env.DOCS_SITE_URL || defaultSiteUrl,
+  siteUrl = docsUrl,
   dist = 'dist',
   work = '.work/indexnow',
 } = {}) {
@@ -104,7 +103,7 @@ async function waitForPublishedSite(siteUrl) {
 
 export async function submitIndexNow({
   work = '.work/indexnow',
-  siteUrl = process.env.DOCS_SITE_URL || defaultSiteUrl,
+  siteUrl = docsUrl,
 } = {}) {
   const built = parseSitemap(await readFile(path.join(work, 'built-sitemap.xml'), 'utf8'));
   let live = null;

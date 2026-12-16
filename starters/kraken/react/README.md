@@ -25,4 +25,4 @@ The public GET client removes the SDK’s `UserAgent` and `locale` headers becau
 
 Keep API keys out of public sandboxes.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/kraken/environments/react.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/kraken/environments/react.html).

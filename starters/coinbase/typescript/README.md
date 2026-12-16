@@ -29,4 +29,4 @@ These examples use Advanced Trade public market data. Keep authenticated calls o
 
 Keep API keys out of public sandboxes.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/coinbase/environments/typescript.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/coinbase/environments/typescript.html).

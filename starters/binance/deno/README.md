@@ -21,4 +21,4 @@ To receive one WebSocket price and close the connection:
 deno task stream
 ```
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/binance/environments/deno.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/binance/environments/deno.html).

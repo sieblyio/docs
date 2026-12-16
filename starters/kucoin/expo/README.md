@@ -19,4 +19,4 @@ Use **Stop stream** to close the price subscription.
 
 This example uses public market data. Keep authenticated account and trading calls on your server. See the guide for this runtime’s requirements and limitations.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/kucoin/environments/expo.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/kucoin/environments/expo.html).

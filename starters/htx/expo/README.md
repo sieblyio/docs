@@ -19,4 +19,4 @@ Use **Stop stream** to close the price subscription.
 
 Public WebSocket streams require `DecompressionStream`. This recipe does not polyfill it; use a runtime that provides it or relay market data through a backend. Keep credentials on your server.
 
-[Follow the complete step-by-step guide](https://sieblyio.github.io/docs/htx/environments/expo.html).
+[Follow the complete step-by-step guide](https://docs.siebly.com/htx/environments/expo.html).

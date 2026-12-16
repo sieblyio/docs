@@ -1,6 +1,6 @@
 # Siebly SDK documentation
 
-The shared TypeDoc and VitePress builder, guides, examples and compatibility harness for the SDK documentation published to GitHub Pages, available at [sieblyio.github.io/docs](https://sieblyio.github.io/docs/).
+The shared TypeDoc and VitePress builder, guides, examples and compatibility harness for the SDK documentation at [docs.siebly.com](https://docs.siebly.com/). The same release is available on [GitHub Pages](https://sieblyio.github.io/docs/).
 
 ## Siebly JavaScript, Node.js & TypeScript SDKs
 
@@ -8,16 +8,16 @@ This builder drives the detailed documentation pages for our SDKs. While many gu
 
 The following SDKs have public documentation pages to guide builders such as yourself:
 
-- [Binance](https://sieblyio.github.io/docs/binance/)
-- [Bitget](https://sieblyio.github.io/docs/bitget/)
-- [Bybit](https://sieblyio.github.io/docs/bybit/)
-- [Coinbase](https://sieblyio.github.io/docs/coinbase/)
-- [Gate.com](https://sieblyio.github.io/docs/gateio/)
-- [HTX](https://sieblyio.github.io/docs/htx/)
-- [Hyperliquid](https://sieblyio.github.io/docs/hyperliquid/)
-- [Kraken](https://sieblyio.github.io/docs/kraken/)
-- [KuCoin](https://sieblyio.github.io/docs/kucoin/)
-- [OKX](https://sieblyio.github.io/docs/okx/)
+- [Binance](https://docs.siebly.com/binance/)
+- [Bitget](https://docs.siebly.com/bitget/)
+- [Bybit](https://docs.siebly.com/bybit/)
+- [Coinbase](https://docs.siebly.com/coinbase/)
+- [Gate.com](https://docs.siebly.com/gateio/)
+- [HTX](https://docs.siebly.com/htx/)
+- [Hyperliquid](https://docs.siebly.com/hyperliquid/)
+- [Kraken](https://docs.siebly.com/kraken/)
+- [KuCoin](https://docs.siebly.com/kucoin/)
+- [OKX](https://docs.siebly.com/okx/)
 
 Each SDK has quickstarts for Node.js (JavaScript and TypeScript), Bun, Deno, and Cloudflare Workers. The guides also cover browser apps built with Vite using plain JavaScript or React, Next.js server routes, and React Native apps built with Expo for iOS and Android mobile development.
 
@@ -120,7 +120,11 @@ npm run check:public
 
 ## Publishing
 
-After a successful GitHub Pages deployment, the `search` job indexes the pages in the deployed sitemap outside `/api/`, plus the Bybit REST and WebSocket clients and the types named in Bybit guides or linked from the constructors and guide methods. It converts the rendered article to Markdown so included examples match the page. Search results carry the GitHub Pages URL in `item.metadata.source_url`. Bybit API references carry `doc_kind: api_reference`. For a reference-only lookup, pass `{"doc_kind":"api_reference"}` in `ai_search_options.retrieval.filters`. The instance defines `doc_kind` as a text metadata field. The job skips unchanged documents and removes retired pages that it previously uploaded.
+Build for `https://sieblyio.github.io/docs/` as shown above. Leave the GitHub Pages custom domain empty so existing links continue serving the site. Both hosts publish canonical links, structured data, sitemaps and discovery files for `https://docs.siebly.com/`. For example, `/docs/bybit/guides/websockets.html` on Pages corresponds to `/bybit/guides/websockets.html` on the canonical host.
+
+The [Cloudflare Worker](scripts/docs-worker.mjs) serves the public Pages release at the root of `docs.siebly.com`. It adjusts the VitePress base, asset paths, navigation and analytics for that host. A normal Pages deployment updates both hosts. Build validation checks links and assets under both paths. If the Worker or its shared URL handling changes, deploy it separately with `wrangler deploy --config wrangler.jsonc` from an authenticated Cloudflare account. Verify both portals, a nested SDK guide and the sitemap after deployment.
+
+After a successful GitHub Pages deployment, the `search` job indexes the pages in the deployed sitemap outside `/api/`, plus the Bybit REST and WebSocket clients and the types named in Bybit guides or linked from the constructors and guide methods. It converts the rendered article to Markdown so included examples match the page. Search results carry the canonical URL in `item.metadata.source_url`. Bybit API references carry `doc_kind: api_reference`. For a reference-only lookup, pass `{"doc_kind":"api_reference"}` in `ai_search_options.retrieval.filters`. The instance defines `doc_kind` as a text metadata field. The job skips unchanged documents and removes retired pages that it previously uploaded.
 
 The `indexnow` job then waits until that published revision is live and submits documentation URLs to [IndexNow](https://www.indexnow.org/) so Bing can pick them up quickly. The build snapshots the live sitemap first, and the job submits new URLs plus any whose lastmod changed. The combined sitemap does not currently include lastmod, so the job falls back to the built sitemap, capped at 10,000 URLs, and skips the request if the list is empty. The ownership key is a public file at the docs root; IndexNow fetches it to verify the ping. A failed IndexNow request is logged and does not fail the deployment.
 
@@ -144,7 +148,7 @@ To check npm immediately, use **Actions > Refresh SDK releases > Run workflow** 
 
 The action locates the exact token-created `pull_request` run for the bot PR and validates its author, repository, base, head, manifest-only diff and increasing SDK versions before approving it. It waits up to 15 minutes for that real PR build, then calls the shared guarded merger directly from trusted `main` code. This avoids both redundant branch builds and reliance on a suppressed follow-up event. A dispatched branch build does not satisfy GitHub's native required-check gate. The PR build remains read-only, and merging still requires the protected **build** check and current main ancestry. The merger then dispatches publication on `main`. No new secrets or protection changes are required. An approval permission failure reports the exact run URL and stops without a fallback.
 
-To rebuild and publish the versions already recorded in `releases/package.json`, use **Actions > Build and deploy SDK documentation > Run workflow** on `main`. This does not check npm for newer versions. Each deployment's SDK versions and source identifiers are listed in [build-manifest.json](https://sieblyio.github.io/docs/build-manifest.json).
+To rebuild and publish the versions already recorded in `releases/package.json`, use **Actions > Build and deploy SDK documentation > Run workflow** on `main`. This does not check npm for newer versions. Each deployment's SDK versions and source identifiers are listed in [build-manifest.json](https://docs.siebly.com/build-manifest.json).
 
 If refresh orchestration stops before merging, rerun **Refresh SDK releases**; it reuses the PR and its real validation run. If refresh merges successfully but publication dispatch fails, use **Build and deploy SDK documentation > Run workflow** on `main` to publish the recorded versions. For Dependabot, rerunning a failed release-update job can retry publication without merging again. The release-update manual mode accepts a completed PR run ID for read-only inspection.
 
@@ -156,10 +160,10 @@ The stream's enhanced measurement setting **Page views > Page changes based on b
 
 To compare the sites in GA4 reports or Explorations, filter by **Hostname**:
 
-- Docs: `sieblyio.github.io`, with **Page path** beginning `/docs/`.
+- Use `docs.siebly.com` for the canonical docs and `sieblyio.github.io` with **Page path** beginning `/docs/` for the mirror.
 - Main website: `siebly.io` (include `www.siebly.io` if used).
 
-Docs events also carry the built-in **Content group** value `Documentation`. No custom dimension is needed. In the shared stream's **Configure tag settings > Configure your domains**, include `siebly.io` and `sieblyio.github.io` to preserve journeys between the sites.
+Docs events also carry the built-in **Content group** value `Documentation`. No custom dimension is needed. In the shared stream's **Configure tag settings > Configure your domains**, include `siebly.com`, `siebly.io` and `sieblyio.github.io` to preserve journeys between the sites.
 
 ### Interaction events
 
@@ -195,7 +199,7 @@ Useful saved reports compare views and engaged sessions across SDKs, successful 
 
 `npm run check:site-tests` covers initialization, context changes, clipboard outcomes, navigation, search and payload exclusion. Browser verification must route the production origin to a local build and intercept Google requests so test interactions do not enter production reports.
 
-The Google verification file is maintained unchanged in `shared/verification/` and copied to the site's root. After deployment, verify the URL-prefix property `https://sieblyio.github.io/docs/` in Search Console and submit `https://sieblyio.github.io/docs/sitemap.xml`. Keep the verification file in subsequent deployments.
+The Google verification file is maintained unchanged in `shared/verification/` and copied to the site's root. After deployment, verify the URL-prefix property `https://docs.siebly.com/` in Search Console and submit `https://docs.siebly.com/sitemap.xml`. Keep the verification file in subsequent deployments.
 
 ## Compatibility checks
 
