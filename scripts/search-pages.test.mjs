@@ -35,8 +35,8 @@ test('sync updates changed guides and prunes only its own retired pages after su
     async remove(id) { operations.push('delete'); records.delete(id); },
   };
   const bundle = { siteUrl: base, pages: [{ url: base, text: 'docs', estimatedTokens: 1 }, { url: base + 'bybit/', text: 'Bybit', estimatedTokens: 2 }] };
-  await sync(bundle, items);
-  await sync(bundle, items);
+  assert.equal(await sync(bundle, items), true);
+  assert.equal(await sync(bundle, items), true);
   assert.deepEqual(operations, ['upload', 'upload']);
   bundle.pages[1].docKind = 'api_reference';
   await sync(bundle, items);
@@ -101,7 +101,8 @@ test('monthly quota stops the batch immediately and reports only accepted upload
     if (++attempts === 1) return Response.json({ success: true });
     return Response.json({ errors: [{ code: 7116, message: 'monthly_ingestion_quota_exceeded' }] }, { status: 429 });
   });
-  await publish({ siteUrl: base, revision: 'test', pages: [1, 2, 3].map(n => ({ url: base + n, text: String(n), estimatedTokens: n })) });
+  const complete = await publish({ siteUrl: base, revision: 'test', pages: [1, 2, 3].map(n => ({ url: base + n, text: String(n), estimatedTokens: n })) });
+  assert.equal(complete, false);
   assert.equal(attempts, 2);
   const lines = log.mock.calls.map(call => call.arguments[0]);
   assert.ok(lines.includes('AI Search plans to upload 3 of 3 pages for an estimated 6 ingestion tokens.'));
