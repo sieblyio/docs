@@ -3,8 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 
-const publisher = 'sieblyio/docs';
-const prefix = 'siebly-docs__';
+const documentation = { publisher: 'sieblyio/docs', prefix: 'siebly-docs__' };
 const submitted = new Set(['queued', 'running', 'completed']);
 
 function matchesPage(item, page) {
@@ -12,12 +11,14 @@ function matchesPage(item, page) {
     item.metadata.source_url === page.url && item.metadata.doc_kind === page.docKind;
 }
 
-export async function sync(bundle, items) {
+export async function sync(bundle, items, { publisher, prefix } = documentation) {
+  if (!publisher || !prefix) throw new Error('Missing publication owner or key prefix.');
   const remote = await items.list();
   const existing = new Map(remote.map(item => [item.key, item]));
   const desired = new Map();
   for (const page of bundle.pages) {
-    if (!page.url.startsWith(bundle.siteUrl)) throw new Error('Unexpected documentation URL: ' + page.url);
+    if (!page.url.startsWith(bundle.siteUrl)) throw new Error('Unexpected page URL: ' + page.url);
+    if (!Number.isSafeInteger(page.estimatedTokens) || page.estimatedTokens < 1) throw new Error('Missing token estimate for ' + page.url);
     const key = prefix + (page.url.slice(bundle.siteUrl.length).replaceAll('/', '__') || 'home') + '.md';
     if (desired.has(key) || key.length > 128) throw new Error('Invalid or duplicate item key: ' + key);
     if (existing.has(key) && existing.get(key).metadata?.publisher !== publisher) throw new Error('Item key is already in use: ' + key);
@@ -25,16 +26,27 @@ export async function sync(bundle, items) {
     desired.set(key, { ...page, digest: createHash('sha256').update(page.text).digest('hex') });
   }
   if (!desired.size) throw new Error('Refusing to sync an empty publication.');
-  let changed = 0;
-  for (const [key, page] of desired) {
+  const changes = [...desired].filter(([key, page]) => {
     const old = existing.get(key);
     // A matching item that is still queued or running is already on its way. Uploading it again would restart its indexing.
-    if (submitted.has(old?.status) && old.next_action !== 'DELETE' && matchesPage(old, page)) continue;
-    const form = new FormData();
-    form.set('file', new Blob([page.text], { type: 'text/markdown' }), key);
-    form.set('metadata', JSON.stringify({ publisher, source_url: page.url, content_digest: page.digest, doc_kind: page.docKind }));
-    await items.upload(form);
-    changed++;
+    return !submitted.has(old?.status) || old.next_action === 'DELETE' || !matchesPage(old, page);
+  });
+  const planned = changes.reduce((sum, [, page]) => sum + page.estimatedTokens, 0);
+  console.log('AI Search plans to upload ' + changes.length + ' of ' + desired.size +
+    ' pages for an estimated ' + planned + ' ingestion tokens.');
+  let changed = 0;
+  let accepted = 0;
+  try {
+    for (const [key, page] of changes) {
+      const form = new FormData();
+      form.set('file', new Blob([page.text], { type: 'text/markdown' }), key);
+      form.set('metadata', JSON.stringify({ publisher, source_url: page.url, content_digest: page.digest, doc_kind: page.docKind }));
+      await items.upload(form);
+      changed++;
+      accepted += page.estimatedTokens;
+    }
+  } finally {
+    console.log('AI Search accepted ' + changed + ' uploads for an estimated ' + accepted + ' ingestion tokens.');
   }
   const deadline = Date.now() + 15 * 60_000;
   while (true) {
@@ -62,34 +74,39 @@ export async function sync(bundle, items) {
     await items.remove(item.id);
     removed++;
   }
-  console.log('Indexed ' + desired.size + ' documentation pages (' + changed + ' uploaded, ' + removed + ' removed).');
+  console.log('Indexed ' + desired.size + ' pages (' + changed + ' uploaded, ' + removed + ' removed).');
 }
 
-async function main() {
-  const bundle = JSON.parse(await readFile(process.argv[2], 'utf8'));
+// Each caller supplies its own trusted publication scope, independently of the build artifact.
+export async function publish(bundle, scope = documentation) {
   const { CLOUDFLARE_AI_SEARCH_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: account, CLOUDFLARE_AI_SEARCH_INSTANCE: instance, GITHUB_SHA: revision } = process.env;
-  if (!account || !instance || !token || !revision || revision !== bundle.revision) throw new Error('Missing AI Search configuration or mismatched build revision.');
-  const live = new URL('build-manifest.json', bundle.siteUrl);
-  live.searchParams.set('revision', revision);
-  const published = await fetch(live, { signal: AbortSignal.timeout(30_000) });
-  if (!published.ok || (await published.json()).documentationRevision !== revision) throw new Error('The canonical site does not serve the expected build revision.');
+  if (!account || !instance || !token || !revision || revision !== bundle.revision ||
+      process.env.GITHUB_REPOSITORY !== scope.publisher || process.env.GITHUB_REF !== 'refs/heads/main') {
+    throw new Error('Missing AI Search configuration or mismatched publication.');
+  }
   const endpoint = 'https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(account) +
     '/ai-search/namespaces/default/instances/' + encodeURIComponent(instance) + '/items';
   async function request(suffix, options = {}) {
     for (let attempt = 0; ; attempt++) {
       const response = await fetch(endpoint + suffix, { ...options, headers: { Authorization: 'Bearer ' + token }, redirect: 'error', signal: AbortSignal.timeout(60_000) });
+      if (response.status === 429) {
+        const body = await response.json().catch(() => null);
+        if (body?.errors?.some(error => error.message === 'monthly_ingestion_quota_exceeded')) {
+          throw new MonthlyQuotaError();
+        }
+      }
       if ((response.status === 429 || response.status >= 500) && attempt < 4) {
         await delay(Math.max(2 ** attempt, Number(response.headers.get('retry-after')) || 0) * 1000);
         continue;
       }
-      if (!response.ok) throw new Error('Cloudflare Items API ' + response.status + ': ' + (await response.text()).slice(0, 500));
+      if (!response.ok) throw new Error('Cloudflare Items API returned HTTP ' + response.status);
       if (response.status === 204) return;
       const body = await response.json();
-      if (!body.success) throw new Error('Cloudflare Items API: ' + JSON.stringify(body.errors));
+      if (!body.success) throw new Error('Cloudflare Items API failed with codes ' + body.errors?.map(error => error.code).join(', '));
       return body;
     }
   }
-  await sync(bundle, {
+  const items = {
     async list() {
       const all = [];
       for (let page = 1; ; page++) {
@@ -100,7 +117,24 @@ async function main() {
     },
     upload: form => request('', { method: 'POST', body: form }),
     remove: id => request('/' + encodeURIComponent(id), { method: 'DELETE' }),
-  });
+  };
+  try {
+    await sync(bundle, items, scope);
+  } catch (error) {
+    if (!(error instanceof MonthlyQuotaError)) throw error;
+    console.log('::warning::Cloudflare monthly_ingestion_quota_exceeded. AI Search is incomplete. The next publication will retry outstanding pages.');
+  }
+}
+
+class MonthlyQuotaError extends Error {}
+
+async function main() {
+  const bundle = JSON.parse(await readFile(process.argv[2], 'utf8'));
+  const live = new URL('build-manifest.json', bundle.siteUrl);
+  live.searchParams.set('revision', bundle.revision);
+  const published = await fetch(live, { signal: AbortSignal.timeout(30_000) });
+  if (!published.ok || (await published.json()).documentationRevision !== bundle.revision) throw new Error('The canonical site does not serve the expected build revision.');
+  await publish(bundle);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

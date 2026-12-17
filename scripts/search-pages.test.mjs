@@ -4,7 +4,8 @@ import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { collectPages } from './search-pages.mjs';
-import { sync } from './publish-search.mjs';
+import { publish, sync } from './publish-search.mjs';
+import { estimatePages, estimateTokens } from './search-tokens.mjs';
 
 const base = 'https://docs.siebly.com/';
 test('the sitemap selects the rendered article, keeps code and canonical links, and skips API pages', async t => {
@@ -33,7 +34,7 @@ test('sync updates changed guides and prunes only its own retired pages after su
     },
     async remove(id) { operations.push('delete'); records.delete(id); },
   };
-  const bundle = { siteUrl: base, pages: [{ url: base, text: 'docs' }, { url: base + 'bybit/', text: 'Bybit' }] };
+  const bundle = { siteUrl: base, pages: [{ url: base, text: 'docs', estimatedTokens: 1 }, { url: base + 'bybit/', text: 'Bybit', estimatedTokens: 2 }] };
   await sync(bundle, items);
   await sync(bundle, items);
   assert.deepEqual(operations, ['upload', 'upload']);
@@ -50,6 +51,62 @@ test('sync updates changed guides and prunes only its own retired pages after su
   assert.deepEqual(operations, ['upload', 'upload', 'upload', 'upload', 'delete']);
   assert.ok(records.has('other'));
   assert.equal(records.get('siebly-docs__home.md').metadata.source_url, base);
+});
+
+test('estimates include overlap only when a page crosses a chunk boundary', () => {
+  assert.deepEqual([1, 1024, 1025, 1946, 1947].map(estimateTokens), [1, 1024, 1127, 2048, 2151]);
+  const pages = [{ text: 'hello world' }, { text: '<|endoftext|>' }];
+  estimatePages(pages);
+  assert.equal(pages[0].estimatedTokens, 2);
+  assert.ok(pages[1].estimatedTokens > 0);
+});
+
+test('a second publisher skips pending pages, reports zero on repeat and only prunes its own items', async t => {
+  const log = t.mock.method(console, 'log', () => {});
+  const scope = { publisher: 'org/site', prefix: 'site__' };
+  const pages = [{ url: base, text: 'Hello', estimatedTokens: 4 }];
+  const records = [{ id: 'keep', key: 'siebly-docs__retired.md', source_id: 'builtin', metadata: { publisher: 'sieblyio/docs' } }];
+  const items = {
+    list: async () => records,
+    upload: async form => records.push({ key: form.get('file').name, source_id: 'builtin',
+      metadata: JSON.parse(form.get('metadata')), status: 'completed', chunks_count: 1 }),
+    remove: async () => assert.fail('Unexpected deletion'),
+  };
+  await sync({ siteUrl: base, pages }, items, scope);
+  assert.equal(records[1].key, 'site__home.md');
+  records[1].status = 'running';
+  let lists = 0;
+  items.list = async () => {
+    if (++lists === 2) records[1].status = 'completed';
+    return records;
+  };
+  pages[0].estimatedTokens = 5;
+  await sync({ siteUrl: base, pages }, items, scope);
+  assert.equal(records.length, 2);
+  const lines = log.mock.calls.map(call => call.arguments[0]);
+  assert.ok(lines.includes('AI Search accepted 1 uploads for an estimated 4 ingestion tokens.'));
+  assert.ok(lines.includes('AI Search plans to upload 0 of 1 pages for an estimated 0 ingestion tokens.'));
+});
+
+test('monthly quota stops the batch immediately and reports only accepted uploads', async t => {
+  const log = t.mock.method(console, 'log', () => {});
+  const env = process.env;
+  process.env = { ...env, CLOUDFLARE_AI_SEARCH_TOKEN: 'test', CLOUDFLARE_ACCOUNT_ID: 'test',
+    CLOUDFLARE_AI_SEARCH_INSTANCE: 'test', GITHUB_SHA: 'test', GITHUB_REPOSITORY: 'sieblyio/docs', GITHUB_REF: 'refs/heads/main' };
+  t.after(() => { process.env = env; });
+  let attempts = 0;
+  t.mock.method(globalThis, 'fetch', async (_, options) => {
+    if (!options.method) return Response.json({ success: true, result: [] });
+    assert.equal(options.method, 'POST');
+    if (++attempts === 1) return Response.json({ success: true });
+    return Response.json({ errors: [{ code: 7116, message: 'monthly_ingestion_quota_exceeded' }] }, { status: 429 });
+  });
+  await publish({ siteUrl: base, revision: 'test', pages: [1, 2, 3].map(n => ({ url: base + n, text: String(n), estimatedTokens: n })) });
+  assert.equal(attempts, 2);
+  const lines = log.mock.calls.map(call => call.arguments[0]);
+  assert.ok(lines.includes('AI Search plans to upload 3 of 3 pages for an estimated 6 ingestion tokens.'));
+  assert.ok(lines.includes('AI Search accepted 1 uploads for an estimated 1 ingestion tokens.'));
+  assert.ok(lines.some(line => line.startsWith('::warning::Cloudflare monthly_ingestion_quota_exceeded')));
 });
 
 test('Bybit references follow guide symbols and client signatures without crawling other types', async t => {

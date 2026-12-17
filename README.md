@@ -128,7 +128,9 @@ After a successful GitHub Pages deployment, the `search` job indexes the pages i
 
 The `indexnow` job then waits until that published revision is live and submits documentation URLs to [IndexNow](https://www.indexnow.org/) so Bing can pick them up quickly. The build snapshots the live sitemap first, and the job submits new URLs plus any whose lastmod changed. The combined sitemap does not currently include lastmod, so the job falls back to the built sitemap, capped at 10,000 URLs, and skips the request if the list is empty. The ownership key is a public file at the docs root; IndexNow fetches it to verify the ping. A failed IndexNow request is logged and does not fail the deployment.
 
-The main-only `github-pages` environment supplies the `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_SEARCH_INSTANCE` variables and the `CLOUDFLARE_AI_SEARCH_TOKEN` secret with AI Search Edit permission. If an indexing step fails, rerun the failed job while its revision is still deployed.
+The build estimates the full set with `cl100k_base`, 1,024-token chunks and 10% overlap. The search job reports estimates for planned changes and accepted uploads separately. Cloudflare counts the final parsed chunks, so actual usage can differ. The tokenizer runs during the build without Cloudflare credentials.
+
+The main-only `github-pages` environment supplies the `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_SEARCH_INSTANCE` variables and the `CLOUDFLARE_AI_SEARCH_TOKEN` secret with AI Search Edit permission. A monthly quota warning means the search index is incomplete. The next publication retries outstanding pages. To retry after the quota resets, rerun the search job for the live revision or dispatch the publishing workflow on main.
 
 Set **Settings > Pages > Source** to **GitHub Actions** and allow deployments from `main` in the `github-pages` environment.
 
