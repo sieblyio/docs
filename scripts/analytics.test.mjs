@@ -137,6 +137,26 @@ test('navigation records SDK choice and sanitized destination without exposing c
   assert.equal(JSON.stringify(app.events()).includes('secret'), false);
 });
 
+test('header clicks identify the Siebly site and comparable destination without query data', () => {
+  for (const [page, host, path, type] of [
+    ['', 'siebly.com', '/', 'internal'],
+    ['', 'siebly.io', '/', 'internal'],
+    ['gateio/reference.html', 'siebly.com', '/sdk/gateio/', 'sdk_guide'],
+    ['gateio/reference.html', 'siebly.io', '/sdk/gate/javascript', 'sdk_guide'],
+  ]) {
+    const app = browser(siteUrl + page); app.run();
+    const link = new Element({ attributes: { href: `https://${host}${path}?token=secret#unused` } });
+    link.parents = { 'a[href]': link, 'header, .VPNav': new Element() };
+    app.dispatch('click', link);
+    const [event] = app.events('navigation_click');
+    assert.equal(event.parameters.section_id, 'header');
+    assert.equal(event.parameters.destination_host, host);
+    assert.equal(event.parameters.destination_path, path);
+    assert.equal(event.parameters.destination_type, type);
+    assert.equal(JSON.stringify(event).includes('secret'), false);
+  }
+});
+
 test('a router history update keeps click attribution on the source until the next page renders', () => {
   const app = browser(siteUrl + 'bybit/'); app.run();
   const link = new Element({ attributes: { href: siteUrl + 'bybit/getting-started.html' } });

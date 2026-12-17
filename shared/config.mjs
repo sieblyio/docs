@@ -85,6 +85,7 @@ export default function siteConfig(data, docs) {
           { text: 'All SDKs', link: originUrl, target: '_self' },
           ...catalogue.map((entry) => ({ text: entry.name, link: new URL(`${entry.id}/`, originUrl).href, target: '_self' })),
         ] },
+        { text: 'Siebly.com', link: `https://siebly.com/sdk/${sdkId}/` },
         { text: 'Siebly.io', link: sdk.website },
       ],
       // Full symbol catalogues live in All exports and search. Repeating every

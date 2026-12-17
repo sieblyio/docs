@@ -38,6 +38,14 @@
 .VPNavBarTitle .logo { width: 98px; height: 28px; margin-right: 0; }
 .VPNavBar { border-bottom: 1px solid var(--vp-c-divider); }
 .VPNavBarSearch { flex-grow: 1; }
+/* Keep both site links and search visible between the mobile menu and wide desktop layouts. */
+@media (min-width: 768px) and (max-width: 1079px) {
+  .VPNavBar .wrapper { padding: 0 16px; }
+  .VPNavBar .VPNavBarSearch { padding-left: 16px; }
+  .VPNavBar .DocSearch-Button-Keys { display: none; }
+  .VPNavBar .DocSearch-Button-Placeholder { padding-right: 0; }
+  .VPNavBar .VPNavBarMenuLink, .VPNavBarMenuGroup .button { padding: 0 7px; }
+}
 .VPSidebar { border-right: 1px solid var(--vp-c-divider); }
 .sdk-context { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; padding: 24px 0; border-bottom: 1px solid var(--vp-c-divider); }
 .sdk-context strong { font-size: 14px; font-weight: 600; line-height: 22px; }

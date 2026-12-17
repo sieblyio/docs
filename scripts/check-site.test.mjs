@@ -1,13 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { copyFile, mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { copyFile, mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
-import { root } from './context.mjs';
+import { parse } from 'node-html-parser';
+import { catalogue, root } from './context.mjs';
+import { assemblePortal } from './portal.mjs';
+import siteConfig from '../shared/config.mjs';
 import { checkSite } from './check-site.mjs';
 import { searchConsoleFile } from '../shared/site-services.mjs';
 import { docsStartupHtml } from '../shared/page-modules.mjs';
+
+test('the portal and each SDK header link to both Siebly sites in the same order', async (t) => {
+  const originUrl = 'http://localhost:4173/';
+  await mkdir(path.join(root, 'tmp'), { recursive: true });
+  const dir = await mkdtemp(path.join(root, 'tmp/portal-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  await assemblePortal(dir, { siteUrl: originUrl, indexable: false, sdks: {} });
+  const page = parse(await readFile(path.join(dir, 'index.html'), 'utf8'));
+  assert.deepEqual(page.querySelectorAll('header nav a').map(a => [a.text, a.getAttribute('href')]), [
+    ['Siebly.com ↗', 'https://siebly.com/'],
+    ['Siebly.io ↗', 'https://siebly.io/'],
+    ['GitHub ↗', 'https://github.com/sieblyio'],
+  ]);
+
+  const sdks = await catalogue();
+  for (const sdk of sdks) {
+    const siteUrl = new URL(sdk.id + '/', originUrl).href;
+    const { themeConfig } = siteConfig({ sdk, catalogue: sdks, siteUrl, originUrl, indexable: false });
+    assert.deepEqual(themeConfig.nav.slice(-2), [
+      { text: 'Siebly.com', link: `https://siebly.com/sdk/${sdk.id}/` },
+      { text: 'Siebly.io', link: sdk.website },
+    ]);
+  }
+});
 
 test('SDK startup leaves the article alone if its page module cannot run', async (t) => {
   const base = '/docs/gateio/';

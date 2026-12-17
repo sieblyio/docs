@@ -6,7 +6,7 @@ body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 var(--s
 a { color:var(--blue); text-decoration:none; }
 a:focus-visible { outline:3px solid var(--blue); outline-offset:5px; }
 header { height:72px; border-bottom:1px solid var(--line); padding:0 40px; display:flex; align-items:center; justify-content:space-between; }
-header img { display:block; } nav { display:flex; gap:26px; font-size:14px; } nav a { color:var(--muted); }
+header img { display:block; } nav { display:flex; gap:26px; font-size:14px; } nav a { color:var(--muted); white-space:nowrap; }
 main { max-width:1120px; margin:0 auto; padding:68px 32px 50px; }
 .eyebrow { margin:0 0 13px; font-size:12px; letter-spacing:1.8px; color:var(--blue); font-weight:650; }
 h1 { margin:0; font-size:44px; line-height:1.2; letter-spacing:-1.5px; } .intro { color:var(--muted); font-size:19px; margin:22px 0 38px; }
@@ -19,3 +19,8 @@ code { font-size:12px; } .sdk-card p { color:var(--muted); font-size:14px; margi
 section { margin-top:42px; border-top:1px solid var(--line); padding-top:24px; } section h2 { font-size:20px; margin:0; } section p { max-width:730px; color:var(--muted); font-size:15px; margin:8px 0 14px; }
 .resources { display:flex; gap:24px; font-size:14px; } footer { border-top:1px solid var(--line); text-align:center; color:var(--muted); padding:22px; font-size:12px; }
 @media(max-width:760px) { header { padding:0 24px; } nav { gap:16px; } main { padding:40px 24px; } h1 { font-size:34px; } .intro { font-size:17px; } .sdk-grid { grid-template-columns:1fr; } }
+@media(max-width:440px) {
+  header { height:auto; flex-direction:column; gap:4px; padding:14px 12px 4px; }
+  nav { flex-wrap:wrap; justify-content:center; gap:0 16px; }
+  nav a { display:flex; align-items:center; min-height:44px; }
+}

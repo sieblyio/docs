@@ -101,7 +101,7 @@
     if (['mailto:', 'tel:'].includes(url.protocol)) return { destination_type: 'contact' };
     if (!['https:', 'http:'].includes(url.protocol)) return null;
     const docs = url.origin === settings.siteOrigin && url.pathname.startsWith(settings.siteBase);
-    const website = url.hostname === 'siebly.io' || url.hostname === 'www.siebly.io';
+    const website = ['siebly.com', 'www.siebly.com', 'siebly.io', 'www.siebly.io'].includes(url.hostname);
     let type = 'external';
     const sdk = sdkFor(url) || sdks.find((entry) => [entry.repository, `https://www.npmjs.com/package/${entry.packageName}`].some((value) => {
       const known = urlFor(value);
