@@ -54,7 +54,7 @@ export async function sync(bundle, items, { publisher, prefix } = documentation)
     const pending = [];
     for (const [key, page] of desired) {
       const item = indexed.get(key);
-      if (item?.status === 'error' || item?.status === 'skipped') throw new Error(key + ': ' + (item.error || item.status));
+      if (item?.status === 'error' || item?.status === 'skipped') throw new Error(key + ': indexing ' + item.status);
       if (item?.status !== 'completed' || item.next_action || !item.chunks_count ||
           !matchesPage(item, page)) pending.push(key);
     }
@@ -63,7 +63,7 @@ export async function sync(bundle, items, { publisher, prefix } = documentation)
       // Indexing continues on Cloudflare after the job ends, so a slow queue should not fail the deploy.
       // Retired pages stay until a later run sees every page indexed.
       console.log('::warning::AI Search is still indexing ' + pending.length + ' documents, including ' + pending[0] + '. Uploaded ' + changed + ' and left removals for the next run.');
-      return;
+      return false;
     }
     console.log('Waiting for ' + pending.length + ' indexed documents.');
     await delay(10_000);
@@ -75,6 +75,7 @@ export async function sync(bundle, items, { publisher, prefix } = documentation)
     removed++;
   }
   console.log('Indexed ' + desired.size + ' pages (' + changed + ' uploaded, ' + removed + ' removed).');
+  return true;
 }
 
 // Each caller supplies its own trusted publication scope, independently of the build artifact.
@@ -119,10 +120,11 @@ export async function publish(bundle, scope = documentation) {
     remove: id => request('/' + encodeURIComponent(id), { method: 'DELETE' }),
   };
   try {
-    await sync(bundle, items, scope);
+    return await sync(bundle, items, scope);
   } catch (error) {
     if (!(error instanceof MonthlyQuotaError)) throw error;
     console.log('::warning::Cloudflare monthly_ingestion_quota_exceeded. AI Search is incomplete. The next publication will retry outstanding pages.');
+    return false;
   }
 }
 
@@ -134,7 +136,13 @@ async function main() {
   live.searchParams.set('revision', bundle.revision);
   const published = await fetch(live, { signal: AbortSignal.timeout(30_000) });
   if (!published.ok || (await published.json()).documentationRevision !== bundle.revision) throw new Error('The canonical site does not serve the expected build revision.');
-  await publish(bundle);
+  if (process.argv.includes('--check-only')) {
+    if (!bundle.revision || bundle.revision !== process.env.GITHUB_SHA || !bundle.pages?.length) throw new Error('Invalid live bundle.');
+    console.log('Verified the live revision and ' + bundle.pages.length + ' search pages without uploading.');
+    return;
+  }
+  const complete = await publish(bundle);
+  if (process.argv.includes('--require-complete') && !complete) throw new Error('AI Search import is incomplete.');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

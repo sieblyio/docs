@@ -130,7 +130,9 @@ The `indexnow` job then waits until that published revision is live and submits 
 
 The build estimates the full set with `cl100k_base`, 1,024-token chunks and 10% overlap. The search job reports estimates for planned changes and accepted uploads separately. Cloudflare counts the final parsed chunks, so actual usage can differ. The tokenizer runs during the build without Cloudflare credentials.
 
-The main-only `github-pages` environment supplies the `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_SEARCH_INSTANCE` variables and the `CLOUDFLARE_AI_SEARCH_TOKEN` secret with AI Search Edit permission. A monthly quota warning means the search index is incomplete. The next publication retries outstanding pages. To retry after the quota resets, rerun the search job for the live revision or dispatch the publishing workflow on main.
+The main-only `github-pages` environment supplies encrypted secrets for `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_AI_SEARCH_INSTANCE` and `CLOUDFLARE_AI_SEARCH_TOKEN`. The token needs AI Search Edit permission. A monthly quota warning means the search index is incomplete. The next publication retries outstanding pages.
+
+The search bundle is retained for 30 days. On 1 through 7 January 2027, the scheduled search import rechecks the deployed main revision and retries outstanding pages from that revision's successful build. It fails on incomplete indexing. Running the import workflow manually validates the artifact and revision without sending any uploads.
 
 Set **Settings > Pages > Source** to **GitHub Actions** and allow deployments from `main` in the `github-pages` environment.
 

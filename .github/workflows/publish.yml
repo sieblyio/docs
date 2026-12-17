@@ -66,7 +66,7 @@ jobs:
           path: .work/search-pages.json
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
       - name: Upload validated Pages output
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -151,8 +151,8 @@ jobs:
           path: .work/
       - name: Sync published guides to Cloudflare AI Search
         env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_AI_SEARCH_INSTANCE: ${{ vars.CLOUDFLARE_AI_SEARCH_INSTANCE }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_AI_SEARCH_INSTANCE: ${{ secrets.CLOUDFLARE_AI_SEARCH_INSTANCE }}
           CLOUDFLARE_AI_SEARCH_TOKEN: ${{ secrets.CLOUDFLARE_AI_SEARCH_TOKEN }}
         run: node scripts/publish-search.mjs .work/search-pages.json
 
