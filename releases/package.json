@@ -2,7 +2,7 @@
   "name": "siebly-sdk-release-inputs",
   "private": true,
   "dependencies": {
-    "@siebly/hyperliquid-api": "1.0.5",
+    "@siebly/hyperliquid-api": "1.1.0",
     "bybit-api": "4.9.0",
     "binance": "3.7.0",
     "@siebly/kraken-api": "1.2.0",
