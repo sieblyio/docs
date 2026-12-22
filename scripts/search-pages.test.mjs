@@ -110,7 +110,7 @@ test('monthly quota stops the batch immediately and reports only accepted upload
   assert.ok(lines.some(line => line.startsWith('::warning::Cloudflare monthly_ingestion_quota_exceeded')));
 });
 
-test('Bybit references follow guide symbols and client signatures without crawling other types', async t => {
+test('references follow each SDK’s own guide symbols and client signatures', async t => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'search-refs-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const files = new Map([
@@ -120,14 +120,20 @@ test('Bybit references follow guide symbols and client signatures without crawli
     ['bybit/api/classes/WebsocketAPIClient.html', '<h1>WebsocketAPIClient</h1>'],
     ['bybit/api/interfaces/OrderParamsV5.html', '<h1>OrderParamsV5</h1><h2 id="properties">Properties</h2><table><thead><tr><th>Property</th></tr></thead><tbody><tr><td>symbol</td></tr><tr><td>price?</td></tr></tbody></table><a href="Other.html">Other</a>'],
     ['bybit/api/type-aliases/NamedType.html', '<h1>NamedType</h1>'],
+    ['htx/guides/market-data.html', '<h1>Market data</h1><a href="../api/classes/FuturesClient.html#getlinearswapcontractinfo">Contract info</a>'],
+    ['htx/api/classes/SpotClient.html', '<h1>SpotClient</h1>'],
+    ['htx/api/classes/FuturesClient.html', '<h1>FuturesClient</h1><h3 id="getlinearswapcontractinfo">getLinearSwapContractInfo()</h3><p><a href="../interfaces/FuturesGetContractInfoReq.html">params</a></p>'],
+    ['htx/api/classes/WebsocketClient.html', '<h1>WebsocketClient</h1>'],
+    ['htx/api/classes/WebsocketAPIClient.html', '<h1>WebsocketAPIClient</h1>'],
+    ['htx/api/interfaces/FuturesGetContractInfoReq.html', '<h1>FuturesGetContractInfoReq</h1>'],
   ]);
-  const excluded = ['bybit/api/interfaces/Other.html', 'kraken/api/classes/WebsocketClient.html'];
+  const excluded = ['bybit/api/interfaces/Other.html', 'htx/api/type-aliases/NamedType.html'];
   const routes = [...files.keys(), ...excluded];
   await writeFile(path.join(dir, 'build-manifest.json'), JSON.stringify({ indexable: true, siteUrl: 'https://sieblyio.github.io/docs/', documentationRevision: '123' }));
   await writeFile(path.join(dir, 'sitemap.xml'), '<urlset>' + routes.map(route => '<url><loc>' + base + route + '</loc></url>').join('') + '</urlset>');
   for (const [route, body] of files) {
     await mkdir(path.dirname(path.join(dir, route)), { recursive: true });
-    await writeFile(path.join(dir, route), '<title>Bybit</title><link rel="canonical" href="' + base + route + '"><main>' + body + '</main>');
+    await writeFile(path.join(dir, route), '<title>SDK</title><link rel="canonical" href="' + base + route + '"><main>' + body + '</main>');
   }
   const { pages } = await collectPages(dir);
   assert.deepEqual(pages.map(page => page.url).sort(), [...files.keys()].map(route => base + route).sort());
@@ -135,4 +141,7 @@ test('Bybit references follow guide symbols and client signatures without crawli
   assert.ok(pages.filter(page => page.url.includes('/api/')).every(page => page.docKind === 'api_reference'));
   assert.match(reference.text, /Used by RestClientV5.submitOrder\./);
   assert.match(reference.text, /Required fields on OrderParamsV5: symbol\./);
+  const contract = pages.find(page => page.url.endsWith('/FuturesGetContractInfoReq.html'));
+  assert.match(contract.text, /HTX SDK API reference for FuturesGetContractInfoReq/);
+  assert.match(contract.text, /Used by FuturesClient\.getLinearSwapContractInfo\./);
 });
