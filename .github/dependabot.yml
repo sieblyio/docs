@@ -15,6 +15,10 @@ updates:
       - dependency-name: '@siebly/kraken-api'
       - dependency-name: coinbase-api
       - dependency-name: okx-api
+      - dependency-name: bitget-api
+      - dependency-name: gateio-api
+      - dependency-name: kucoin-api
+      - dependency-name: '@siebly/htx-api'
     groups:
       sdk-releases:
         patterns:
@@ -24,6 +28,10 @@ updates:
           - '@siebly/kraken-api'
           - coinbase-api
           - okx-api
+          - bitget-api
+          - gateio-api
+          - kucoin-api
+          - '@siebly/htx-api'
     cooldown:
       exclude:
         - '@siebly/hyperliquid-api'
@@ -32,3 +40,7 @@ updates:
         - '@siebly/kraken-api'
         - coinbase-api
         - okx-api
+        - bitget-api
+        - gateio-api
+        - kucoin-api
+        - '@siebly/htx-api'
