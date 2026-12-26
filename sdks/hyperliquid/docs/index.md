@@ -75,10 +75,11 @@ The [quickstart](/getting-started) is a public price request in plain JavaScript
 - [Use Testnet](/guides/testing-environments).
 - [Stay within rate limits](/guides/rate-limits).
 - [Prepare for production](/guides/production) or [troubleshoot a problem](/guides/troubleshooting).
+- [Read the Hyperliquid SDK FAQ](/faq/).
 - [Browse the complete API reference](/reference).
 
 ## Using the SDK
 
 [Error handling](/guides/errors) covers failed requests and rejected orders. [Production usage](/guides/production) covers retries, recovery and shutdown. Start with [Troubleshooting](/guides/troubleshooting) for a specific failure.
 
-For an overview of the [Hyperliquid JavaScript SDK](https://siebly.io/sdk/hyperliquid/javascript) and a longer walkthrough, see the [Hyperliquid JavaScript tutorial on Siebly.io](https://siebly.io/sdk/hyperliquid/javascript/tutorial).
+For an overview of the [Hyperliquid JavaScript SDK](https://siebly.io/sdk/hyperliquid/javascript) ([Siebly.com](https://siebly.com/sdk/hyperliquid/)) and a longer walkthrough, see the [Hyperliquid JavaScript tutorial on Siebly.io](https://siebly.io/sdk/hyperliquid/javascript/tutorial).

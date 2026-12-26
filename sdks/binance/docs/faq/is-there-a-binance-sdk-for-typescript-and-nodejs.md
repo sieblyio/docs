@@ -16,9 +16,9 @@ Yes. The [`binance`](https://www.npmjs.com/package/binance) package on npm is th
 
 ## What it covers
 
-- **REST:** `MainClient` for Spot and account features, `USDMClient` for USD-M futures and `CoinMClient` for COIN-M futures. See [Clients](/clients).
+- **REST:** `MainClient` for Spot and account features, `USDMClient` for USD-M futures (`/fapi/*`), `CoinMClient` for COIN-M futures (`/dapi/*`) and `PortfolioClient` for Portfolio Margin, all in one typed package. See [Clients](/clients).
 - **WebSockets:** `WebsocketClient` for market and account streams, and `WebsocketAPIClient` for request and response calls. See [WebSocket streams](/guides/websockets).
-- **Keys:** HMAC, RSA and Ed25519 keys, detected from the secret you pass. See [API key setup](/guides/api-key).
+- **Keys:** HMAC, RSA and Ed25519 keys, detected from the secret you pass. Always restrict keys with strict IP whitelists and grant only the minimum permissions required. See [API key setup](/guides/api-key).
 - **Environments:** production, Spot Testnet and demo trading. See [Testnet and demo trading](/guides/testing-environments).
 - **Runtimes:** Node.js, Bun, Deno, Cloudflare Workers, and browser and mobile apps. See the [framework and runtime guides](/environments/node).
 
@@ -38,5 +38,6 @@ Follow the [Node.js quickstart](/getting-started) for the full project setup, or
 - [Public market data over REST](/guides/market-data)
 - [Public streams over WebSocket](/guides/websockets)
 - [Binance JavaScript tutorial on Siebly.io](https://siebly.io/sdk/binance/javascript/tutorial)
+- [Binance SDK overview on Siebly.com](https://siebly.com/sdk/binance/)
 - [Source code on GitHub](https://github.com/sieblyio/binance)
 - [More Binance SDK questions](/faq/)

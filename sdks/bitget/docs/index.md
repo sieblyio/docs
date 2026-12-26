@@ -32,3 +32,4 @@ Start with the [Node.js quickstart](/getting-started), which uses V3 to read a p
 - [Place, amend and cancel a UTA Spot order](/guides/orders).
 - [Send UTA WebSocket API commands](/guides/websocket-api).
 - Choose a [runtime setup](/compatibility), including [Cloudflare Workers](/environments/cloudflare-workers), or browse the [API reference](/reference).
+- [Read the Bitget SDK FAQ](/faq/) or visit the [Bitget SDK overview on Siebly.com](https://siebly.com/sdk/bitget/).

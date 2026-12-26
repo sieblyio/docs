@@ -32,3 +32,4 @@ Follow the [Node.js quickstart](/getting-started) to read a public Bitcoin price
 - [Place, amend and cancel Spot orders](/guides/orders).
 - [Send WebSocket API requests](/guides/websocket-api).
 - [Configure your clients](/guides/configuration), [prepare for production](/guides/production) or [browse the reference](/reference).
+- [Read the KuCoin SDK FAQ](/faq/) or visit the [KuCoin SDK overview on Siebly.com](https://siebly.com/sdk/kucoin/).

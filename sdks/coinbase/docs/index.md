@@ -34,3 +34,4 @@ Coinbase's API families have different accounts, credentials and protocols. The 
 - [Observe private account updates](/guides/private-streams).
 - [Choose another Coinbase API](/products).
 - [Prepare for production](/guides/production) or [browse the reference](/reference).
+- [Read the Coinbase SDK FAQ](/faq/) or visit the [Coinbase SDK overview on Siebly.com](https://siebly.com/sdk/coinbase/).

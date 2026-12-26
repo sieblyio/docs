@@ -35,5 +35,6 @@ Follow the [Node.js quickstart](/getting-started) to read a public BTC price. It
 - [Configure authentication](/guides/authentication).
 - [Prepare for production](/guides/production) or [troubleshoot a problem](/guides/troubleshooting).
 - [Browse the complete API reference](/reference).
+- [Read the Bybit SDK FAQ](/faq/) or visit the [Bybit SDK overview on Siebly.com](https://siebly.com/sdk/bybit/).
 
 For a longer walkthrough, see the [Bybit JavaScript tutorial on Siebly.io](https://siebly.io/sdk/bybit/javascript/tutorial).

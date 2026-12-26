@@ -31,3 +31,4 @@ Start with the [Node.js quickstart](/getting-started) to read a public Bitcoin/U
 - [Read Spot balances](/guides/authentication) and [receive private updates](/guides/private-streams).
 - [Manage Spot orders](/guides/orders) or [send WebSocket trading requests](/guides/websocket-api).
 - Choose a [runtime setup](/compatibility), including [Cloudflare Workers](/environments/cloudflare-workers), or browse the [API reference](/reference).
+- [Read the HTX SDK FAQ](/faq/) or visit the [HTX SDK overview on Siebly.com](https://siebly.com/sdk/htx/).

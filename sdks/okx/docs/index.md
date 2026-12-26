@@ -32,3 +32,4 @@ Follow the [Node.js quickstart](/getting-started) to read a public Bitcoin price
 - [Place, amend and cancel orders](/guides/orders).
 - [Send WebSocket API requests](/guides/websocket-api).
 - [Configure regional services](/guides/configuration), [prepare for production](/guides/production) or [browse the reference](/reference).
+- [Read the OKX SDK FAQ](/faq/) or visit the [OKX SDK overview on Siebly.com](https://siebly.com/sdk/okx/).

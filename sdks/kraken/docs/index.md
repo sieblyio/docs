@@ -38,3 +38,4 @@ The [Node.js quickstart](/getting-started) reads a public Bitcoin price with pla
 - [Receive private account updates](/guides/private-streams).
 - [Prepare for production](/guides/production) or [troubleshoot a problem](/guides/troubleshooting).
 - [Browse the API reference](/reference).
+- [Read the Kraken SDK FAQ](/faq/) or visit the [Kraken SDK overview on Siebly.com](https://siebly.com/sdk/kraken/).
