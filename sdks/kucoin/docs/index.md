@@ -1,15 +1,15 @@
 ---
-title: "KuCoin API SDK for Node.js, JavaScript and TypeScript"
-description: "Open-source KuCoin API SDK for Node.js, JavaScript and TypeScript. Use kucoin-api for Spot, futures and Unified Trading Account REST and WebSocket APIs."
+title: "KuCoin TypeScript & JavaScript SDK for Node.js"
+description: "Open-source KuCoin TypeScript and JavaScript SDK for Node.js (kucoin-api). Typed REST and WebSocket clients for Spot, margin, futures and Unified Trading Account APIs."
 ---
 
 <script setup>
 import sdk from './.vitepress/generated.json';
 </script>
 
-# KuCoin API SDK
+# KuCoin TypeScript & JavaScript API SDK
 
-[`kucoin-api`](https://www.npmjs.com/package/kucoin-api) provides JavaScript and TypeScript clients for KuCoin Spot, margin, futures, broker and Unified Trading Account APIs. Read market data, follow account changes and manage orders through typed REST and WebSocket methods.
+[`kucoin-api`](https://www.npmjs.com/package/kucoin-api) provides TypeScript and JavaScript clients for KuCoin Spot, margin, futures and Unified Trading Account APIs. Read market data, follow account changes and manage orders through typed REST and WebSocket methods.
 
 <p class="sdk-release">JavaScript &amp; TypeScript <span>·</span> v{{ sdk.version }} <span>·</span> {{ sdk.license }} license</p>
 

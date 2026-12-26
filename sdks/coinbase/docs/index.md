@@ -1,15 +1,15 @@
 ---
-title: "Coinbase API SDK for Node.js, JavaScript and TypeScript"
-description: "Open-source Coinbase API SDK for Node.js, JavaScript and TypeScript. Use coinbase-api for Advanced Trade, Global derivatives and Coinbase REST and WebSocket APIs."
+title: "Coinbase TypeScript & JavaScript SDK for Node.js"
+description: "Open-source Coinbase TypeScript and JavaScript SDK for Node.js (coinbase-api). Typed REST and WebSocket clients for Advanced Trade and Global derivatives APIs."
 ---
 
 <script setup>
 import sdk from './.vitepress/generated.json';
 </script>
 
-# Coinbase API SDK
+# Coinbase TypeScript & JavaScript API SDK
 
-[`coinbase-api`](https://www.npmjs.com/package/coinbase-api) provides typed JavaScript and TypeScript clients for Coinbase REST APIs and WebSockets. Start with Advanced Trade market data, then add account access and order management.
+[`coinbase-api`](https://www.npmjs.com/package/coinbase-api) provides typed TypeScript and JavaScript clients for Coinbase Advanced Trade REST APIs and WebSockets. Start with public market data, then add account access and order management.
 
 <p class="sdk-release">JavaScript &amp; TypeScript <span>·</span> v{{ sdk.version }} <span>·</span> {{ sdk.license }} license</p>
 

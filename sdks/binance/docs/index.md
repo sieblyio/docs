@@ -1,15 +1,15 @@
 ---
-title: "Binance API SDK for Node.js, JavaScript and TypeScript"
-description: "The leading community maintained open-source JavaScript and TypeScript SDK for the Binance API. Documentation for REST and WebSocket, including API keys, market data and streams."
+title: "Binance TypeScript & JavaScript SDK for Node.js"
+description: "Open-source Binance TypeScript and JavaScript SDK for Node.js (binance). Unified typed REST and WebSocket clients for Spot, USD-M Futures, COIN-M Futures and Portfolio Margin."
 ---
 
 <script setup>
 import sdk from './.vitepress/generated.json';
 </script>
 
-# Binance API SDK for JavaScript and TypeScript
+# Binance TypeScript & JavaScript API SDK
 
-[`binance`](https://www.npmjs.com/package/binance) provides JavaScript and TypeScript clients for Binance REST and WebSocket APIs, covering market data, account queries and trading.
+[`binance`](https://www.npmjs.com/package/binance) provides TypeScript and JavaScript clients for Binance Spot, USD-M Futures, COIN-M Futures and Portfolio Margin REST and WebSocket APIs in one package. Keep API keys locked down with strict IP whitelists and minimum required permissions.
 
 Start with a public price request, subscribe to market updates, or connect an account to place and manage orders.
 

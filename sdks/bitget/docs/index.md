@@ -1,15 +1,15 @@
 ---
-title: "Bitget API SDK for Node.js, JavaScript and TypeScript"
-description: "Open-source Bitget API SDK for Node.js, JavaScript and TypeScript. Use bitget-api for Unified Trading Account V3 REST, streams and WebSocket trading, with Classic V2 support."
+title: "Bitget TypeScript & JavaScript SDK for Node.js"
+description: "Open-source Bitget TypeScript and JavaScript SDK for Node.js (bitget-api). Typed REST, streams and WebSocket trading clients for Unified Trading Account V3 and Classic V2."
 ---
 
 <script setup>
 import sdk from './.vitepress/generated.json';
 </script>
 
-# Bitget API SDK
+# Bitget TypeScript & JavaScript API SDK
 
-[`bitget-api`](https://www.npmjs.com/package/bitget-api) provides JavaScript and TypeScript clients for Bitget Unified Trading Account (UTA) V3 and Classic V2 APIs. Read Spot and futures prices, subscribe to private account updates and manage orders with typed REST and WebSocket methods.
+[`bitget-api`](https://www.npmjs.com/package/bitget-api) provides TypeScript and JavaScript clients for Bitget Unified Trading Account (UTA) V3 and Classic V2 APIs. Read Spot and futures prices, subscribe to private account updates and manage orders with typed REST and WebSocket methods.
 
 <p class="sdk-release">JavaScript &amp; TypeScript <span>·</span> v{{ sdk.version }} <span>·</span> {{ sdk.license }} license</p>
 

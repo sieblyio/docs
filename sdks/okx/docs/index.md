@@ -1,15 +1,15 @@
 ---
-title: "OKX API SDK for Node.js, JavaScript and TypeScript"
-description: "Open-source OKX API SDK for Node.js, JavaScript and TypeScript. Use okx-api for Spot, margin and derivatives REST, market streams and WebSocket trading APIs."
+title: "OKX TypeScript & JavaScript SDK for Node.js"
+description: "Open-source OKX TypeScript and JavaScript SDK for Node.js (okx-api). Typed V5 REST, market streams and WebSocket trading clients for Spot, margin and derivatives."
 ---
 
 <script setup>
 import sdk from './.vitepress/generated.json';
 </script>
 
-# OKX API SDK
+# OKX TypeScript & JavaScript API SDK
 
-[`okx-api`](https://www.npmjs.com/package/okx-api) provides JavaScript and TypeScript clients for OKX Spot, margin and derivatives APIs. Read prices, subscribe to account updates and manage orders through typed REST and WebSocket methods.
+[`okx-api`](https://www.npmjs.com/package/okx-api) provides TypeScript and JavaScript clients for OKX V5 Spot, margin and derivatives APIs. Read prices, subscribe to account updates and manage orders through typed REST and WebSocket methods.
 
 <p class="sdk-release">JavaScript &amp; TypeScript <span>·</span> v{{ sdk.version }} <span>·</span> {{ sdk.license }} license</p>
 

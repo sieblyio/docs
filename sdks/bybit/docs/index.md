@@ -1,15 +1,15 @@
 ---
-title: "Bybit API SDK for Node.js, JavaScript and TypeScript"
-description: "Install bybit-api for Bybit REST and WebSocket APIs. Read market data, query accounts and manage orders in Node.js, with runnable JavaScript and TypeScript examples."
+title: "Bybit TypeScript & JavaScript SDK for Node.js"
+description: "Open-source Bybit TypeScript and JavaScript SDK for Node.js (bybit-api). Typed V5 REST and WebSocket clients for Spot, perpetuals, options, account queries and order management."
 ---
 
 <script setup>
 import sdk from './.vitepress/generated.json';
 </script>
 
-# Bybit API SDK
+# Bybit TypeScript & JavaScript API SDK
 
-[`bybit-api`](https://www.npmjs.com/package/bybit-api) provides JavaScript and TypeScript clients for Bybit REST and WebSocket APIs, covering market data, account queries and trading.
+[`bybit-api`](https://www.npmjs.com/package/bybit-api) provides TypeScript and JavaScript clients for Bybit V5 REST and WebSocket APIs, covering market data, account queries and trading.
 
 Start with a public price request, then add account access, orders or streaming updates as needed.
 

@@ -1,15 +1,15 @@
 ---
-title: "Hyperliquid API SDK for Node.js, JavaScript and TypeScript"
-description: "The leading community maintained open-source JavaScript and TypeScript SDK for the Hyperliquid API. Documentation for REST and WebSocket, including Testnet, API wallets and streams."
+title: "Hyperliquid TypeScript & JavaScript SDK for Node.js"
+description: "Open-source Hyperliquid TypeScript and JavaScript SDK for Node.js (@siebly/hyperliquid-api). Typed REST, WebSocket streams, WebSocket API, perpetuals, Spot, HIP-3, Testnet and API wallet signing."
 ---
 
 <script setup>
 import sdk from './.vitepress/generated.json';
 </script>
 
-# Hyperliquid API SDK for JavaScript and TypeScript
+# Hyperliquid TypeScript & JavaScript API SDK
 
-[`@siebly/hyperliquid-api`](https://www.npmjs.com/package/@siebly/hyperliquid-api) is a Hyperliquid JavaScript SDK for Node.js, with TypeScript types included, covering Hyperliquid market data, account queries, signed trading actions and WebSocket subscriptions.
+[`@siebly/hyperliquid-api`](https://www.npmjs.com/package/@siebly/hyperliquid-api) is a Hyperliquid TypeScript and JavaScript SDK for Node.js covering perpetuals, Spot, HIP-3, market data, account queries, signed trading actions and WebSocket subscriptions. Use a dedicated API wallet with minimum required permissions when enabling authenticated actions.
 
 Start with a public price request, then add account access, orders or streaming updates as needed.
 
