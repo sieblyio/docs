@@ -1,9 +1,9 @@
 ---
-title: "Binance API SDK quickstart in JavaScript and TypeScript"
-description: "Call the Binance API from the JavaScript SDK in Node.js with one REST request. Read a public Spot price in plain JavaScript, with no API key and no TypeScript compiler."
+title: "Binance API SDK quickstart in TypeScript and JavaScript"
+description: "Install binance and call the Binance API in Node.js with TypeScript or JavaScript. Read a public BTCUSDT Spot price with MainClient in one REST request and no API key."
 ---
 
-# Binance API SDK quickstart in JavaScript
+# Binance API SDK quickstart in TypeScript and JavaScript
 
 Install [`binance`](https://www.npmjs.com/package/binance) and read the BTCUSDT Spot price with one REST request from `MainClient` in Node.js. The example is plain JavaScript and needs no TypeScript compiler or API credentials.
 

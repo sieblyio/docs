@@ -1,9 +1,9 @@
 ---
-title: "Coinbase Node.js quickstart with JavaScript"
-description: "Install coinbase-api and read a public Advanced Trade Bitcoin price without credentials."
+title: "Coinbase API SDK quickstart in TypeScript and JavaScript"
+description: "Install coinbase-api and call the Coinbase Advanced Trade API in Node.js with TypeScript or JavaScript. Read a public Bitcoin price in one REST request with no API key required."
 ---
 
-# Node.js quickstart with JavaScript
+# Coinbase API SDK quickstart in TypeScript and JavaScript
 
 Read the public Advanced Trade Bitcoin/USD product with `CBAdvancedTradeClient`. This example uses plain JavaScript, with no compiler or API credentials.
 

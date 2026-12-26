@@ -1,9 +1,9 @@
 ---
-title: "Choose a Gate.io SDK client"
-description: "Choose RestClient, WebsocketClient or WebsocketAPIClient for Gate.io requests and subscriptions."
+title: "Gate.io API SDK REST and WebSocket clients (TypeScript & Node.js)"
+description: "Choose RestClient, WebsocketClient or WebsocketAPIClient in the Gate.io TypeScript and JavaScript SDK for Node.js REST endpoints, subscriptions and WebSocket API calls."
 ---
 
-# Choose a client
+# Gate.io API SDK clients
 
 Use `RestClient` for individual requests and `WebsocketClient` for ongoing market and account updates.
 

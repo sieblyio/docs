@@ -1,9 +1,9 @@
 ---
-title: "Bybit SDK clients"
-description: "Choose a REST or WebSocket client for your Bybit integration."
+title: "Bybit API SDK REST and WebSocket clients (TypeScript & Node.js)"
+description: "Choose RestClientV5, WebsocketClient or WebsocketAPIClient in the Bybit TypeScript and JavaScript SDK for Node.js V5 market data, streams and trading."
 ---
 
-# Clients
+# Bybit API SDK clients
 
 `RestClientV5` returns REST responses as promises. `WebsocketClient` delivers streaming updates through event listeners.
 

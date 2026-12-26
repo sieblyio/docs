@@ -1,6 +1,6 @@
 ---
-title: "Binance API SDK clients"
-description: "Choose a client in the Binance API SDK for Spot, USD-M futures, COIN-M futures, Portfolio Margin, or WebSocket streams and requests."
+title: "Binance API SDK REST and WebSocket clients (TypeScript & Node.js)"
+description: "Choose MainClient, USDMClient, CoinMClient, PortfolioClient, WebsocketClient or WebsocketAPIClient in the Binance TypeScript and JavaScript SDK for Node.js."
 ---
 
 # Binance API SDK clients

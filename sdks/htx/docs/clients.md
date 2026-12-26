@@ -1,9 +1,9 @@
 ---
-title: "HTX REST and WebSocket clients"
-description: "Choose SpotClient, FuturesClient, WebsocketClient or WebsocketAPIClient for the HTX API family you need."
+title: "HTX API SDK REST and WebSocket clients (TypeScript & Node.js)"
+description: "Choose SpotClient, FuturesClient, WebsocketClient or WebsocketAPIClient in the HTX TypeScript and JavaScript SDK for Node.js Spot and derivatives APIs."
 ---
 
-# Choose a client
+# HTX API SDK clients
 
 <!-- #region client-list -->
 - **[SpotClient](/api/classes/SpotClient)**: Spot market data, balances, orders, margin and account operations.

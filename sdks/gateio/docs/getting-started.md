@@ -1,9 +1,9 @@
 ---
-title: "Gate.io Node.js quickstart with JavaScript"
-description: "Install gateio-api and read a public BTC_USDT ticker with plain JavaScript."
+title: "Gate.io API SDK quickstart in TypeScript and JavaScript"
+description: "Install gateio-api and call the Gate.io V4 API in Node.js with TypeScript or JavaScript. Read a public BTC_USDT Spot ticker in one REST request with no API key required."
 ---
 
-# Node.js quickstart with JavaScript
+# Gate.io API SDK quickstart in TypeScript and JavaScript
 
 Read the live BTC_USDT last price. This public request needs no API key or secret.
 

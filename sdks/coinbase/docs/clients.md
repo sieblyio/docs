@@ -1,9 +1,9 @@
 ---
-title: "Coinbase SDK clients"
-description: "Choose a Coinbase REST client, shared WebSocket subscriptions or the Global WebSocket API."
+title: "Coinbase API SDK REST and WebSocket clients (TypeScript & Node.js)"
+description: "Choose CBAdvancedTradeClient, CBExchangeClient, CBPrimeClient, WebsocketClient or WebsocketAPIClient in the Coinbase TypeScript and JavaScript SDK for Node.js."
 ---
 
-# Coinbase clients
+# Coinbase API SDK clients
 
 Choose the client for your Coinbase product. The main guides use Advanced Trade spot. Each other product has its own guide, credentials and account identifiers.
 

@@ -1,9 +1,9 @@
 ---
-title: "Choose a KuCoin SDK client"
-description: "Choose KuCoin REST clients, subscriptions and promise-based WebSocket API methods."
+title: "KuCoin API SDK REST and WebSocket clients (TypeScript & Node.js)"
+description: "Choose SpotClient, FuturesClient, UnifiedAPIClient, WebsocketClient or WebsocketAPIClient in the KuCoin TypeScript and JavaScript SDK for Node.js."
 ---
 
-# Choose a client
+# KuCoin API SDK clients
 
 Choose the REST client for your account and product. Use `WebsocketClient` for ongoing market and account updates.
 

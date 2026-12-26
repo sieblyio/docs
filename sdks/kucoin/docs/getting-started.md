@@ -1,9 +1,9 @@
 ---
-title: "KuCoin Node.js quickstart with JavaScript"
-description: "Install kucoin-api and read a public BTC-USDT ticker with plain JavaScript."
+title: "KuCoin API SDK quickstart in TypeScript and JavaScript"
+description: "Install kucoin-api and call the KuCoin API in Node.js with TypeScript or JavaScript. Read a public BTC-USDT Spot ticker in one REST request with no API key required."
 ---
 
-# Node.js quickstart with JavaScript
+# KuCoin API SDK quickstart in TypeScript and JavaScript
 
 Read the live BTC-USDT last price. This public request needs no API key, secret or passphrase.
 

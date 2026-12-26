@@ -1,9 +1,9 @@
 ---
-title: "OKX Node.js quickstart with JavaScript"
-description: "Install okx-api and read a public BTC-USDT ticker with plain JavaScript."
+title: "OKX API SDK quickstart in TypeScript and JavaScript"
+description: "Install okx-api and call the OKX V5 API in Node.js with TypeScript or JavaScript. Read a public BTC-USDT Spot ticker in one REST request with no API key required."
 ---
 
-# Node.js quickstart with JavaScript
+# OKX API SDK quickstart in TypeScript and JavaScript
 
 Read the live BTC-USDT last price. This public request needs no API key, secret or passphrase.
 

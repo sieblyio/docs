@@ -1,9 +1,9 @@
 ---
-title: "Bybit Node.js quickstart with JavaScript"
-description: "Install bybit-api and make your first REST request in Node.js. Read the BTCUSDT Spot price with plain JavaScript, without API credentials or a TypeScript compiler."
+title: "Bybit API SDK quickstart in TypeScript and JavaScript"
+description: "Install bybit-api and call the Bybit V5 API in Node.js with TypeScript or JavaScript. Read a public BTCUSDT Spot price in one REST request with no API key required."
 ---
 
-# Node.js quickstart with JavaScript
+# Bybit API SDK quickstart in TypeScript and JavaScript
 
 Install [`bybit-api`](https://www.npmjs.com/package/bybit-api) and read the BTCUSDT Spot price with one REST request from `RestClientV5` in Node.js. The example is plain JavaScript and needs no TypeScript compiler or API credentials.
 

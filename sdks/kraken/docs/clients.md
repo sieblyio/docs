@@ -1,9 +1,9 @@
 ---
-title: "Kraken SDK clients"
-description: "Choose Kraken Spot, Futures and streaming clients for your application."
+title: "Kraken API SDK REST and WebSocket clients (TypeScript & Node.js)"
+description: "Choose SpotClient, DerivativesClient, WebsocketClient or WebsocketAPIClient in the Kraken TypeScript and JavaScript SDK for Node.js Spot and Futures integrations."
 ---
 
-# Clients
+# Kraken API SDK clients
 
 REST clients return promises. `WebsocketClient` delivers subscriptions through event listeners, while `WebsocketAPIClient` exposes awaitable Spot WebSocket operations.
 

@@ -1,6 +1,6 @@
 ---
-title: "Hyperliquid API SDK clients"
-description: "Choose a client in the Hyperliquid API SDK for REST requests, WebSocket streams or awaitable WebSocket API requests, on Mainnet or Testnet."
+title: "Hyperliquid API SDK REST and WebSocket clients (TypeScript & Node.js)"
+description: "Choose RestClient, WebsocketClient or WebsocketAPIClient in the Hyperliquid TypeScript and JavaScript SDK for Node.js REST requests and streams on Mainnet or Testnet."
 ---
 
 # Hyperliquid API SDK clients {#clients}

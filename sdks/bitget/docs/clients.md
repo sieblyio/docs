@@ -1,9 +1,9 @@
 ---
-title: "Choose a Bitget UTA V3 or Classic V2 client"
-description: "Start with UTA V3 clients and find Classic V2 alternatives for existing integrations."
+title: "Bitget API SDK REST and WebSocket clients (TypeScript & Node.js)"
+description: "Choose RestClientV3, WebsocketClientV3, WebsocketAPIClient or Classic V2 clients in the Bitget TypeScript and JavaScript SDK for Node.js UTA and Spot/Futures."
 ---
 
-# Choose a client
+# Bitget API SDK clients
 
 Use V3 clients for a Unified Trading Account (UTA) and V2 clients for a Classic account. REST clients make individual requests; WebSocket clients receive ongoing updates.
 

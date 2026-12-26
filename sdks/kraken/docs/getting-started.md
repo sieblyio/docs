@@ -1,9 +1,9 @@
 ---
-title: "Kraken Node.js quickstart with JavaScript"
-description: "Install @siebly/kraken-api and read a public Bitcoin price in Node.js, without API credentials."
+title: "Kraken API SDK quickstart in TypeScript and JavaScript"
+description: "Install @siebly/kraken-api and call the Kraken API in Node.js with TypeScript or JavaScript. Read a public Bitcoin price in one REST request with no API key required."
 ---
 
-# Node.js quickstart with JavaScript
+# Kraken API SDK quickstart in TypeScript and JavaScript
 
 Install [`@siebly/kraken-api`](https://www.npmjs.com/package/@siebly/kraken-api) and read the Bitcoin/USD Spot ticker with `SpotClient`. This example uses plain JavaScript, with no TypeScript compiler or API credentials.
 

@@ -1,9 +1,9 @@
 ---
-title: "HTX Node.js quickstart with JavaScript"
-description: "Install @siebly/htx-api and read a public Bitcoin/USDT price in Node.js without credentials."
+title: "HTX API SDK quickstart in TypeScript and JavaScript"
+description: "Install @siebly/htx-api and call the HTX API in Node.js with TypeScript or JavaScript. Read a public Bitcoin/USDT Spot price with SpotClient and no API key required."
 ---
 
-# Node.js quickstart with JavaScript
+# HTX API SDK quickstart in TypeScript and JavaScript
 
 Install [`@siebly/htx-api`](https://www.npmjs.com/package/@siebly/htx-api) and read the Bitcoin/USDT Spot ticker with `SpotClient`. This example uses plain JavaScript, with no TypeScript compiler or API credentials.
 

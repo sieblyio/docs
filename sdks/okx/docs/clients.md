@@ -1,9 +1,9 @@
 ---
-title: "Choose an OKX SDK client"
-description: "Choose RestClient, WebsocketClient or WebsocketAPIClient for OKX requests and streams."
+title: "OKX API SDK REST and WebSocket clients (TypeScript & Node.js)"
+description: "Choose RestClient, WebsocketClient or WebsocketAPIClient in the OKX TypeScript and JavaScript SDK for Node.js REST requests, streams and WebSocket API orders."
 ---
 
-# Choose a client
+# OKX API SDK clients
 
 Use `RestClient` for individual requests and `WebsocketClient` for ongoing market and account updates. Both cover Spot and derivatives.
 

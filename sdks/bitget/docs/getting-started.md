@@ -1,9 +1,9 @@
 ---
-title: "Bitget Node.js quickstart with JavaScript"
-description: "Install bitget-api and read a public BTCUSDT Spot ticker with RestClientV3."
+title: "Bitget API SDK quickstart in TypeScript and JavaScript"
+description: "Install bitget-api and call the Bitget UTA V3 API in Node.js with TypeScript or JavaScript. Read a public BTCUSDT Spot ticker with RestClientV3 and no API key required."
 ---
 
-# Node.js quickstart with JavaScript
+# Bitget API SDK quickstart in TypeScript and JavaScript
 
 Read a live BTCUSDT Spot price using Bitget's Unified Trading Account (UTA) V3 API. No API key, secret or passphrase is required.
 
