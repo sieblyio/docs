@@ -151,5 +151,8 @@ test('HTX recipes preserve released package identity and transport requirements'
   assert.match(worker.get('src/order.js'), /Provide your persisted clientOrderId/);
   const docs = path.join(root, 'sdks/htx/docs');
   assert.match(await readFile(path.join(docs, 'compatibility.md'), 'utf8'), /does \*\*not\*\* polyfill `DecompressionStream`/);
-  assert.match(await readFile(path.join(docs, 'guides/configuration.md'), 'utf8'), /`SpotClient` defaults to `spotAWS`; `FuturesClient` defaults to `futuresAWS`/);
+  const config = await readFile(path.join(docs, 'guides/configuration.md'), 'utf8');
+  assert.match(config, /`SpotClient` defaults to `spotAWS`/);
+  assert.match(config, /`FuturesClient` defaults to `futures`/);
+  assert.match(config, /`futuresAWS` aliases `futures`/);
 });
