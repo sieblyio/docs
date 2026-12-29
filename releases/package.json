@@ -10,7 +10,7 @@
     "okx-api": "3.4.0",
     "bitget-api": "3.4.1",
     "gateio-api": "1.9.0",
-    "kucoin-api": "2.8.1",
+    "kucoin-api": "2.8.2",
     "@siebly/htx-api": "1.2.1"
   }
 }
