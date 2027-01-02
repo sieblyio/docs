@@ -17,6 +17,25 @@
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  // Google Ads conversion measurement for visitors who arrive from a Siebly ad.
+  // The Ads tag shares the gtag.js library that GA4 already loads below.
+  const adsId = 'AW-10955652283';
+  const adsConversions = Object.freeze({
+    github: adsId + '/6QIlCLGIgdsdELv5h-go',
+    npm: adsId + '/uXIACLSIgdsdELv5h-go',
+    install: adsId + '/tSoYCPmLgdsdELv5h-go',
+  });
+  const adsConversion = (sendTo) => {
+    try { window.gtag('event', 'conversion', { send_to: sendTo }); }
+    catch { /* Conversion tracking must not interrupt the visitor's action. */ }
+  };
+  // Only links to Siebly's own SDK repositories and npm packages count.
+  const adsLinkConversion = (link) => {
+    const url = urlFor(link.getAttribute('href'));
+    if (!url || !['https:', 'http:'].includes(url.protocol)) return;
+    if (url.hostname === 'github.com' && /^\/sieblyio(\/|$)/.test(url.pathname)) adsConversion(adsConversions.github);
+    else if (['www.npmjs.com', 'npmjs.com'].includes(url.hostname) && url.pathname.startsWith('/package/')) adsConversion(adsConversions.npm);
+  };
   const clean = (parameters) => Object.fromEntries(Object.entries(parameters)
     .filter(([key, value]) => parameterKeys.has(key) && value !== undefined)
     .map(([key, value]) => [key, typeof value === 'string' && !['page_location', 'page_path'].includes(key) ? value.slice(0, 100) : value]));
@@ -176,6 +195,7 @@
     if (sdk && sdk.id !== current.exchange) send(events.select, { ...interaction(link), selection_type: 'exchange', option_id: sdk.id });
     if (link.closest('.VPLocalSearchBox')) selectSearch(link);
     send(events.navigate, { ...interaction(link), ...target });
+    adsLinkConversion(link);
   }
   async function writeClipboard(text) {
     if (navigator.clipboard?.writeText) {
@@ -218,6 +238,7 @@
       copyTimers.set(button, setTimeout(() => { button.classList.remove('copied'); button.blur(); copyTimers.delete(button); }, 2000));
     }
     send(events.copy, { ...parameters, copy_result: succeeded ? 'success' : 'failure' }, context);
+    if (succeeded && parameters.content_type === 'install_command') adsConversion(adsConversions.install);
   }
   const widgetEnabled = settings.context7Widget === 'true';
   // The official widget has no callbacks or DOM events. Its shadow root is
@@ -253,9 +274,16 @@
   // Initial HTML has already been parsed because the shared script is deferred.
   const initialMissing = Boolean(document.querySelector('[data-docs-not-found], .NotFound'));
   current = contextFor(location.href, initialMissing);
+  // Consent Mode v2: the docs have no consent control for advertising storage,
+  // so advertising signals stay denied. Google then receives cookieless pings
+  // instead of setting advertising cookies. GA4 keeps its current behaviour.
+  window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  window.gtag('set', 'url_passthrough', true);
+  window.gtag('set', 'ads_data_redaction', true);
   window.gtag('js', new Date());
   // The shared stream measures browser history. Never emit manual page_view.
   window.gtag('config', settings.measurementId, { ...clean(current), ...campaign });
+  window.gtag('config', adsId, { allow_ad_personalization_signals: false });
   pageReady(initialMissing);
   const script = document.createElement('script');
   script.id = 'siebly-google-tag';
@@ -295,7 +323,7 @@
     if (event.key !== 'Enter' || event.isComposing || !(event.target instanceof Element) || !event.target.matches('#localsearch-input')) return;
     const modal = event.target.closest('.VPLocalSearchBox');
     const link = modal?.querySelector('a.result.selected');
-    if (link) { selectSearch(link); const target = destination(link); if (target) send(events.navigate, { ...interaction(link), ...target }); }
+    if (link) { selectSearch(link); const target = destination(link); if (target) { send(events.navigate, { ...interaction(link), ...target }); adsLinkConversion(link); } }
   }, true);
   window.addEventListener('popstate', () => beforeNavigate(location.href), true);
   new MutationObserver(scheduleSearch).observe(document.body, { childList: true, subtree: true });

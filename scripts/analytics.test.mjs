@@ -69,7 +69,8 @@ test('production pages initialize once, with catalogue-derived page context and 
     assert.equal(app.scripts[0].async, true);
     assert.equal(app.window.dataLayer[0][0], 'existing-event');
     const configs = app.window.dataLayer.filter((entry) => entry[0] === 'config');
-    assert.equal(configs.filter((entry) => !entry[2].update).length, 1);
+    assert.equal(configs.filter((entry) => !entry[2].update && entry[1] === 'G-KQWZYX9C7R').length, 1);
+    assert.equal(configs[0][1], 'G-KQWZYX9C7R');
     assert.equal(configs[0][2].send_page_view, undefined);
     const context = configs[0][2];
     assert.equal(context.exchange, exchange);
@@ -234,4 +235,51 @@ test('settled searches report zero-results and keyboard selection flushes pendin
   await app.flush();
   assert.equal(app.events('docs_search').length, 2);
   assert.equal(JSON.stringify(app.events()).includes('private search'), false);
+});
+
+const adsConversions = (app) => app.window.dataLayer.filter((entry) => entry[0] === 'event' && entry[1] === 'conversion').map((entry) => entry[2].send_to);
+function outboundLink(href) {
+  const link = new Element({ attributes: { href } });
+  link.parents = { 'a[href]': link };
+  return link;
+}
+
+test('Google Ads tag shares gtag.js, with advertising consent denied by default', () => {
+  const app = browser(siteUrl + 'binance/?gclid=test-click'); app.run();
+  assert.equal(app.scripts.length, 1);
+  const commands = app.window.dataLayer.map((entry) => entry[0]);
+  const consent = app.window.dataLayer.find((entry) => entry[0] === 'consent');
+  assert.equal(consent[1], 'default');
+  assert.deepEqual({ ...consent[2] }, { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  assert.ok(commands.indexOf('consent') < commands.indexOf('config'));
+  const ads = app.window.dataLayer.filter((entry) => entry[0] === 'config' && entry[1] === 'AW-10955652283');
+  assert.equal(ads.length, 1);
+  assert.equal(ads[0][2].allow_ad_personalization_signals, false);
+  assert.equal(adsConversions(app).length, 0);
+});
+
+test('clicks to Siebly GitHub repositories and npm packages report Ads conversions', () => {
+  const app = browser(siteUrl + 'hyperliquid/'); app.run();
+  app.dispatch('click', outboundLink('https://github.com/sieblyio/hyperliquid-api?tab=readme'));
+  app.dispatch('auxclick', outboundLink('https://github.com/sieblyio/binance/tree/master/examples'), { button: 1 });
+  app.dispatch('click', outboundLink('https://www.npmjs.com/package/@siebly/hyperliquid-api'));
+  app.dispatch('click', outboundLink('https://github.com/vuejs/vitepress'));
+  app.dispatch('click', outboundLink('https://www.npmjs.com/search?q=binance'));
+  app.dispatch('click', outboundLink('https://siebly.io/sdk/binance/javascript'));
+  assert.deepEqual(adsConversions(app), [
+    'AW-10955652283/6QIlCLGIgdsdELv5h-go',
+    'AW-10955652283/6QIlCLGIgdsdELv5h-go',
+    'AW-10955652283/uXIACLSIgdsdELv5h-go',
+  ]);
+});
+
+test('copying an install command reports an Ads conversion only when the copy succeeds', async () => {
+  const ok = browser(siteUrl + 'binance/', { clipboard: { writeText: async () => {} } }); ok.run();
+  ok.dispatch('click', codeButton(ok, 'npm install binance').button); await new Promise(setImmediate);
+  assert.deepEqual(adsConversions(ok), ['AW-10955652283/tSoYCPmLgdsdELv5h-go']);
+  ok.dispatch('click', codeButton(ok, 'const client = new MainClient();').button); await new Promise(setImmediate);
+  assert.equal(adsConversions(ok).length, 1);
+  const denied = browser(siteUrl + 'binance/', { clipboard: { writeText: async () => { throw new Error('Denied'); } } }); denied.run();
+  denied.dispatch('click', codeButton(denied, 'npm install binance').button); await new Promise(setImmediate);
+  assert.equal(adsConversions(denied).length, 0);
 });
