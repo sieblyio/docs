@@ -30,6 +30,86 @@ import sdk from './.vitepress/generated.json';
 
 Follow the [Node.js quickstart](/getting-started) to read a public Bitcoin price without credentials. Examples use live services by default. To use simulated funds, configure [demo trading](/guides/configuration#demo-trading).
 
+## Build a OKX market monitor in TypeScript {#okx-market-monitor}
+
+This read-only module retrieves OKX Spot prices, order books and candles, streams live prices over WebSocket and serves a local browser dashboard. Install `okx-api` and use Node.js 24 or later. No API key is required.
+
+Save the [complete module](#okx-market-monitor-program) as `okx-sdk-market.mts`, then run one of these commands:
+
+```sh
+node okx-sdk-market.mts
+node okx-sdk-market.mts BTC,ETH,SOL --interval 15m --csv candles.csv --json markets.json
+node okx-sdk-market.mts BTC,ETH --stream --seconds 30
+node okx-sdk-market.mts BTC,ETH --serve --port 8080
+```
+
+Pass up to 10 comma-separated asset symbols. The defaults are BTC and ETH. The module maps each asset to the OKX market quoted in USDT, for example `BTC-USDT` for Bitcoin.
+
+| Data | OKX SDK call |
+| --- | --- |
+| Latest price, 24-hour high and low, and volume | `RestClient.getTickers()` |
+| Order book | `RestClient.getOrderBook()` |
+| Candles | `RestClient.getHistoricCandles()` |
+| Live prices | `WebsocketClient.subscribe()` |
+
+### Read OKX prices, order books and candles {#okx-market-monitor-snapshot}
+
+`getMarket()` returns prices and volumes as numbers. The order book contains up to five bid and ask levels. `spreadBps` is the difference between the best ask and best bid divided by their midpoint, in basis points. Available candle intervals are 1m, 5m, 15m, 1h, 4h and 1d. Candles run from oldest to newest; use only entries whose `closed` field is true when storing completed candles.
+
+<<< @/../examples/okx-sdk-market.ts#snapshot
+
+### Stream OKX prices {#okx-market-monitor-stream}
+
+`watchMarkets()` subscribes to every requested asset with one WebSocket client. It closes the connection after the specified duration or when you abort it, and resolves with the number of price updates received. `openStream()` starts a longer-lived connection and returns a `close()` function, which the dashboard uses.
+
+The full implementation is in the [complete module](#okx-market-monitor-program).
+
+### Open the OKX dashboard and read its API {#okx-market-monitor-dashboard}
+
+With `--serve`, open [http://127.0.0.1:8080](http://127.0.0.1:8080). The dashboard receives updates through Server-Sent Events every second.
+
+| Endpoint | Response |
+| --- | --- |
+| `/api/markets` | Price, order book and candle snapshots for each asset, cached for 10 seconds |
+| `/api/live` | Latest prices and the status of each market |
+| `/api/candles.csv` | Selected candles as a CSV download |
+| `/api/events` | Server-Sent Events stream used by the dashboard |
+
+If one market fails, its result contains an error and the other markets are still returned. The server listens only on `127.0.0.1` and accepts only GET requests. Press Ctrl+C to stop it.
+
+### Use the OKX market module in your application {#okx-market-monitor-import}
+
+Save this as `app.mts` next to `okx-sdk-market.mts` and run `node app.mts`. Importing the module does not start its command-line program.
+
+```typescript
+import {
+  createOkx,
+  type MarketSnapshot,
+} from './okx-sdk-market.mts';
+
+const exchange = createOkx();
+const market: MarketSnapshot = await exchange.getMarket('BTC', '1h');
+const completed = market.candles.filter((candle) => candle.closed);
+console.log(market.symbol, market.price, completed.length);
+
+await exchange.watchMarkets(['BTC', 'ETH'], (update) => {
+  console.log(update.asset, update.price);
+}, { durationMs: 10_000 });
+```
+
+### OKX market monitor program {#okx-market-monitor-program}
+
+<details>
+<summary>Show okx-sdk-market.mts</summary>
+
+<<< @/../examples/okx-sdk-market.ts
+
+</details>
+
+For account balances and orders, follow [OKX authentication](/guides/authentication). Keep API keys on your server, restrict them with strict IP whitelists wherever supported, grant only the minimum required permissions and disable withdrawals.
+
+The same kind of program is available for [Hyperliquid](https://docs.siebly.com/hyperliquid/#hyperliquid-monitor), [Binance](https://docs.siebly.com/binance/#binance-market-monitor), [Bybit](https://docs.siebly.com/bybit/#bybit-market-monitor), [Bitget](https://docs.siebly.com/bitget/#bitget-market-monitor), [KuCoin](https://docs.siebly.com/kucoin/#kucoin-market-monitor), [Gate.io](https://docs.siebly.com/gateio/#gateio-market-monitor), [Coinbase](https://docs.siebly.com/coinbase/#coinbase-market-monitor), [Kraken](https://docs.siebly.com/kraken/#kraken-market-monitor) and [HTX](https://docs.siebly.com/htx/#htx-market-monitor). You can also [connect to all 10 crypto exchange APIs](https://docs.siebly.com/binance/guides/crypto-exchange-api-typescript.html) from one TypeScript program.
+
 ## Choose a client
 
 <!--@include: ./clients.md#client-list-->

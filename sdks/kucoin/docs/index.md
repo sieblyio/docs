@@ -30,6 +30,86 @@ import sdk from './.vitepress/generated.json';
 
 Follow the [Node.js quickstart](/getting-started) to read a public Bitcoin price without credentials. Clients use live services. Read [Testing environments](/guides/testing-environments) before trying order examples.
 
+## Build a KuCoin market monitor in TypeScript {#kucoin-market-monitor}
+
+This read-only module retrieves KuCoin Spot prices, order books and candles, streams live prices over WebSocket and serves a local browser dashboard. Install `kucoin-api` and use Node.js 24 or later. No API key is required.
+
+Save the [complete module](#kucoin-market-monitor-program) as `kucoin-sdk-market.mts`, then run one of these commands:
+
+```sh
+node kucoin-sdk-market.mts
+node kucoin-sdk-market.mts BTC,ETH,SOL --interval 15m --csv candles.csv --json markets.json
+node kucoin-sdk-market.mts BTC,ETH --stream --seconds 30
+node kucoin-sdk-market.mts BTC,ETH --serve --port 8080
+```
+
+Pass up to 10 comma-separated asset symbols. The defaults are BTC and ETH. The module maps each asset to the KuCoin market quoted in USDT, for example `BTC-USDT` for Bitcoin.
+
+| Data | KuCoin SDK call |
+| --- | --- |
+| Latest price, 24-hour high and low, and volume | `SpotClient.getTickers()` |
+| Order book | `SpotClient.getOrderBookLevel100()` |
+| Candles | `SpotClient.getKlines()` |
+| Live prices | `WebsocketClient.subscribe()` |
+
+### Read KuCoin prices, order books and candles {#kucoin-market-monitor-snapshot}
+
+`getMarket()` returns prices and volumes as numbers. The order book contains up to five bid and ask levels. `spreadBps` is the difference between the best ask and best bid divided by their midpoint, in basis points. Available candle intervals are 1m, 5m, 15m, 1h, 4h and 1d. Candles run from oldest to newest; use only entries whose `closed` field is true when storing completed candles.
+
+<<< @/../examples/kucoin-sdk-market.ts#snapshot
+
+### Stream KuCoin prices {#kucoin-market-monitor-stream}
+
+`watchMarkets()` subscribes to every requested asset with one WebSocket client. It closes the connection after the specified duration or when you abort it, and resolves with the number of price updates received. `openStream()` starts a longer-lived connection and returns a `close()` function, which the dashboard uses.
+
+The full implementation is in the [complete module](#kucoin-market-monitor-program).
+
+### Open the KuCoin dashboard and read its API {#kucoin-market-monitor-dashboard}
+
+With `--serve`, open [http://127.0.0.1:8080](http://127.0.0.1:8080). The dashboard receives updates through Server-Sent Events every second.
+
+| Endpoint | Response |
+| --- | --- |
+| `/api/markets` | Price, order book and candle snapshots for each asset, cached for 10 seconds |
+| `/api/live` | Latest prices and the status of each market |
+| `/api/candles.csv` | Selected candles as a CSV download |
+| `/api/events` | Server-Sent Events stream used by the dashboard |
+
+If one market fails, its result contains an error and the other markets are still returned. The server listens only on `127.0.0.1` and accepts only GET requests. Press Ctrl+C to stop it.
+
+### Use the KuCoin market module in your application {#kucoin-market-monitor-import}
+
+Save this as `app.mts` next to `kucoin-sdk-market.mts` and run `node app.mts`. Importing the module does not start its command-line program.
+
+```typescript
+import {
+  createKucoin,
+  type MarketSnapshot,
+} from './kucoin-sdk-market.mts';
+
+const exchange = createKucoin();
+const market: MarketSnapshot = await exchange.getMarket('BTC', '1h');
+const completed = market.candles.filter((candle) => candle.closed);
+console.log(market.symbol, market.price, completed.length);
+
+await exchange.watchMarkets(['BTC', 'ETH'], (update) => {
+  console.log(update.asset, update.price);
+}, { durationMs: 10_000 });
+```
+
+### KuCoin market monitor program {#kucoin-market-monitor-program}
+
+<details>
+<summary>Show kucoin-sdk-market.mts</summary>
+
+<<< @/../examples/kucoin-sdk-market.ts
+
+</details>
+
+For account balances and orders, follow [KuCoin authentication](/guides/authentication). Keep API keys on your server, restrict them with strict IP whitelists wherever supported, grant only the minimum required permissions and disable withdrawals.
+
+The same kind of program is available for [Hyperliquid](https://docs.siebly.com/hyperliquid/#hyperliquid-monitor), [Binance](https://docs.siebly.com/binance/#binance-market-monitor), [Bybit](https://docs.siebly.com/bybit/#bybit-market-monitor), [OKX](https://docs.siebly.com/okx/#okx-market-monitor), [Bitget](https://docs.siebly.com/bitget/#bitget-market-monitor), [Gate.io](https://docs.siebly.com/gateio/#gateio-market-monitor), [Coinbase](https://docs.siebly.com/coinbase/#coinbase-market-monitor), [Kraken](https://docs.siebly.com/kraken/#kraken-market-monitor) and [HTX](https://docs.siebly.com/htx/#htx-market-monitor). You can also [connect to all 10 crypto exchange APIs](https://docs.siebly.com/binance/guides/crypto-exchange-api-typescript.html) from one TypeScript program.
+
 ## Choose a client
 
 <!--@include: ./clients.md#client-list-->

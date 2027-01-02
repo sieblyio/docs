@@ -41,6 +41,8 @@ For multi-exchange examples using KuCoin, browse the [KuCoin market data, tradin
 
 ## TypeScript integrations
 
+Build a [KuCoin market monitor](/#kucoin-market-monitor) that combines prices, order books and candles with live WebSocket updates, CSV exports and a browser dashboard.
+
 <!--@include: @/.vitepress/shared/getting-started/typescript.md-->
 
 See [Test order validation](/guides/testing-environments#test-order) for the validation endpoint, or [Testing without orders](/guides/testing-environments#test-without-placing-orders) for offline recovery tests.

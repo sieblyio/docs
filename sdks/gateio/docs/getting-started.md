@@ -41,6 +41,8 @@ For multi-exchange examples using Gate.io, browse the [Gate.io market data, trad
 
 ## TypeScript integrations
 
+Build a [Gate.io market monitor](/#gateio-market-monitor) that combines prices, order books and candles with live WebSocket updates, CSV exports and a browser dashboard.
+
 <!--@include: @/.vitepress/shared/getting-started/typescript.md-->
 
 See [TestNet](/guides/testing-environments#testnet) for testing credentials, client settings and limitations.

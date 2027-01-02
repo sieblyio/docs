@@ -43,6 +43,8 @@ For multi-exchange examples using Coinbase, browse the [Coinbase market data, tr
 
 ## TypeScript integrations
 
+Build a [Coinbase market monitor](/#coinbase-market-monitor) that combines prices, order books and candles with live WebSocket updates, CSV exports and a browser dashboard.
+
 <!--@include: @/.vitepress/shared/getting-started/typescript.md-->
 
 See [Advanced Trade sandbox](/guides/testing-environments#advanced-trade-static-sandbox) and [Exchange sandbox](/guides/testing-environments#exchange-sandbox) for setup, credentials and limitations.

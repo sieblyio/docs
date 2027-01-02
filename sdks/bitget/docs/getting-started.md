@@ -41,6 +41,8 @@ For multi-exchange examples using Bitget, browse the [Bitget market data, tradin
 
 ## TypeScript integrations
 
+Build a [Bitget market monitor](/#bitget-market-monitor) that combines prices, order books and candles with live WebSocket updates, CSV exports and a browser dashboard.
+
 <!--@include: @/.vitepress/shared/getting-started/typescript.md-->
 
 See [Demo trading](/guides/testing-environments#demo-trading) for setup, credentials and limitations.

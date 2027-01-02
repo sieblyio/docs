@@ -43,15 +43,15 @@ if (siblings.length) {
 // module resolution and strict settings, leaving the other examples on the
 // SDK's existing configuration.
 const modernFiles = files.filter(
-  (file) => (process.env.SDK_ID === 'binance' && ['binance-testnet.ts', 'binance-order-history-api.ts', 'binance-deposits-withdrawals-api.ts', 'binance-mcp-server.ts', 'binance-api-key.ts', 'binance-tradingview-webhook.ts', 'binance-account-balance-api.ts', 'binance-nextjs.ts', 'binance-api-products.ts', 'crypto-exchange-orderbooks.ts', 'crypto-exchange-candles.ts'].includes(path.basename(file))) ||
-    (process.env.SDK_ID === 'okx' && ['okx-order-history-api.ts', 'okx-tradingview-webhook.ts', 'okx-open-interest-api.ts', 'okx-nextjs.ts', 'okx-mcp-server.ts', 'okx-api-key.ts', 'okx-account-balance-api.ts'].includes(path.basename(file))) ||
-    (process.env.SDK_ID === 'bybit' && ['bybit-testnet.ts', 'bybit-tradingview-webhook.ts', 'bybit-deposits-withdrawals-api.ts', 'bybit-open-interest-api.ts', 'bybit-nextjs.ts', 'bybit-mcp-server.ts', 'bybit-api-key.ts', 'bybit-account-balance-api.ts'].includes(path.basename(file))) ||
-    (process.env.SDK_ID === 'coinbase' && ['coinbase-advanced-trade-api.ts', 'coinbase-tradingview-webhook.ts', 'coinbase-options-api.ts', 'coinbase-nextjs.ts', 'coinbase-mcp-server.ts', 'coinbase-api-key.ts', 'coinbase-account-balance-api.ts'].includes(path.basename(file))) ||
-    (process.env.SDK_ID === 'bitget' && ['bitget-demo-trading-api.ts', 'bitget-mcp-server.ts', 'bitget-api-key.ts', 'bitget-account-balance-api.ts'].includes(path.basename(file))) ||
-    (process.env.SDK_ID === 'kucoin' && ['kucoin-order-history-api.ts', 'kucoin-mcp-server.ts', 'kucoin-api-key.ts', 'kucoin-account-balance-api.ts'].includes(path.basename(file))) ||
-    (process.env.SDK_ID === 'gateio' && ['gateio-mcp-server.ts', 'gateio-api-key.ts', 'gateio-account-balance-api.ts'].includes(path.basename(file))) ||
-    (process.env.SDK_ID === 'kraken' && ['kraken-xstocks-api.ts', 'kraken-staking-api.ts', 'kraken-mcp-server.ts', 'kraken-api-key.ts', 'kraken-account-balance-api.ts'].includes(path.basename(file))) ||
-    (process.env.SDK_ID === 'htx' && ['htx-open-interest-api.ts', 'htx-mcp-server.ts', 'htx-api-key.ts'].includes(path.basename(file))),
+  (file) => (process.env.SDK_ID === 'binance' && ['binance-sdk-market.ts', 'binance-testnet.ts', 'binance-order-history-api.ts', 'binance-deposits-withdrawals-api.ts', 'binance-mcp-server.ts', 'binance-api-key.ts', 'binance-tradingview-webhook.ts', 'binance-account-balance-api.ts', 'binance-nextjs.ts', 'binance-api-products.ts', 'crypto-exchange-orderbooks.ts', 'crypto-exchange-candles.ts'].includes(path.basename(file))) ||
+    (process.env.SDK_ID === 'okx' && ['okx-sdk-market.ts', 'okx-order-history-api.ts', 'okx-tradingview-webhook.ts', 'okx-open-interest-api.ts', 'okx-nextjs.ts', 'okx-mcp-server.ts', 'okx-api-key.ts', 'okx-account-balance-api.ts'].includes(path.basename(file))) ||
+    (process.env.SDK_ID === 'bybit' && ['bybit-sdk-market.ts', 'bybit-testnet.ts', 'bybit-tradingview-webhook.ts', 'bybit-deposits-withdrawals-api.ts', 'bybit-open-interest-api.ts', 'bybit-nextjs.ts', 'bybit-mcp-server.ts', 'bybit-api-key.ts', 'bybit-account-balance-api.ts'].includes(path.basename(file))) ||
+    (process.env.SDK_ID === 'coinbase' && ['coinbase-sdk-market.ts', 'coinbase-advanced-trade-api.ts', 'coinbase-tradingview-webhook.ts', 'coinbase-options-api.ts', 'coinbase-nextjs.ts', 'coinbase-mcp-server.ts', 'coinbase-api-key.ts', 'coinbase-account-balance-api.ts'].includes(path.basename(file))) ||
+    (process.env.SDK_ID === 'bitget' && ['bitget-sdk-market.ts', 'bitget-demo-trading-api.ts', 'bitget-mcp-server.ts', 'bitget-api-key.ts', 'bitget-account-balance-api.ts'].includes(path.basename(file))) ||
+    (process.env.SDK_ID === 'kucoin' && ['kucoin-sdk-market.ts', 'kucoin-order-history-api.ts', 'kucoin-mcp-server.ts', 'kucoin-api-key.ts', 'kucoin-account-balance-api.ts'].includes(path.basename(file))) ||
+    (process.env.SDK_ID === 'gateio' && ['gateio-sdk-market.ts', 'gateio-mcp-server.ts', 'gateio-api-key.ts', 'gateio-account-balance-api.ts'].includes(path.basename(file))) ||
+    (process.env.SDK_ID === 'kraken' && ['kraken-sdk-market.ts', 'kraken-xstocks-api.ts', 'kraken-staking-api.ts', 'kraken-mcp-server.ts', 'kraken-api-key.ts', 'kraken-account-balance-api.ts'].includes(path.basename(file))) ||
+    (process.env.SDK_ID === 'htx' && ['htx-sdk-market.ts', 'htx-open-interest-api.ts', 'htx-mcp-server.ts', 'htx-api-key.ts'].includes(path.basename(file))),
 );
 const legacyFiles = files.filter((file) => !modernFiles.includes(file));
 const options = {

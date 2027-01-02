@@ -30,6 +30,86 @@ import sdk from './.vitepress/generated.json';
 
 The [Node.js quickstart](/getting-started) reads a public Bitcoin price without credentials.
 
+## Build a Coinbase market monitor in TypeScript {#coinbase-market-monitor}
+
+This read-only module retrieves Coinbase Spot prices, order books and candles, streams live prices over WebSocket and serves a local browser dashboard. Install `coinbase-api` and use Node.js 24 or later. No API key is required.
+
+Save the [complete module](#coinbase-market-monitor-program) as `coinbase-sdk-market.mts`, then run one of these commands:
+
+```sh
+node coinbase-sdk-market.mts
+node coinbase-sdk-market.mts BTC,ETH,SOL --interval 15m --csv candles.csv --json markets.json
+node coinbase-sdk-market.mts BTC,ETH --stream --seconds 30
+node coinbase-sdk-market.mts BTC,ETH --serve --port 8080
+```
+
+Pass up to 10 comma-separated asset symbols. The defaults are BTC and ETH. The module maps each asset to the Coinbase market quoted in USD, for example `BTC-USD` for Bitcoin.
+
+| Data | Coinbase SDK call |
+| --- | --- |
+| Latest price, 24-hour high and low, and volume | `CBAdvancedTradeClient.getPublicProducts()` |
+| Order book | `CBAdvancedTradeClient.getPublicProductBook()` |
+| Candles | `CBAdvancedTradeClient.getPublicProductCandles()` |
+| Live prices | `WebsocketClient.subscribe()` |
+
+### Read Coinbase prices, order books and candles {#coinbase-market-monitor-snapshot}
+
+`getMarket()` returns prices and volumes as numbers. The order book contains up to five bid and ask levels. `spreadBps` is the difference between the best ask and best bid divided by their midpoint, in basis points. Available candle intervals are 1m, 5m, 15m, 1h and 1d. Candles run from oldest to newest; use only entries whose `closed` field is true when storing completed candles. Coinbase AdvancedTrade supports the 1m, 5m, 15m, 1h and 1d intervals; this module does not offer 4h candles for Coinbase.
+
+<<< @/../examples/coinbase-sdk-market.ts#snapshot
+
+### Stream Coinbase prices {#coinbase-market-monitor-stream}
+
+`watchMarkets()` subscribes to every requested asset with one WebSocket client. It closes the connection after the specified duration or when you abort it, and resolves with the number of price updates received. `openStream()` starts a longer-lived connection and returns a `close()` function, which the dashboard uses.
+
+The full implementation is in the [complete module](#coinbase-market-monitor-program).
+
+### Open the Coinbase dashboard and read its API {#coinbase-market-monitor-dashboard}
+
+With `--serve`, open [http://127.0.0.1:8080](http://127.0.0.1:8080). The dashboard receives updates through Server-Sent Events every second.
+
+| Endpoint | Response |
+| --- | --- |
+| `/api/markets` | Price, order book and candle snapshots for each asset, cached for 10 seconds |
+| `/api/live` | Latest prices and the status of each market |
+| `/api/candles.csv` | Selected candles as a CSV download |
+| `/api/events` | Server-Sent Events stream used by the dashboard |
+
+If one market fails, its result contains an error and the other markets are still returned. The server listens only on `127.0.0.1` and accepts only GET requests. Press Ctrl+C to stop it.
+
+### Use the Coinbase market module in your application {#coinbase-market-monitor-import}
+
+Save this as `app.mts` next to `coinbase-sdk-market.mts` and run `node app.mts`. Importing the module does not start its command-line program.
+
+```typescript
+import {
+  createCoinbase,
+  type MarketSnapshot,
+} from './coinbase-sdk-market.mts';
+
+const exchange = createCoinbase();
+const market: MarketSnapshot = await exchange.getMarket('BTC', '1h');
+const completed = market.candles.filter((candle) => candle.closed);
+console.log(market.symbol, market.price, completed.length);
+
+await exchange.watchMarkets(['BTC', 'ETH'], (update) => {
+  console.log(update.asset, update.price);
+}, { durationMs: 10_000 });
+```
+
+### Coinbase market monitor program {#coinbase-market-monitor-program}
+
+<details>
+<summary>Show coinbase-sdk-market.mts</summary>
+
+<<< @/../examples/coinbase-sdk-market.ts
+
+</details>
+
+For account balances and orders, follow [Coinbase authentication](/guides/authentication). Keep API keys on your server, restrict them with strict IP whitelists wherever supported, grant only the minimum required permissions and disable withdrawals.
+
+The same kind of program is available for [Hyperliquid](https://docs.siebly.com/hyperliquid/#hyperliquid-monitor), [Binance](https://docs.siebly.com/binance/#binance-market-monitor), [Bybit](https://docs.siebly.com/bybit/#bybit-market-monitor), [OKX](https://docs.siebly.com/okx/#okx-market-monitor), [Bitget](https://docs.siebly.com/bitget/#bitget-market-monitor), [KuCoin](https://docs.siebly.com/kucoin/#kucoin-market-monitor), [Gate.io](https://docs.siebly.com/gateio/#gateio-market-monitor), [Kraken](https://docs.siebly.com/kraken/#kraken-market-monitor) and [HTX](https://docs.siebly.com/htx/#htx-market-monitor). You can also [connect to all 10 crypto exchange APIs](https://docs.siebly.com/binance/guides/crypto-exchange-api-typescript.html) from one TypeScript program.
+
 ## Choose a client
 
 <!--@include: ./clients.md#client-list-->

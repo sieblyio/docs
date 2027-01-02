@@ -43,6 +43,8 @@ For multi-exchange examples using OKX, browse the [OKX market data, trading and 
 
 ## TypeScript integrations
 
+Build a [OKX market monitor](/#okx-market-monitor) that combines prices, order books and candles with live WebSocket updates, CSV exports and a browser dashboard.
+
 <!--@include: @/.vitepress/shared/getting-started/typescript.md-->
 
 See [Demo trading](/guides/testing-environments#demo-trading) for setup, credentials and limitations.

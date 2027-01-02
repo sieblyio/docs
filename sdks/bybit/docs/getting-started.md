@@ -49,6 +49,8 @@ For multi-exchange examples using Bybit, browse the [Bybit market data, trading 
 
 ## TypeScript integrations
 
+Build a [Bybit market monitor](/#bybit-market-monitor) that combines prices, order books and candles with live WebSocket updates, CSV exports and a browser dashboard.
+
 <!--@include: @/.vitepress/shared/getting-started/typescript.md-->
 
 See [Testnet](/guides/testing-environments#testnet) and [Demo trading](/guides/testing-environments#demo-trading) for setup, credentials and limitations.

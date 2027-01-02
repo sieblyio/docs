@@ -49,6 +49,8 @@ For multi-exchange examples using Binance, browse the [Binance market data, trad
 
 ## TypeScript integrations
 
+Build a [Binance market monitor](/#binance-market-monitor) that combines prices, order books and candles with live WebSocket updates, CSV exports and a browser dashboard.
+
 <!--@include: @/.vitepress/shared/getting-started/typescript.md-->
 
 See [Spot Testnet](/guides/testing-environments#spot-testnet) and [Demo trading](/guides/testing-environments#demo-trading) for setup, credentials and limitations.
