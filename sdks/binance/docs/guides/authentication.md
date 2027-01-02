@@ -7,9 +7,11 @@ description: "Authenticate to the Binance API with the SDK. Use an API key and s
 
 Public market data needs no credentials. Account queries and trading require an API key with the relevant permissions.
 
+After configuring credentials, follow the [Binance API guide](/guides/binance-api-nodejs#account-balance) to read balances and test an order.
+
 ## Create an API key
 
-Create the key in Binance API Management, set permissions and IP restrictions, then store the key and secret as environment variables. The [API key setup guide](/guides/api-key) walks through that process for production, Testnet and demo keys. Creating the client does not by itself prove that the key works; use the check below.
+Create the key in Binance API Management, set permissions and IP restrictions, then store the key and secret as environment variables. The [API key setup guide](/guides/api-key) walks through that process for production, Testnet and demo keys, and includes a program that audits the key's IP whitelist and permissions. Restrict every key with a strict IP whitelist and grant only the minimum permissions required. Creating the client does not by itself prove that the key works; use the check below.
 
 
 ## Configure credentials
@@ -59,3 +61,5 @@ Once account access works, start [Private order updates](/guides/private-streams
 The SDK signs private requests. Keep the host clock synchronized, since signed requests include a timestamp.
 
 [Configuration](/guides/configuration) · [Troubleshooting](/guides/troubleshooting) · [Exchange authentication documentation](https://developers.binance.com/docs/binance-spot-api-docs)
+
+To collect Binance balances together with balances from other exchanges, see [the crypto portfolio API guide](https://docs.siebly.com/hyperliquid/guides/crypto-portfolio-api.html).

@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
 import { cp, mkdir, readFile, writeFile, rm, rename } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { root, ids, context } from './context.mjs';
 import { assemblePortal } from './portal.mjs';
@@ -29,7 +30,7 @@ function run(cmd, env) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, cmd, { cwd: root, env: { ...process.env, ...env }, stdio: 'inherit' });
     child.on('error', reject);
-    child.on('exit', (code) => code === 0 ? resolve() : reject(new Error(`${cmd.join(' ')} failed (${code})`)));
+    child.on('exit', (code, signal) => code === 0 ? resolve() : reject(new Error(`${cmd.join(' ')} failed (${code ?? signal})`)));
   });
 }
 try {
@@ -47,7 +48,46 @@ try {
     console.log(`\nBuilding ${ctx.sdk.name} ${ctx.pkg.version} at ${ctx.site.pathname}`);
     await run(['scripts/generate.mjs'], { SDK_ID: id });
     await run(['scripts/check-examples.mjs'], { SDK_ID: id });
-    await run(['node_modules/vitepress/bin/vitepress.js', 'build', ctx.docs], { SDK_ID: id });
+    // Keep bundling and server-side rendering in separate processes to limit peak memory.
+    const vitepress = createRequire(path.join(root, 'package.json'))('vitepress/package.json');
+    if (vitepress.version === '1.6.4') {
+      const state = path.join(ctx.projectRoot, 'vitepress-build');
+      await rm(state, { recursive: true, force: true });
+      await mkdir(state, { recursive: true });
+      try {
+        for (const stage of ['client', 'server', 'render']) {
+          console.log(`VitePress ${id}: ${stage}`);
+          await run([path.join(root, 'scripts/vitepress-build.mjs'), ctx.docs], {
+            SDK_ID: id, DOCS_VITEPRESS_STAGE: stage, DOCS_VITEPRESS_STATE: state,
+          });
+          if (stage === 'server') {
+            const plan = JSON.parse(await readFile(path.join(state, 'server.json'), 'utf8'));
+            for (let batch = 1; batch < plan.directories.length; batch++) {
+              await run([path.join(root, 'scripts/vitepress-build.mjs'), ctx.docs], {
+                SDK_ID: id, DOCS_VITEPRESS_STAGE: stage, DOCS_VITEPRESS_STATE: state,
+                DOCS_VITEPRESS_SERVER_BATCH: String(batch),
+              });
+            }
+          }
+        }
+      } finally {
+        let additionalDirectories = [];
+        try {
+          const plan = JSON.parse(await readFile(path.join(state, 'server.json'), 'utf8'));
+          additionalDirectories = plan.directories.slice(1);
+        } catch (error) {
+          if (error.code !== 'ENOENT') throw error;
+        } finally {
+          await rm(state, { recursive: true, force: true });
+        }
+        if (!process.env.DEBUG) {
+          await rm(path.join(ctx.docs, '.vitepress/.temp'), { recursive: true, force: true });
+          for (const directory of additionalDirectories) await rm(directory, { recursive: true, force: true });
+        }
+      }
+    } else {
+      await run(['node_modules/vitepress/bin/vitepress.js', 'build', ctx.docs], { SDK_ID: id });
+    }
     const metadata = JSON.parse(await readFile(path.join(ctx.docs, '.vitepress/generated.json'), 'utf8'));
     manifest.sdks[id] = { ...metadata, id, path: ctx.site.pathname };
     if (ctx.release) {

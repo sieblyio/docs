@@ -32,4 +32,6 @@ Demo trading does not imply that every account, transfer or trading endpoint ava
 
 <!--@include: @/.vitepress/shared/testing/limits.md-->
 
+Run the [Bitget demo trading API program](/guides/bitget-demo-trading-api) to read demo accounts, preview or submit Spot and Futures orders, and stream demo updates.
+
 [Configuration](/guides/configuration) · [Authentication](/guides/authentication) · [Production usage](/guides/production)

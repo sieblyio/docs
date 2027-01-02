@@ -74,3 +74,13 @@ Classic Spot's [`spotCancelandSubmitOrder()`](/api/classes/RestClientV2#spotcanc
 Closing a process or WebSocket does not cancel open orders.
 
 [Private streams](/guides/private-streams) · [Error handling](/guides/errors) · [UTA order API](https://www.bitget.com/api-doc/uta/trade/Place-Order)
+
+## Bitget orders in trading bots and cross-exchange programs
+
+- [Place, check and cancel crypto orders](https://docs.siebly.com/hyperliquid/guides/crypto-trading-api.html)
+- [List crypto trading pairs and map symbols](https://docs.siebly.com/hyperliquid/guides/crypto-trading-pairs-api.html)
+- [Build a crypto trading bot for 10 exchanges](https://docs.siebly.com/binance/guides/crypto-trading-bot-typescript.html)
+- [Connect TradingView webhooks to crypto exchanges](https://docs.siebly.com/hyperliquid/guides/tradingview-webhook.html)
+- [Build an AI crypto trading bot](https://docs.siebly.com/hyperliquid/guides/ai-crypto-trading-bot.html)
+
+For a complete example that combines Bitget candles, signals and saved orders, see [Build a Bitget trading bot](/guides/bitget-trading-bot).

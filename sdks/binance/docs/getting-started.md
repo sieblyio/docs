@@ -39,11 +39,17 @@ The `.mjs` extension tells Node.js to use ES modules and `import`. In a CommonJS
 
 ## Next steps
 
+Follow the [complete Binance API guide in Node.js and TypeScript](/guides/binance-api-nodejs) for market data, live prices, balances and Testnet orders in one walkthrough.
+
 Read [Market data](/guides/market-data), select a [client](/clients), or [subscribe to WebSocket updates](/guides/websockets). If the request fails, start with [Troubleshooting](/guides/troubleshooting).
 
 [getSymbolPriceTicker reference](/api/classes/MainClient#getsymbolpriceticker)
 
+For multi-exchange examples using Binance, browse the [Binance market data, trading and bot guides](/#cross-exchange-guides). Start with [crypto prices](https://docs.siebly.com/hyperliquid/guides/crypto-price-api.html), [live WebSocket prices](https://docs.siebly.com/hyperliquid/guides/crypto-websocket-api.html) or [historical crypto data](https://docs.siebly.com/hyperliquid/guides/historical-crypto-data-api.html), none of which requires an API key.
+
 ## TypeScript integrations
+
+Build a [Binance market monitor](/#binance-market-monitor) that combines prices, order books and candles with live WebSocket updates, CSV exports and a browser dashboard.
 
 <!--@include: @/.vitepress/shared/getting-started/typescript.md-->
 

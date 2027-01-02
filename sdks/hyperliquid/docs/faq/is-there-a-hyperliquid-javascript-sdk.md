@@ -48,6 +48,7 @@ See [WebSocket subscriptions](/guides/websockets) for order books, trades, candl
 
 ## Where to go next
 
+- [Build a live dashboard with the Hyperliquid JavaScript SDK](/guides/hyperliquid-javascript-sdk)
 - [Hyperliquid API SDK quickstart](/getting-started)
 - [Is there a Hyperliquid SDK for TypeScript and Node.js?](/faq/is-there-a-hyperliquid-sdk-for-typescript-and-nodejs)
 - [How do I use the Hyperliquid API in Node.js?](/faq/how-do-i-use-the-hyperliquid-api-in-nodejs)
@@ -55,3 +56,5 @@ See [WebSocket subscriptions](/guides/websockets) for order books, trades, candl
 - [Hyperliquid SDK overview on Siebly.com](https://siebly.com/sdk/hyperliquid/)
 - [Source code on GitHub](https://github.com/sieblyio/hyperliquid-api)
 - [More Hyperliquid SDK questions](/faq/)
+
+The [Hyperliquid TypeScript and JavaScript SDK](https://docs.siebly.com/hyperliquid/) includes both ES module and CommonJS examples, with TypeScript code for markets, accounts and streams.

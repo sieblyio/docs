@@ -53,6 +53,7 @@ jobs:
       - name: Build all SDK sites from the resolved release records
         env:
           DOCS_RELEASE_RECORD: .work/available-releases.json
+          NODE_OPTIONS: --max-old-space-size=10240
         run: npm run build:release
       - name: Prepare searchable documentation from the validated site
         run: |

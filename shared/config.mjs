@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { crossExchangeGroups, crossExchangeHub } from './cross-exchange-navigation.mjs';
 import { canonicalBase } from './docs-urls.mjs';
 import { testingNavigation } from './testing-navigation.mjs';
 import { coinbaseSidebar } from './coinbase-sidebar.mjs';
@@ -13,6 +14,17 @@ export default function siteConfig(data, docs) {
   const canonical = new URL(`${sdkId}/`, canonicalBase(originUrl));
   const analytics = analyticsAttributes(originUrl, indexable, catalogue);
   const widget = context7WidgetAttributes();
+  const navigationGuide = (guide) => ({
+    text: guide.text,
+    ...(guide.sdk === sdkId
+      ? { link: '/guides/' + guide.slug }
+      : { link: new URL(guide.sdk + '/guides/' + guide.slug + '.html', originUrl).href, target: '_self' }),
+  });
+  const availableGroups = crossExchangeGroups.map(group => ({
+    ...group, guides: group.guides.filter(guide => !guide.hyperliquidOnly || sdkId === 'hyperliquid'),
+  }));
+  const crossSlugs = new Set([crossExchangeHub, ...availableGroups.flatMap(group => group.guides)]
+    .filter(guide => guide.sdk === sdkId).map(guide => '/guides/' + guide.slug));
   const groups = [
     { text: 'Getting started', items: [
       { text: 'Introduction', link: '/' }, { text: 'Quickstart', link: '/getting-started' }, { text: 'Clients', link: '/clients' },
@@ -21,7 +33,13 @@ export default function siteConfig(data, docs) {
       { text: 'Public market data (REST)', link: '/guides/market-data' },
       { text: 'Public streams (WebSocket)', link: '/guides/websockets' },
       { text: 'Account access and balances', link: '/guides/authentication' },
-      ...(sdk.guides || []),
+      ...(sdk.guides || []).filter(guide => !crossSlugs.has(guide.link)),
+    ] },
+    { text: 'Guides for 10 exchanges', items: [
+      navigationGuide(crossExchangeHub),
+      ...availableGroups.map(group => ({
+        text: group.text, collapsed: false, items: group.guides.map(navigationGuide),
+      })),
     ] },
     { text: 'Using the SDK', items: [
       { text: 'Configuration', link: '/guides/configuration' },
@@ -60,7 +78,7 @@ export default function siteConfig(data, docs) {
     description: `JavaScript and TypeScript documentation for the Siebly ${sdk.name} SDK.`,
     lang: 'en-GB', base: site.pathname,
     // GitHub Pages serves actual .html files. Do not rely on a fallback rewrite.
-    cleanUrls: false, lastUpdated: false, srcExclude: ['**/typedoc-sidebar.json'],
+    cleanUrls: false, lastUpdated: false, buildConcurrency: 16, srcExclude: ['**/typedoc-sidebar.json'],
     markdown: { config: sourceCommentMarkup },
     vite: { plugins: [relativePageImports] },
     transformHtml: docsStartupHtml,

@@ -55,3 +55,12 @@ Paginate the relevant history within its retention limits and allow for delayed 
 For batch operations, inspect each item's result. Do not assume the entire batch succeeded or failed together.
 
 [Error handling](/guides/errors) · [WebSocket API requests](/guides/websocket-api) · [KuCoin API documentation](https://www.kucoin.com/docs-new/introduction)
+
+## KuCoin orders in trading bots and cross-exchange programs
+
+- [Build a KuCoin trading bot for several Spot pairs](/guides/kucoin-trading-bot)
+- [Place, check and cancel crypto orders](https://docs.siebly.com/hyperliquid/guides/crypto-trading-api.html)
+- [List crypto trading pairs and map symbols](https://docs.siebly.com/hyperliquid/guides/crypto-trading-pairs-api.html)
+- [Build a crypto trading bot for 10 exchanges](https://docs.siebly.com/binance/guides/crypto-trading-bot-typescript.html)
+- [Connect TradingView webhooks to crypto exchanges](https://docs.siebly.com/hyperliquid/guides/tradingview-webhook.html)
+- [Build an AI crypto trading bot](https://docs.siebly.com/hyperliquid/guides/ai-crypto-trading-bot.html)

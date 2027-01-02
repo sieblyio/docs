@@ -286,8 +286,58 @@ export default {
   ],
   "guides": [
     {
+      "text": "Complete Bybit API guide",
+      "link": "/guides/bybit-api-nodejs"
+    },
+    {
+      "text": "Bybit Margin API",
+      "link": "/guides/bybit-margin-api"
+    },
+    {
+      "text": "Bybit Earn API",
+      "link": "/guides/bybit-earn-api"
+    },
+    {
+      "text": "Bybit Options API",
+      "link": "/guides/bybit-options-api"
+    },
+    {
+      "text": "Bybit Spot API",
+      "link": "/guides/bybit-spot-api"
+    },
+    { text: 'Bybit Price API', link: '/guides/bybit-price-api' },
+    { text: 'Bybit Trading Pairs API', link: '/guides/bybit-trading-pairs-api' },
+    { text: 'Bybit Volume API', link: '/guides/bybit-volume-api' },
+    {
+      "text": "Bybit Futures API",
+      "link": "/guides/bybit-futures-api"
+    },
+    { text: 'Bybit Account Balance API', link: '/guides/bybit-account-balance-api' },
+    { text: 'Bybit Deposits and Withdrawals API', link: '/guides/bybit-deposits-withdrawals-api' },
+    { text: 'Bybit Positions API', link: '/guides/bybit-positions-api' },
+    { text: 'TradingView Bybit webhook', link: '/guides/bybit-tradingview-webhook' },
+    { text: 'Bybit Trade History API', link: '/guides/bybit-trade-history-api' },
+    { text: 'Bybit Funding Rate API', link: '/guides/bybit-funding-rate-api' },
+    { text: 'Bybit Open Interest API', link: '/guides/bybit-open-interest-api' },
+    {
+      text: 'Bybit historical data API',
+      link: '/guides/bybit-historical-data-api',
+    },
+    { text: 'Bybit Order Book API', link: '/guides/bybit-order-book-api' },
+    { text: 'Bybit Technical Indicators API', link: '/guides/bybit-technical-indicators-api' },
+    { text: 'Bybit Chart API', link: '/guides/bybit-chart-api' },
+    { text: 'Bybit React API', link: '/guides/bybit-react' },
+    { text: 'Bybit API in Next.js and React', link: '/guides/bybit-nextjs' },
+    { text: 'Bybit API key', link: '/guides/api-key' },
+    { text: 'Bybit MCP server', link: '/guides/bybit-mcp-server' },
+    { text: 'Bybit Candlestick Patterns API', link: '/guides/bybit-candlestick-patterns-api' },
+    {
       "text": "Order management",
       "link": "/guides/orders"
+    },
+    {
+      "text": "Bybit trading bot",
+      "link": "/guides/bybit-trading-bot"
     },
     {
       "text": "Private account updates (WebSocket)",

@@ -37,6 +37,7 @@ Spot orders use the same `submitLimitOrder()` method as perpetuals, with the Spo
 
 ## Where to go next
 
+- [Complete Hyperliquid Spot API guide](/guides/hyperliquid-spot-api)
 - [Market data guide](/guides/market-data)
 - [L2 order book and candles FAQ](/faq/how-do-i-get-hyperliquid-orderbook-and-candles-in-nodejs)
 - [How do I use the Hyperliquid API in Node.js?](/faq/how-do-i-use-the-hyperliquid-api-in-nodejs)

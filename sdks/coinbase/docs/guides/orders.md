@@ -48,3 +48,13 @@ After a request times out, its outcome is unknown. Do not submit a new order wit
 `updateOrderPreview()` previews an edit; `updateOrder()` changes the live order. Changes can affect queue priority. Refer to the method and exchange rules before enabling amendments.
 
 [Production usage](/guides/production) · [Errors](/guides/errors)
+
+## Coinbase orders in trading bots and cross-exchange programs
+
+- [Build a Coinbase Advanced Trade Spot trading bot](/guides/coinbase-trading-bot)
+- [Place, check and cancel crypto orders](https://docs.siebly.com/hyperliquid/guides/crypto-trading-api.html)
+- [List crypto trading pairs and map symbols](https://docs.siebly.com/hyperliquid/guides/crypto-trading-pairs-api.html)
+- [Build a crypto trading bot for 10 exchanges](https://docs.siebly.com/binance/guides/crypto-trading-bot-typescript.html)
+- [Connect TradingView webhooks to Coinbase Spot](/guides/coinbase-tradingview-webhook)
+- [Connect TradingView webhooks to crypto exchanges](https://docs.siebly.com/hyperliquid/guides/tradingview-webhook.html)
+- [Build an AI crypto trading bot](https://docs.siebly.com/hyperliquid/guides/ai-crypto-trading-bot.html)

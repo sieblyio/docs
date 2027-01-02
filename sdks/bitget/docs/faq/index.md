@@ -37,7 +37,7 @@ Yes. `WebsocketAPIClient` wraps V3 order commands such as `submitNewOrder()`, `u
 
 ## [What credentials does the Bitget API need?](/guides/authentication)
 
-Bitget uses an API key, API secret and the passphrase created with that key. Keep them server-side, apply strict IP whitelists, and grant only the minimum permissions required, leaving withdrawal permission disabled unless it is genuinely needed.
+Bitget uses an API key, API secret and the passphrase created with that key. Keep them server-side, apply strict IP whitelists, and grant only the minimum permissions required, leaving withdrawal permission disabled unless it is genuinely needed. See the [Bitget API key guide](/guides/api-key) to create a restricted key and check its permissions before deploying.
 
 ## [How do I place and cancel Bitget orders in Node.js?](/faq/how-do-i-place-and-cancel-bitget-orders-in-nodejs)
 

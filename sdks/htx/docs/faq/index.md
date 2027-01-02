@@ -37,7 +37,7 @@ Select a connection key such as `spotPublic`, `spotPrivateV2` or `linearSwapPubl
 
 ## [How do I authenticate HTX API requests in Node.js?](/guides/authentication)
 
-Provide an HTX API key and secret. Keep them server-side, apply strict IP whitelists, start with read-only access, and grant only the minimum permissions required.
+Provide an HTX API key and secret. Keep them server-side, apply strict IP whitelists, start with read-only access, and grant only the minimum permissions required. See the [HTX API key guide](/guides/api-key) to create a restricted key and check its permissions before deploying.
 
 ## [How do I place and cancel HTX orders in Node.js?](/faq/how-do-i-place-and-cancel-htx-orders-in-nodejs)
 

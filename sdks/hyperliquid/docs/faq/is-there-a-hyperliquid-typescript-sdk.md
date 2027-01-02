@@ -12,6 +12,12 @@ faq:
     a: "No. The type definitions are included in @siebly/hyperliquid-api, so you do not install a separate @types package. Import the client classes and the exported types, such as AllMidsResponse, Candle, SubmitLimitOrderRequest and PerpAssetPosition, from the same package."
   - q: "Can the same Hyperliquid TypeScript SDK be used from plain JavaScript?"
     a: "Yes. The package runs as plain JavaScript with ES module import or CommonJS require. TypeScript is optional, but type checking catches misspelled fields, wrong parameter types and incorrect assumptions about response shapes before the code runs."
+  - q: "How do I type Hyperliquid WebSocket messages in TypeScript?"
+    a: "Listen to the message event on WebsocketClient. The event is a union, and checking event.channel narrows event.data. For allMids, read prices from event.data.mids; for l2Book, the two arrays in event.data.levels contain bids and asks. All prices are returned as strings."
+  - q: "What should I do if TypeScript cannot resolve the Hyperliquid SDK?"
+    a: "Install @siebly/hyperliquid-api in the same project as the TypeScript file. Set module and moduleResolution to NodeNext, or follow the Hyperliquid TypeScript project setup. Running a file directly with Node.js 24 executes TypeScript but does not check its types, so keep a separate tsc --noEmit check."
+  - q: "Why does a Hyperliquid order fail with Invalid decimal string?"
+    a: "Pass order prices and sizes as strings in plain decimal notation, such as \"0.00001\". The SDK rejects exponent notation, leading zeros and incomplete decimal values before signing. It removes unnecessary trailing decimal zeros itself. See Hyperliquid order price and size formatting."
 ---
 
 # Is there a Hyperliquid TypeScript SDK?
@@ -51,6 +57,14 @@ The generated [API reference](/reference) lists every exported type and method s
 
 See [Clients](/clients) for setup and cleanup.
 
+## Typed Hyperliquid WebSocket streams {#typed-websockets}
+
+Save this as `hyperliquid-stream.mts` and run `node hyperliquid-stream.mts`. It streams public BTC and ETH prices and the BTC order book for 15 seconds. No API wallet is needed.
+
+<<< @/../examples/hyperliquid-api-nodejs-stream.ts
+
+Each `l2Book` message replaces the stored order book. For account streams and other channels, see [Hyperliquid WebSocket subscriptions](/guides/websockets). To turn these streams into orders, follow the [Hyperliquid trading bot guide](/guides/trading-bot).
+
 ## Signing and API wallets in TypeScript
 
 Signed actions such as orders and cancels need an API wallet (agent wallet) that your main account approves. Pass its `privateKey` and the main `accountAddress` to `RestClient`. The SDK handles EIP-712 and MessagePack signing, nonces and asset IDs, and the request and response types stay the same as for public calls.
@@ -61,12 +75,29 @@ Signed actions such as orders and cancels need an API wallet (agent wallet) that
 
 Try signed actions on [Testnet](/guides/testing-environments) first with `testnet: true`. See [API wallet setup](/guides/api-key) for the full steps.
 
+## More questions about the Hyperliquid TypeScript SDK
+
+### How do I type Hyperliquid WebSocket messages in TypeScript?
+
+Listen to the `message` event on `WebsocketClient`. The event is a union, and checking `event.channel` narrows `event.data`. For `allMids`, read prices from `event.data.mids`; for `l2Book`, the two arrays in `event.data.levels` contain bids and asks. All prices are returned as strings.
+
+### What should I do if TypeScript cannot resolve the Hyperliquid SDK?
+
+Install `@siebly/hyperliquid-api` in the same project as the TypeScript file. Set `module` and `moduleResolution` to `NodeNext`, or follow the [Hyperliquid TypeScript project setup](/environments/typescript). Running a file directly with Node.js 24 executes TypeScript but does not check its types, so keep a separate `tsc --noEmit` check.
+
+### Why does a Hyperliquid order fail with Invalid decimal string?
+
+Pass order prices and sizes as strings in plain decimal notation, such as `"0.00001"`. The SDK rejects exponent notation, leading zeros and incomplete decimal values before signing. It removes unnecessary trailing decimal zeros itself. See [Hyperliquid order price and size formatting](/guides/orders#canonical-decimal-strings).
+
 ## Where to go next
 
 - [Hyperliquid TypeScript SDK quickstart](/environments/typescript)
 - [Hyperliquid API SDK quickstart](/getting-started)
+- [Build a live dashboard with the Hyperliquid JavaScript SDK](/guides/hyperliquid-javascript-sdk)
 - [Is there a Hyperliquid SDK for TypeScript and Node.js?](/faq/is-there-a-hyperliquid-sdk-for-typescript-and-nodejs)
 - [Place and cancel Hyperliquid orders in Node.js](/faq/how-do-i-place-and-cancel-hyperliquid-orders-in-nodejs)
 - [Hyperliquid SDK overview on Siebly.com](https://siebly.com/sdk/hyperliquid/)
 - [Source code on GitHub](https://github.com/sieblyio/hyperliquid-api)
 - [More Hyperliquid SDK questions](/faq/)
+
+Run the [Hyperliquid TypeScript and JavaScript SDK examples](https://docs.siebly.com/hyperliquid/#hyperliquid-monitor) to load market data and stream order books with one module.

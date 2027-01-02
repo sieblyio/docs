@@ -47,3 +47,13 @@ For a live order, `submitOrder()` accepts the same parameters with `validate` om
 A cancellation request can race with a fill. Follow private execution updates to determine the resulting state. Subscribe to balance updates too when your application needs them. A successful REST response can provide useful immediate information, but it does not replace ongoing account events.
 
 If the REST response and private events leave an outcome unclear, use [`getOrders({ txid })`](/api/classes/SpotClient#getorders) for a targeted read. If no ID is available, inspect open orders, closed orders and executions before retrying. An absent or delayed response is not proof that the order was rejected. REST reads are a recovery tool here, not a follow-up to every order. See [Production usage](/guides/production#resolve-uncertain-order-outcomes).
+
+## Kraken orders in trading bots and cross-exchange programs
+
+- [Place, check and cancel crypto orders](https://docs.siebly.com/hyperliquid/guides/crypto-trading-api.html)
+- [List crypto trading pairs and map symbols](https://docs.siebly.com/hyperliquid/guides/crypto-trading-pairs-api.html)
+- [Build a crypto trading bot for 10 exchanges](https://docs.siebly.com/binance/guides/crypto-trading-bot-typescript.html)
+- [Connect TradingView webhooks to crypto exchanges](https://docs.siebly.com/hyperliquid/guides/tradingview-webhook.html)
+- [Build an AI crypto trading bot](https://docs.siebly.com/hyperliquid/guides/ai-crypto-trading-bot.html)
+
+To automate several price-triggered orders, see [Build a Kraken trading bot in TypeScript](/guides/kraken-trading-bot).

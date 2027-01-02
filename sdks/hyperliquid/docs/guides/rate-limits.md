@@ -1,11 +1,20 @@
 ---
-title: "Hyperliquid API rate limits in the SDK"
-description: "Hyperliquid API rate limits in the SDK: REST weights, WebSocket connection and subscription limits, the 60 second heartbeat and address-based action limits."
+title: "Hyperliquid API rate limits: request queue, caching and HTTP 429 retries"
+description: "Hyperliquid API rate limits for REST, WebSockets and signed actions. Build a TypeScript request limiter with weighted budgets, cached reads, retries and account allowance checks."
+faq:
+  - q: "What is the Hyperliquid API rate limit?"
+    a: "Each IP address can use 1200 REST weight per minute. Signed actions are also limited by the trading account's cumulative allowance."
+  - q: "Does the Hyperliquid SDK automatically retry rate-limited requests?"
+    a: "The SDK does not automatically retry HTTP requests. The rate limiter program retries selected failures for read-only info requests."
+  - q: "Do Hyperliquid info requests use the account action limit?"
+    a: "No. The address-based limit applies to signed actions such as placing and cancelling orders."
+  - q: "Can I use this rate limiter without an API wallet?"
+    a: "Yes. Every command reads public data. The account command needs only the public address of the trading account."
 ---
 
-# Hyperliquid API rate limits and heartbeats in the SDK {#rate-limits-and-heartbeats}
+# Hyperliquid API rate limits and heartbeats {#rate-limits-and-heartbeats}
 
-Hyperliquid limits traffic per IP address and signed actions per account address. This page lists the limits that affect a Node.js integration and shows how the SDK fits within them. The numbers come from [Hyperliquid's rate limit documentation](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/rate-limits-and-user-limits); check it before setting hard budgets.
+Hyperliquid limits traffic per IP address and signed actions per account address. The [rate limiter program](#rate-limiter-program) below queues requests within a weight budget and caches repeated market data reads. This page lists the limits that affect a Node.js integration and shows how the SDK fits within them. The numbers come from [Hyperliquid's rate limit documentation](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/rate-limits-and-user-limits); check it before setting hard budgets.
 
 ## REST request weights {#rest-weights}
 
@@ -70,9 +79,116 @@ Check the current position with `getUserRateLimit()`. Query the trading account 
 - Do not resend cancels whose results were already returned. During congestion Hyperliquid also limits each address to a share of block space, and batching orders or cancels uses less of it than sending them one by one.
 - Move repeated reads to WebSocket subscriptions and keep REST for start-up, explicit lookups and [recovery after a disconnect](/guides/production#recover-after-a-disconnect).
 
+## Queue Hyperliquid API requests by weight {#rate-limiter-program}
+
+Create a project and install the [Hyperliquid SDK from Siebly](https://siebly.io/sdk/hyperliquid/javascript). Use Node.js 24.
+
+```sh
+mkdir hyperliquid-rate-limits
+cd hyperliquid-rate-limits
+npm install @siebly/hyperliquid-api
+```
+
+Save the [complete rate limiter program](#complete-rate-limiter-program) as `hyperliquid-rate-limiter.mts`. The default command reads mid prices, order books, 72 hourly candles and 24 hours of funding history:
+
+```sh
+node hyperliquid-rate-limiter.mts snapshot BTC,ETH,SOL
+node hyperliquid-rate-limiter.mts snapshot BTC --testnet
+```
+
+The program passes `WeightedLimiter.fetch` to the SDK's `customFetchFn` option. This counts every REST request made by that client, including the metadata requests the SDK sends when it resolves a coin name. Requests are sent one at a time in a first-in, first-out queue.
+
+| Setting | Default in this program |
+| --- | --- |
+| Weight budget | 800 per minute, leaving 400 for other processes on the same IP |
+| Retries | Up to 3 after the initial request |
+| Price and order book cache | 2 seconds |
+| Candle and funding cache | 60 seconds |
+| SDK timeout | 180 seconds, including time spent waiting in the queue |
+
+Before a candle or history request, the limiter reserves room for the response. For candles, it estimates the number of bars from the requested interval and time range. For other history requests, it reserves an additional 100 weight. When the response arrives, the reservation is replaced with the weight calculated from the number of returned items. The program divides the returned item count by 20 for history records or 60 for candles, rounding down. If a response exceeds the reservation, the program records the actual amount and logs a warning.
+
+Each charge expires 60 seconds after its request finishes.
+
+## Cache Hyperliquid prices, order books and history {#cache-reads}
+
+The snapshot command starts its calls with `Promise.all()`, but the transport queue still limits the requests sent to Hyperliquid. All coins share one call to `getAllMids()`. Concurrent callers requesting the same data receive the same pending promise, and a successful result remains cached for the configured time. Failed reads are removed from the cache immediately.
+
+Import the reader into another module in the same project:
+
+```ts
+import { createReader } from './hyperliquid-rate-limiter.mts';
+
+const reader = createReader(false, { budget: 600 });
+
+const [first, second, book] = await Promise.all([
+  reader.prices(),
+  reader.prices(),
+  reader.book('BTC'),
+]);
+
+console.log(first.BTC, second.ETH, book.levels[0][0]?.px);
+console.log(reader.limiter.stats()); // requests, retries and weight
+```
+
+Keep one reader per process and network. Its cache is separate from any other `createReader()` instance. The returned cached objects are shared between callers, so copy them before changing their contents.
+
+## Handle Hyperliquid HTTP 429 errors {#http-429}
+
+The limiter retries read-only info requests after HTTP 429, 502, 503 or 504, and after network failures or network timeouts. The delay starts at about one second and doubles on each retry, up to eight seconds, with added jitter. If the server sends `Retry-After`, the queue also waits for that period.
+
+Signed exchange actions are never retried by this program. If an order times out, [check the order's outcome](/guides/production#check-an-order-after-a-timeout) before sending another one. The SDK timeout of 180 seconds covers the whole queued call, including retries; each default network request has its own 20 second timeout.
+
+## Check the remaining Hyperliquid action allowance {#check-action-allowance}
+
+```sh
+node hyperliquid-rate-limiter.mts account 0xYOUR_TRADING_ACCOUNT 10
+```
+
+This read checks whether the account has enough allowance for 10 planned actions. A negative `remaining` value means the address has already used more actions than its reported cap. The `cancellationCap` field is the separate cumulative cap for cancellations. The check is a snapshot: other applications using the same account can consume actions immediately afterwards.
+
+A Hyperliquid account can start with up to 1000 open orders. That limit increases by one for every 5 million USDC traded, up to 5000 open orders.
+
+## Replace price polling with a Hyperliquid WebSocket {#stream-prices}
+
+```sh
+node hyperliquid-rate-limiter.mts stream BTC,ETH,SOL 10
+node hyperliquid-rate-limiter.mts stream BTC,ETH 10 --testnet
+```
+
+The last number is the duration in seconds. One `allMids` subscription receives all of the requested coins, prints the latest prices and closes the connection. Polling `getAllMids()` once per second uses 120 weight per minute.
+
+## Share a Hyperliquid rate limit across processes {#multiple-processes}
+
+The limiter tracks one process. If a web server and two background workers run on the same machine, divide the 1200 per minute budget between them, for example 300 each, and keep 300 unused. You can instead send all REST reads through one shared service that owns a single limiter.
+
+## Hyperliquid API rate limit questions {#rate-limit-faq}
+
+### What is the Hyperliquid API rate limit?
+
+Each IP address can use 1200 REST weight per minute. Signed actions are also limited by the trading account's cumulative allowance.
+
+### Does the Hyperliquid SDK automatically retry rate-limited requests?
+
+The SDK does not automatically retry HTTP requests. The rate limiter program retries selected failures for read-only info requests.
+
+### Do Hyperliquid info requests use the account action limit?
+
+No. The address-based limit applies to signed actions such as placing and cancelling orders.
+
+### Can I use this rate limiter without an API wallet?
+
+Yes. Every command reads public data. The account command needs only the public address of the trading account.
+
+## Complete rate limiter program {#complete-rate-limiter-program}
+
+<<< @/../examples/hyperliquid-rate-limiter.ts
+
 ## Further reading
 
 - [Production usage](/guides/production)
+- [Crypto API rate limits for 10 exchanges](/guides/crypto-api-rate-limits)
 - [Public streams (WebSocket)](/guides/websockets)
 - [Troubleshooting](/guides/troubleshooting)
 - [Hyperliquid integration tutorial on Siebly.io](https://siebly.io/sdk/hyperliquid/javascript/tutorial)
+- [Siebly SDKs for other crypto exchanges](https://siebly.com/)

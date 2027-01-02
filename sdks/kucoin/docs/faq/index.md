@@ -37,7 +37,7 @@ Yes. `WebsocketClient` takes a connection key such as `spotPublicV1`, `spotPriva
 
 ## [How do I authenticate KuCoin API requests in Node.js?](/guides/authentication)
 
-Provide your API key, secret and API passphrase. Store them server-side, apply strict IP whitelists, and grant only the minimum permissions your integration needs, with withdrawal permission left off.
+Provide your API key, secret and API passphrase. Store them server-side, apply strict IP whitelists, and grant only the minimum permissions your integration needs, with withdrawal permission left off. See the [KuCoin API key guide](/guides/api-key) to create a restricted key and check its permissions before deploying.
 
 ## [How do I place and cancel KuCoin orders in Node.js?](/faq/how-do-i-place-and-cancel-kucoin-orders-in-nodejs)
 

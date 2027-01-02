@@ -36,3 +36,5 @@ Use `WebsocketClient` when you want pushed updates (order books, trades, candles
 - [Private account streams](/guides/private-streams)
 - [Hyperliquid SDK overview on Siebly.com](https://siebly.com/sdk/hyperliquid/)
 - [More Hyperliquid SDK questions](/faq/)
+
+The [Hyperliquid WebSocket service](/guides/websockets#multi-market-service) combines prices, order books, trades and candles for several markets and serves them to a browser.

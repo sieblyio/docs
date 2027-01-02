@@ -45,3 +45,7 @@ The SDK signs requests and supplies the nonce. Keep requests using one API key c
 Match API permissions and IP restrictions to the operation. Private Spot WebSocket subscriptions also require the API key's WebSocket access permission; the SDK obtains and supplies the WebSocket token automatically.
 
 [Private account updates](/guides/private-streams) · [Order validation](/guides/orders) · [Kraken authentication documentation](https://docs.kraken.com/api/docs/guides/spot-rest-auth/)
+
+To collect Kraken balances together with balances from other exchanges, see [the crypto portfolio API guide](https://docs.siebly.com/hyperliquid/guides/crypto-portfolio-api.html).
+
+To create separate Spot and Futures keys and audit their permissions and IP whitelists, follow the [Kraken API key guide](/guides/api-key). Restrict every key with a strict IP whitelist and grant only the minimum permissions required.

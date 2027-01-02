@@ -42,3 +42,5 @@ The REST `parse_exceptions` flag controls error post-processing; see [Error hand
 [Proxies](/guides/proxies) · [RestClientOptions reference](/api/interfaces/RestClientOptions)
 
 See [Demo trading](/guides/testing-environments#demo-trading) for setup, credentials and limitations.
+
+The [OKX demo trading guide](/guides/testing-environments#okx-demo-program) contains a complete program for demo Spot and perpetual orders.

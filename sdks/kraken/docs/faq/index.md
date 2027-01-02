@@ -35,7 +35,7 @@ Install the scoped `@siebly/kraken-api`. The unscoped `kraken-api` package is a 
 
 ## [How do I authenticate with the Kraken API in Node.js?](/guides/authentication)
 
-Supply credentials for the product you trade and let the SDK sign requests. Store keys server-side, apply strict IP whitelists, and grant only the minimum permissions required. See [private account updates](/guides/private-streams) for authenticated streams.
+Supply credentials for the product you trade and let the SDK sign requests. Store keys server-side, apply strict IP whitelists, and grant only the minimum permissions required. See [private account updates](/guides/private-streams) for authenticated streams. See the [Kraken API key guide](/guides/api-key) to create restricted Spot and Futures keys and check their permissions.
 
 ## [Can I check a Kraken Spot order without placing it?](/faq/how-do-i-validate-and-place-kraken-orders-in-nodejs)
 

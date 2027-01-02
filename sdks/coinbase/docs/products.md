@@ -11,7 +11,7 @@ Use the client, keys and account identifiers for your product. A Coinbase login 
 
 | Product | Start here |
 | --- | --- |
-| Advanced Trade | [Quickstart](/getting-started), [clients](/clients), [reference](/reference). |
+| Advanced Trade | [Advanced Trade API and sandbox](/guides/coinbase-advanced-trade-api), [Quickstart](/getting-started), [clients](/clients), [reference](/reference). |
 | Global derivatives | [Global guide](/products/global): derivatives JSON-RPC and a dedicated WebSocket API. |
 | Exchange | [Exchange guide](/products/exchange): Exchange REST and market feeds. |
 | International Exchange (legacy) | [Migration and historical records](/products/international). Institutional trading moved to Deribit. |

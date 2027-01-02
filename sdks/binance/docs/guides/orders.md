@@ -1,9 +1,9 @@
 ---
-title: "Binance API Spot orders in TypeScript & JavaScript"
-description: "Place, query and cancel Spot orders on the Binance API in TypeScript and JavaScript with the binance npm SDK over REST, and follow fills on the user data stream."
+title: "Binance Spot API orders in TypeScript: market, limit, OCO and stop-loss"
+description: "Place, validate, replace and cancel Binance Spot API orders in TypeScript. Use market, limit, post-only, iceberg, stop-loss and OCO orders with the Siebly binance SDK."
 ---
 
-# Binance API Spot orders with the SDK {#place-your-first-spot-testnet-order}
+# Binance Spot API orders with the SDK {#place-your-first-spot-testnet-order}
 
 Use `MainClient` to place one `LIMIT_MAKER` order and cancel its remaining quantity. Run the private user data stream alongside these REST commands to see the order accepted, filled or cancelled.
 
@@ -14,6 +14,8 @@ The order script makes one REST request per command. In a persistent application
 This walkthrough uses production Spot markets. The `place` command submits a real order. To use Spot Testnet instead, set `testnet: true` on both clients and use Testnet credentials.
 
 Before placing orders, use the [authenticated account read](/guides/authentication) to check balances and account access.
+
+The [Binance Spot order manager](#binance-spot-order-manager) also supports market orders, iceberg orders, OCO orders and order replacement.
 
 ## Set up
 
@@ -95,3 +97,139 @@ This is a diagnostic read, not a step to repeat after every order. If neither th
 A connection failure or process exit does not cancel an open order. Keep the saved identifiers for subsequent `status` and `cancel` commands. When using Spot Testnet, resets can remove account and order history; see [Spot Testnet information](https://developers.binance.com/docs/binance-spot-api-docs/testnet).
 
 [Private order updates](/guides/private-streams) · [Order recovery](/guides/production#resolve-uncertain-order-outcomes) · [Trading endpoints](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/trading-endpoints) · [Symbol filters](https://developers.binance.com/docs/binance-spot-api-docs/filters)
+
+## Run Binance Spot order types from one program {#binance-spot-order-manager}
+
+The [complete Binance Spot order manager](#complete-binance-spot-order-manager) prepares limit, market, post-only, stop-loss, take-profit, iceberg and OCO orders using the current filters for each symbol. It uses Spot Testnet by default. Every command that can change an order only prints a preview unless you add `--execute`.
+
+Save the complete program as `binance-spot-order-manager.mts` with Node.js 24 or later and the [binance SDK](https://www.npmjs.com/package/binance) installed:
+
+```sh
+npm install binance
+node --env-file-if-exists=.env binance-spot-order-manager.mts rules --symbol BTCUSDT
+```
+
+Create separate Spot Testnet API keys and put them in a private `.env` file as `BINANCE_API_KEY` and `BINANCE_API_SECRET`. Use a strict IP whitelist and grant only the minimum permissions required. Disable withdrawals. Add `--mainnet` only when you intend to use real funds, and use the matching Mainnet keys for that command.
+
+Public previews need only the exchange information and, for market or OCO orders, the current price. `--validate` sends a signed request to Binance' test order endpoint through `testNewOrder()`. Binance checks the request but does not place it in the matching engine.
+
+## Choose a Binance Spot order type {#binance-order-types}
+
+| Command | Binance type | What it does |
+| --- | --- | --- |
+| `limit` | `LIMIT` | Places an order at `--price` or better. Set `--tif` to `GTC`, `IOC` or `FOK`. |
+| `post-only` | `LIMIT_MAKER` | Rejects the order if it would immediately take liquidity. |
+| `market` | `MARKET` | Trades a base asset `--quantity` or a quote asset `--quote` amount. |
+| `stop-loss` | `STOP_LOSS_LIMIT` | Places a limit order after `--stop` is triggered. |
+| `take-profit` | `TAKE_PROFIT_LIMIT` | Places a limit order after the take-profit `--stop` is triggered. |
+| `iceberg` | `LIMIT` | Displays only the `--iceberg` quantity at a time. |
+| `oco` | OCO order list | Places two linked sell orders. When one executes, Binance cancels the other. |
+| `scaled` | Four `LIMIT` orders | Splits a quantity across four evenly spaced prices. |
+
+```sh
+# Limit buy, cancelled immediately if the whole order cannot fill
+node --env-file-if-exists=.env binance-spot-order-manager.mts limit --side BUY --price 40000 --quantity 0.002 --tif FOK
+
+# Market buy using 20 USDT
+node --env-file-if-exists=.env binance-spot-order-manager.mts market --side BUY --quote 20
+
+# Market sell using 0.002 BTC
+node --env-file-if-exists=.env binance-spot-order-manager.mts market --side SELL --quantity 0.002
+
+# Stop-loss and take-profit sell orders
+node --env-file-if-exists=.env binance-spot-order-manager.mts stop-loss --side SELL --quantity 0.002 --stop 40000 --price 39900
+node --env-file-if-exists=.env binance-spot-order-manager.mts take-profit --side SELL --quantity 0.002 --stop 60000 --price 59900
+
+# Iceberg order showing 0.0005 BTC at a time
+node --env-file-if-exists=.env binance-spot-order-manager.mts iceberg --side BUY --price 40000 --quantity 0.002 --iceberg 0.0005
+```
+
+Adjust these example prices to the current market. `GTC` keeps the remaining quantity open until it fills or is cancelled. `IOC` fills what it can immediately and cancels the rest. `FOK` fills the entire order immediately or cancels it.
+
+### Round Binance prices and quantities {#binance-order-filters}
+
+Before sending an order, the program reads `getExchangeInfo()`. It rounds prices down to `PRICE_FILTER.tickSize` and quantities down to the applicable `LOT_SIZE` or `MARKET_LOT_SIZE` step, using integer arithmetic on decimal values. It then checks minimum and maximum quantities and the `MIN_NOTIONAL` or `NOTIONAL` filters.
+
+A zero step disables that increment. For market orders specified by base quantity, Binance applies `MARKET_LOT_SIZE`. The local market-order value check uses the latest price. Binance may use an average price and can still reject an order under other filters, such as `PERCENT_PRICE_BY_SIDE`.
+
+### Place a Binance OCO sell order {#binance-oco}
+
+An OCO (one-cancels-the-other) order pairs a take-profit sell order above the current price with a stop-loss sell order below it:
+
+```sh
+node --env-file=.env binance-spot-order-manager.mts oco --side SELL \
+  --symbol BTCUSDT --quantity 0.002 --take-profit 60000 \
+  --stop 40000 --price 39900 --file btc-oco.json --execute
+```
+
+The account must hold the BTC because both legs sell the base asset. Cancelling the OCO list cancels its remaining orders.
+
+### Submit scaled Binance orders {#binance-scaled-orders}
+
+```sh
+node --env-file-if-exists=.env binance-spot-order-manager.mts scaled \
+  --side BUY --price 40000 --stop 40600 --quantity 0.008
+```
+
+For `scaled`, `--price` and `--stop` are the first and last limit prices. Each order receives a separate journal file. The program sends the four orders sequentially and stops if one request fails. Orders already accepted remain open; list them with `open` or cancel the symbol' orders with `cancel-all`. Rounding down can leave a small part of the total quantity unused.
+
+## Replace, reduce and cancel Binance Spot orders {#manage-binance-spot-orders}
+
+Before an executed order request is sent, the program saves the client order ID, symbol and network to a JSON file. Use `--file` to choose the filename. Existing journal files are never overwritten.
+
+```sh
+node --env-file=.env binance-spot-order-manager.mts limit \
+  --side BUY --price 40000 --quantity 0.002 --file btc-limit.json --execute
+
+node --env-file=.env binance-spot-order-manager.mts status --file btc-limit.json
+
+# Replace the order with a new price
+node --env-file=.env binance-spot-order-manager.mts replace \
+  --file btc-limit.json --side BUY --price 40100 --quantity 0.002 --execute
+
+# Reduce the original quantity while keeping queue priority
+node --env-file=.env binance-spot-order-manager.mts reduce \
+  --file btc-limit.json --quantity 0.001 --execute
+
+# Cancel, list and cancel all for one symbol
+node --env-file=.env binance-spot-order-manager.mts cancel --file btc-limit.json --execute
+node --env-file=.env binance-spot-order-manager.mts open --symbol BTCUSDT
+node --env-file=.env binance-spot-order-manager.mts cancel-all --symbol BTCUSDT --execute
+```
+
+Choose only the changes you need: after a successful replacement, reduction or cancellation, the original client order ID may no longer identify an open order. Replacement and reduction save a new journal and print its filename. Use that new file for subsequent commands.
+
+`replace` calls `replaceOrder()` with `STOP_ON_FAILURE`: if cancellation fails, Binance does not submit the replacement. The replacement can still fail after cancellation succeeds. Its quantity is the replacement order' quantity, so check any partial fills before choosing it. `reduce` calls `amendOrderKeepPriority()`; the new total quantity must be less than the original quantity and greater than the quantity already executed.
+
+`cancel-all` cancels all open orders for the selected symbol on the account, including orders created by other applications. Run it without `--execute` first to see which orders are open.
+
+If a write request times out, use `status --file ...` with the saved journal. Do not immediately resend the order. For continuous updates, connect the [Binance user data stream](/guides/private-streams) before placing orders. Testnet resets can remove saved orders and balances.
+
+## Complete Binance Spot order manager {#complete-binance-spot-order-manager}
+
+<<< @/../examples/binance-spot-order-manager.ts
+
+## Binance Spot order questions {#binance-spot-order-questions}
+
+### How do I place a Binance market order with a USDT amount?
+
+Send a `MARKET` order with `quoteOrderQty` instead of `quantity`. In the order manager, run `market --side BUY --quote 20` to preview a purchase worth 20 USDT on BTCUSDT.
+
+### Can I change the price of an open Binance Spot order?
+
+Use `replaceOrder()` to cancel the existing order and submit a replacement. The replacement loses the original queue priority. `amendOrderKeepPriority()` preserves priority only when reducing the quantity.
+
+### Can I test Binance Spot orders without placing them?
+
+The order manager previews orders locally by default. Add `--validate` to call `testNewOrder()`, which checks a signed order without placing it. Add `--execute` to submit the order to Spot Testnet.
+
+## Binance orders in trading bots and cross-exchange programs
+
+- [Place, check and cancel crypto orders](https://docs.siebly.com/hyperliquid/guides/crypto-trading-api.html)
+- [List crypto trading pairs and map symbols](https://docs.siebly.com/hyperliquid/guides/crypto-trading-pairs-api.html)
+- [Build a crypto trading bot for 10 exchanges](/guides/crypto-trading-bot-typescript)
+- [Connect TradingView webhooks to crypto exchanges](https://docs.siebly.com/hyperliquid/guides/tradingview-webhook.html)
+- [Build an AI crypto trading bot](https://docs.siebly.com/hyperliquid/guides/ai-crypto-trading-bot.html)
+- [Get started with the Binance TypeScript SDK](/faq/is-there-a-binance-sdk-for-typescript-and-nodejs)
+- [Binance SDK overview](https://siebly.com/sdk/binance/)
+- [Siebly SDKs](https://siebly.io/)

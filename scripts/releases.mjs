@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { spawn } from 'node:child_process';
-import { readFile, writeFile, mkdir, rm, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, access, symlink } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as tar from 'tar';
@@ -39,6 +39,18 @@ async function unpack(file, destination) {
   await rm(destination, { recursive: true, force: true });
   await mkdir(destination, { recursive: true });
   await tar.x({ file, cwd: destination, strip: 1, preserveOwner: false, noChmod: true });
+}
+
+export async function publishedPackage(id, record) {
+  const directory = path.join(root, '.work/releases', id);
+  const archive = path.join(directory, 'npm.tgz');
+  verifyIntegrity(await readFile(archive), record.npmIntegrity);
+  const destination = path.join(directory, 'published');
+  await unpack(archive, destination);
+  const dependencies = path.join(record.sourcePath, 'node_modules');
+  try { await access(dependencies); await symlink(dependencies, path.join(destination, 'node_modules'), 'dir'); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  return destination;
 }
 
 async function hasSource(directory, sdk) {

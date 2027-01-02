@@ -41,8 +41,14 @@ The `.mjs` extension selects ES modules. In a CommonJS `.cjs` file, use `const {
 
 [Market data](/guides/market-data) · [Public streams](/guides/websockets) · [Choose a client](/clients) · [Troubleshooting](/guides/troubleshooting)
 
+For multi-exchange examples using HTX, browse the [HTX market data, trading and bot guides](/#cross-exchange-guides). Start with [crypto prices](https://docs.siebly.com/hyperliquid/guides/crypto-price-api.html), [live WebSocket prices](https://docs.siebly.com/hyperliquid/guides/crypto-websocket-api.html) or [historical crypto data](https://docs.siebly.com/hyperliquid/guides/historical-crypto-data-api.html), none of which requires an API key.
+
 ## TypeScript integrations
+
+Build a [HTX market monitor](/#htx-market-monitor) that combines prices, order books and candles with live WebSocket updates, CSV exports and a browser dashboard.
 
 <!--@include: @/.vitepress/shared/getting-started/typescript.md-->
 
 See [Testing without orders](/guides/testing-environments#test-without-placing-orders) for checks that do not submit trades.
+
+Follow the [complete HTX API guide in Node.js and TypeScript](/guides/htx-api-nodejs) for market data, live prices, balances and orders in one walkthrough.

@@ -56,3 +56,5 @@ Browser bundles support public REST requests and subscriptions. REST access depe
 | Awaitable WebSocket request client | [WebsocketAPIClientOptions](/api/type-aliases/WebsocketAPIClientOptions) |
 
 See [Testnet](/guides/testing-environments#testnet) for setup, credentials and limitations.
+
+To share subscriptions, fall back to REST reads and replay recorded responses, see the [shared Hyperliquid client session](/clients#shared-hyperliquid-session).

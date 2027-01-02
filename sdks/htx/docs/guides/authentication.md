@@ -28,3 +28,7 @@ Select the intended account explicitly if your application uses more than one. B
 `FuturesClient` uses the same credential option names, but account modes, endpoints and permissions differ. Configure a separate `WebsocketClient` for private streams; constructing a REST client does not authenticate another client.
 
 [Private account updates](/guides/private-streams) · [Configuration](/guides/configuration) · [Error handling](/guides/errors)
+
+To collect HTX balances together with balances from other exchanges, see [the crypto portfolio API guide](https://docs.siebly.com/hyperliquid/guides/crypto-portfolio-api.html).
+
+To create a key and audit its IP whitelist and permissions, follow the [HTX API key guide](/guides/api-key). Restrict every key with a strict IP whitelist and grant only the minimum permissions required.

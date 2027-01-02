@@ -52,3 +52,7 @@ For other private examples, replace `account-state.ts` in the compile command wi
 `getBalances()` returns account entries in `data`, including account type, currency, available balance and held funds. The example also reads one page of open BTC-USDT orders. Paginate to load all relevant orders. An empty result can be valid.
 
 Use this workflow for a Classic Spot account. For UTA, choose [UnifiedAPIClient](/api/classes/UnifiedAPIClient) and its account methods. Load initial state through REST, then use [private updates](/guides/private-streams) to keep it current. Keep account data out of shared logs.
+
+To collect KuCoin balances together with balances from other exchanges, see [the crypto portfolio API guide](https://docs.siebly.com/hyperliquid/guides/crypto-portfolio-api.html).
+
+To create a key and audit its permissions and IP whitelist, follow the [KuCoin API key guide](/guides/api-key). Restrict every key with a strict IP whitelist and grant only the minimum permissions required.

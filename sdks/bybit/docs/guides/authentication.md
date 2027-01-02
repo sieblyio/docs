@@ -54,3 +54,7 @@ Once account access works, follow [Order management](/guides/orders). Start [Pri
 The SDK signs private requests. Keep the host clock synchronized, since signed requests include a timestamp.
 
 [Configuration](/guides/configuration) · [Troubleshooting](/guides/troubleshooting) · [Exchange authentication documentation](https://bybit-exchange.github.io/docs/v5/intro)
+
+To collect Bybit balances together with balances from other exchanges, see [the crypto portfolio API guide](https://docs.siebly.com/hyperliquid/guides/crypto-portfolio-api.html).
+
+To create a key and audit its IP whitelist, permissions and expiry, follow the [Bybit API key guide](/guides/api-key).

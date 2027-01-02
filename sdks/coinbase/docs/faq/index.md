@@ -33,7 +33,7 @@ Use `CBAdvancedTradeClient` for Advanced Trade spot and US futures (CFM), and `C
 
 ## [How do I authenticate with Coinbase Advanced Trade in Node.js?](/guides/authentication)
 
-Create a Coinbase Developer Platform (CDP) ECDSA API key, keep the PEM private key server-side, apply strict IP whitelists where supported, and grant only the minimum permissions needed.
+Create a Coinbase Developer Platform (CDP) ECDSA API key, keep the PEM private key server-side, apply strict IP whitelists where supported, and grant only the minimum permissions needed. See the [Coinbase API key guide](/guides/api-key) to create a restricted key and check its permissions before deploying.
 
 ## [Does `coinbase-api` support WebSocket streams?](/faq/does-coinbase-have-a-websocket-api)
 

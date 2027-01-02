@@ -37,8 +37,14 @@ The `.mjs` extension selects ES modules. For CommonJS, save a `.cjs` file, repla
 
 [Market data](/guides/market-data) · [Streaming](/guides/websockets) · [Runtime setup](/compatibility) · [API reference](/reference)
 
+For multi-exchange examples using KuCoin, browse the [KuCoin market data, trading and bot guides](/#cross-exchange-guides). Start with [crypto prices](https://docs.siebly.com/hyperliquid/guides/crypto-price-api.html), [live WebSocket prices](https://docs.siebly.com/hyperliquid/guides/crypto-websocket-api.html) or [historical crypto data](https://docs.siebly.com/hyperliquid/guides/historical-crypto-data-api.html), none of which requires an API key.
+
 ## TypeScript integrations
+
+Build a [KuCoin market monitor](/#kucoin-market-monitor) that combines prices, order books and candles with live WebSocket updates, CSV exports and a browser dashboard.
 
 <!--@include: @/.vitepress/shared/getting-started/typescript.md-->
 
 See [Test order validation](/guides/testing-environments#test-order) for the validation endpoint, or [Testing without orders](/guides/testing-environments#test-without-placing-orders) for offline recovery tests.
+
+Follow the [complete KuCoin API guide in Node.js and TypeScript](/guides/kucoin-api-nodejs) for market data, live prices, balances and orders in one walkthrough.

@@ -39,8 +39,14 @@ The `.mjs` extension selects ES modules. For CommonJS, save a `.cjs` file, repla
 
 [Market data](/guides/market-data) · [Streaming](/guides/websockets) · [Runtime setup](/compatibility) · [API reference](/reference)
 
+For multi-exchange examples using OKX, browse the [OKX market data, trading and bot guides](/#cross-exchange-guides). Start with [crypto prices](https://docs.siebly.com/hyperliquid/guides/crypto-price-api.html), [live WebSocket prices](https://docs.siebly.com/hyperliquid/guides/crypto-websocket-api.html) or [historical crypto data](https://docs.siebly.com/hyperliquid/guides/historical-crypto-data-api.html), none of which requires an API key.
+
 ## TypeScript integrations
+
+Build a [OKX market monitor](/#okx-market-monitor) that combines prices, order books and candles with live WebSocket updates, CSV exports and a browser dashboard.
 
 <!--@include: @/.vitepress/shared/getting-started/typescript.md-->
 
 See [Demo trading](/guides/testing-environments#demo-trading) for setup, credentials and limitations.
+
+Follow the [complete OKX API guide in Node.js and TypeScript](/guides/okx-api-nodejs) for market data, live prices, balances and demo orders in one walkthrough.

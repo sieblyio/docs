@@ -29,7 +29,7 @@ npx -y crypto-exchange-mcp-server
 
 It reads public market data from the 10 exchanges through the Siebly SDKs. Its tools include `list_exchanges`, `get_cross_exchange_quotes`, `compare_orderbook_depth`, `get_hyperliquid_perps`, `get_orderbook`, `get_klines`, `get_funding_rates`, `get_open_interest` and an opt-in dry run, `preview_testnet_order`.
 
-For a Hyperliquid-only server, see [hyperliquid-api-mcp](https://github.com/harbourlark/hyperliquid-api-mcp).
+For a Hyperliquid-only server, see [hyperliquid-api-mcp](https://github.com/harbourlark/hyperliquid-api-mcp) and the [Hyperliquid MCP server guide](/guides/hyperliquid-mcp-server).
 
 Claude Desktop configuration (`claude_desktop_config.json`):
 
@@ -237,6 +237,24 @@ Inspect the tools with the MCP Inspector:
 npx @modelcontextprotocol/inspector npx tsx src/server.ts
 ```
 
+For a Binance-only server with Spot, USD-M Futures and optional account access, see the [Binance MCP server guide](https://docs.siebly.com/binance/guides/binance-mcp-server.html).
+
+For an OKX-only server covering Spot, perpetual swaps, futures and options, see the [OKX MCP server guide](https://docs.siebly.com/okx/guides/okx-mcp-server.html).
+
+For a Bybit-only server covering Spot, linear and inverse contracts and options, see the [Bybit MCP server guide](https://docs.siebly.com/bybit/guides/bybit-mcp-server.html).
+
+For a Coinbase-only server covering Spot, futures and currency conversions, see the [Coinbase MCP server guide](https://docs.siebly.com/coinbase/guides/coinbase-mcp-server.html).
+
+For a Bitget-only server covering Spot, futures and UTA or Classic accounts, see the [Bitget MCP server guide](https://docs.siebly.com/bitget/guides/bitget-mcp-server.html).
+
+For a KuCoin-only server covering Spot, linear and inverse futures, and regional accounts, see the [KuCoin MCP server guide](https://docs.siebly.com/kucoin/guides/kucoin-mcp-server.html).
+
+For a Gate.io-only server covering Spot, perpetual and delivery futures, options and TestNet, see the [Gate.io MCP server guide](https://docs.siebly.com/gateio/guides/gateio-mcp-server.html).
+
+For a Kraken-only server covering Spot, perpetual and dated futures, and optional read-only account data, see the [Kraken MCP server guide](https://docs.siebly.com/kraken/guides/kraken-mcp-server.html).
+
+For an HTX-only server covering Spot, USDT-margined perpetual and dated futures, and optional read-only account data, see the [HTX MCP server guide](https://docs.siebly.com/htx/guides/htx-mcp-server.html).
+
 ## API keys, AI agents and safety
 
 Keep the MCP server read-only by default. Public order books and quotes need no API key, so an agent can compare markets without credentials.
@@ -286,4 +304,10 @@ Hyperliquid, Binance, Bybit, OKX, Bitget, KuCoin, Gate.io, Coinbase, Kraken and 
 | `@siebly/kraken-api` | [Kraken docs](https://docs.siebly.com/kraken/) | [Kraken JavaScript SDK](https://siebly.io/sdk/kraken/javascript) | [sieblyio/kraken-api](https://github.com/sieblyio/kraken-api) |
 | `@siebly/htx-api` | [HTX docs](https://docs.siebly.com/htx/) | [HTX JavaScript SDK](https://siebly.io/sdk/htx/javascript) | [sieblyio/htx-api](https://github.com/sieblyio/htx-api) |
 
-Also see [Siebly.com](https://siebly.com/) and the [Siebly SDK overview](https://siebly.io/).
+Also see [Siebly.com](https://siebly.com/) and the [Siebly SDK overview](https://siebly.io/). To write your own agent loop with order limits, follow the [AI crypto trading bot guide](/guides/ai-crypto-trading-bot).
+
+For other tasks, browse [all cross-exchange guides by task](https://docs.siebly.com/binance/guides/crypto-exchange-api-typescript.html#cross-exchange-guides).
+
+## Claude Code crypto trading bot {#claude-code-crypto-trading-bot}
+
+To set up a Claude Code project and run a paper trading bot on Hyperliquid and nine other exchanges, see the [Claude Code trading bot guide](/guides/claude-code-crypto-trading-bot).

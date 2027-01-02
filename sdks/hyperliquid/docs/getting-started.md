@@ -74,6 +74,8 @@ The `.mjs` extension tells Node.js to use ES modules and `import`. For CommonJS,
 
 ## Next steps
 
+- [Follow the complete Hyperliquid API guide in Node.js and TypeScript](/guides/hyperliquid-api-nodejs).
+- [Build a live dashboard with the Hyperliquid JavaScript SDK](/guides/hyperliquid-javascript-sdk).
 - [Read an order book or candle history](/guides/market-data).
 - [Stream prices over WebSocket](/guides/websockets).
 - [Choose a network and configure request timeouts](/guides/configuration).
@@ -81,8 +83,12 @@ The `.mjs` extension tells Node.js to use ES modules and `import`. For CommonJS,
 - [Configure retries, recovery and shutdown for production](/guides/production).
 - [Follow the full Hyperliquid JavaScript tutorial on Siebly.io](https://siebly.io/sdk/hyperliquid/javascript/tutorial).
 
+For multi-exchange examples using Hyperliquid, browse the [Hyperliquid market data, trading and bot guides](/#cross-exchange-guides). Start with [crypto prices](/guides/crypto-price-api), [live WebSocket prices](/guides/crypto-websocket-api) or [historical crypto data](/guides/historical-crypto-data-api), none of which requires an API key.
+
 ## TypeScript integrations
 
 <!--@include: @/.vitepress/shared/getting-started/typescript.md-->
 
 See [Testnet](/guides/testing-environments#testnet) for setup, credentials and limitations.
+
+For a typed monitor that reads Hyperliquid perpetual, Spot and HIP-3 markets and streams their order books, see the [Hyperliquid TypeScript and JavaScript SDK](https://docs.siebly.com/hyperliquid/#hyperliquid-monitor).

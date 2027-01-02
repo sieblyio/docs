@@ -48,3 +48,5 @@ Search guides, methods and types with **⌘K / Ctrl+K**.
 [All exports](/api/)
 
 [Hyperliquid tutorial](https://siebly.io/sdk/hyperliquid/javascript/tutorial) · [Upstream API documentation](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api)
+
+Install the package and run examples from the [Hyperliquid TypeScript and JavaScript SDK](https://docs.siebly.com/hyperliquid/).

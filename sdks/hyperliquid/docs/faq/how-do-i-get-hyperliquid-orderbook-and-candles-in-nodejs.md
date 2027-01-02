@@ -34,6 +34,7 @@ Use `RestClient` for one-shot snapshots or backfills. If your app needs continuo
 
 ## Where to go next
 
+- [Build live crypto candlestick charts](/guides/crypto-ohlcv-api)
 - [Hyperliquid market data guide](/guides/market-data)
 - [Hyperliquid WebSocket subscriptions guide](/guides/websockets)
 - [Hyperliquid funding rates FAQ](/faq/how-do-i-get-hyperliquid-funding-rates-in-nodejs)

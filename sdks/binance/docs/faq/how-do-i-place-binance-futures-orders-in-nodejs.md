@@ -43,3 +43,5 @@ Subscribe to the USD-M private user data stream before placing orders so fills, 
 - [Binance JavaScript tutorial on Siebly.io](https://siebly.io/sdk/binance/javascript/tutorial)
 - [Source code on GitHub](https://github.com/sieblyio/binance)
 - [More Binance SDK questions](/faq/)
+
+For USD-M stop-loss and take-profit orders and COIN-M orders, see the [complete Binance Futures API guide](/guides/futures-api#conditional-orders).

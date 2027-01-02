@@ -51,3 +51,7 @@ For the other private examples, replace `account-state.ts` in the compile comman
 Load account state at startup, then use the [private account stream](/guides/private-streams) to keep it current. Use REST again for explicit lookups or recovery after a gap. Avoid sending account balances or raw authenticated error objects to public logs.
 
 [getBalance reference](/api/classes/RestClient#getbalance) · [Order management](/guides/orders)
+
+To collect OKX balances together with balances from other exchanges, see [the crypto portfolio API guide](https://docs.siebly.com/hyperliquid/guides/crypto-portfolio-api.html).
+
+To create a key and audit its IP whitelist and permissions, follow the [OKX API key guide](/guides/api-key). Restrict every key with a strict IP whitelist and grant only the minimum permissions required.

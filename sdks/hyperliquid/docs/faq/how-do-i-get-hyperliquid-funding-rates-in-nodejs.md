@@ -30,6 +30,7 @@ Hyperliquid settles funding once per hour. When comparing Hyperliquid against ve
 
 ## Where to go next
 
+- [Compare funding rates from 10 exchanges](/guides/crypto-funding-rate-api)
 - [Public market data over REST](/guides/market-data)
 - [Hyperliquid WebSocket streams](/guides/websockets)
 - [Hyperliquid API SDK documentation](/)

@@ -41,6 +41,8 @@ Create a `RestClientV5` with `throwExceptions: true`, call `submitOrder()` for S
 
 ## [How do I authenticate with the Bybit API in Node.js?](/guides/authentication)
 
+See the [Bybit API key guide](/guides/api-key) to create a restricted key and check its permissions before deploying.
+
 Supply your API key and secret to the client and let the SDK sign private requests. Store both server-side, apply strict IP whitelists, and grant only the minimum permissions your application needs. Match credentials to Mainnet, Testnet or demo trading.
 
 ## [Can I test `bybit-api` against Bybit Testnet or demo trading?](/faq/how-do-i-use-the-bybit-testnet-api-in-nodejs)

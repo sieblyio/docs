@@ -37,7 +37,7 @@ Create a `RestClient` with your OKX credentials, submit orders with `submitOrder
 
 ## [What credentials does OKX require for authenticated API calls?](/guides/authentication)
 
-OKX uses an API key, API secret and API passphrase. Keep all three server-side, apply strict IP whitelists, and grant only the minimum permissions required for your integration.
+OKX uses an API key, API secret and API passphrase. Keep all three server-side, apply strict IP whitelists, and grant only the minimum permissions required for your integration. See the [OKX API key guide](/guides/api-key) to create a restricted key and check its permissions before deploying.
 
 ## [Can I test the OKX API without real funds?](/faq/how-do-i-use-the-okx-demo-trading-api-in-nodejs)
 

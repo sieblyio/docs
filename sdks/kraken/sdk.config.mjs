@@ -161,6 +161,45 @@ export default {
   ],
   guides: [
     {
+      text: 'Complete Kraken API guide',
+      link: '/guides/kraken-api-nodejs',
+    },
+    {
+      "text": "Kraken historical data API",
+      "link": "/guides/kraken-historical-data-api"
+    },
+    { text: 'Kraken Order Book API', link: '/guides/kraken-order-book-api' },
+    { text: 'Kraken Technical Indicators API', link: '/guides/kraken-technical-indicators-api' },
+    { text: 'Kraken Chart API', link: '/guides/kraken-chart-api' },
+    { text: 'Kraken React API', link: '/guides/kraken-react' },
+    { text: 'Kraken API key', link: '/guides/api-key' },
+    { text: 'Kraken MCP server', link: '/guides/kraken-mcp-server' },
+    {
+      "text": "Kraken margin trading API",
+      "link": "/guides/kraken-margin-api"
+    },
+    {
+      text: 'Kraken trading bot',
+      link: '/guides/kraken-trading-bot',
+    },
+    {
+      text: 'Kraken Spot API',
+      link: '/guides/kraken-spot-api',
+    },
+    { text: 'Kraken Price API', link: '/guides/kraken-price-api' },
+    { text: 'Kraken xStocks API', link: '/guides/kraken-xstocks-api' },
+    { text: 'Kraken Trading Pairs API', link: '/guides/kraken-trading-pairs-api' },
+    { text: 'Kraken Volume API', link: '/guides/kraken-volume-api' },
+    {
+      text: 'Kraken Futures API',
+      link: '/guides/kraken-futures-api',
+    },
+    { text: 'Kraken Account Balance API', link: '/guides/kraken-account-balance-api' },
+    { text: 'Kraken Staking API', link: '/guides/kraken-staking-api' },
+    { text: 'Kraken Positions API', link: '/guides/kraken-positions-api' },
+    { text: 'Kraken Trade History API', link: '/guides/kraken-trade-history-api' },
+    { text: 'Kraken Funding Rate API', link: '/guides/kraken-funding-rate-api' },
+    {
       text: 'Order management',
       link: '/guides/orders',
     },

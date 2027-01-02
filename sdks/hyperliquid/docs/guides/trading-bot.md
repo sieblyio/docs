@@ -1,7 +1,7 @@
 ---
-title: "Build a Hyperliquid trading bot in TypeScript"
+title: "Build a Hyperliquid trading bot in TypeScript: live orders and backtesting"
 titleTemplate: ":title | Siebly Docs"
-description: "Build a Hyperliquid trading bot in TypeScript with the @siebly/hyperliquid-api Hyperliquid API SDK. Stream BTC candles over WebSocket, act on a moving average crossover, and place Testnet orders, with a dry run by default."
+description: "Build a Hyperliquid trading bot in TypeScript with @siebly/hyperliquid-api. Backtest a strategy, run several perpetual markets over one WebSocket, monitor a dashboard and send Testnet or Mainnet orders."
 faq:
   - q: "How do I build a Hyperliquid trading bot in TypeScript?"
     a: "Install @siebly/hyperliquid-api, load recent candles with RestClient.getCandles(), subscribe to the candle stream with WebsocketClient, calculate your signal when a candle closes, and send orders with RestClient.submitLimitOrder() signed by an approved API wallet. Start in dry run mode, then on Testnet."
@@ -88,6 +88,84 @@ A fulfilled `submitLimitOrder()` call does not mean the order was accepted. The 
 
 See [rate limits](/guides/rate-limits) before you run several bots or markets from one address, and [production usage](/guides/production) for timeouts and recovery.
 
+## Run a Hyperliquid trading bot on several markets {#multi-market-bot}
+
+The [multi-market bot](#complete-multi-market-program) uses one WebSocket connection for up to 10 Hyperliquid perpetual markets. It can replay historical candles, simulate trades on live data and send signed orders. It saves its progress to a JSON file so that a restart does not act twice on the same candle. All modes default to Testnet. Add `--mainnet` to use Mainnet.
+
+Save the multi-market program as `hyperliquid-multi-market-bot.mts`. It uses Node.js 24 or later and needs only `@siebly/hyperliquid-api`.
+
+### Backtest a Hyperliquid trading bot {#backtest}
+
+```sh
+node hyperliquid-multi-market-bot.mts backtest --mainnet --coins BTC,ETH,SOL --interval 1h --bars 500 --csv backtest.csv --json backtest.json
+node hyperliquid-multi-market-bot.mts backtest --coins BTC --interval 15m --fast 5 --slow 20 --stop 0.02
+```
+
+The backtest reads closed candles with `getCandles()`. At the close of each candle, it calculates the moving averages used by the live bot. A crossover or stop calculated on one candle is simulated at the opening price of the next candle, with the `--slippage` allowance added to buys or subtracted from sells. Any position still open at the end is closed at the final candle's closing price.
+
+<<< @/../examples/hyperliquid-multi-market-bot.ts#signals
+
+| Report field | Meaning |
+| --- | --- |
+| `fills` | Number of simulated opening and closing fills |
+| `skipped` | Entries omitted because the order value was below 10 USDC or above `--max-exposure` |
+| `gaps` | Places where consecutive candles are more than one interval apart |
+| `turnover` | Sum of the values of all simulated fills, in USDC |
+| `closedPnl` | Change in value from simulated closed positions, in USDC |
+| `maxDrawdown` | Largest fall, in USDC, from a previous peak in simulated PnL, measured at candle closes and at the final close |
+
+Each market is backtested independently, so the historical report does not apply `--max-exposure` to the sum of all markets. The live run does. Historical results do not include funding payments or changes in liquidity. Write output files to new paths; the program refuses to overwrite an existing CSV or JSON file.
+
+### Start a multi-market dry run and dashboard {#multi-market-run}
+
+```sh
+node hyperliquid-multi-market-bot.mts run --coins BTC,ETH,SOL --interval 5m --notional 25 --max-exposure 75 --serve
+```
+
+Open `http://127.0.0.1:8787` to see the latest prices, the last processed candle, simulated positions and recent events. `/api/status` returns the same information as JSON. The dashboard listens on localhost and accepts only read requests. Use `--port` to change its port. This dry run needs no API wallet.
+
+On its first start, the bot downloads closed candles and records the latest one without trading on historical signals. When a candle closes, the WebSocket stream causes the bot to download recent candles again. A polling timer checks for missing closed candles up to three times per interval, and reconnection also refreshes the data.
+
+| Option | Default | Purpose |
+| --- | --- | --- |
+| `--coins` | `BTC,ETH,SOL` | Main Hyperliquid perpetual markets, up to 10 |
+| `--interval` | `5m` | Candle interval, from `1m` to `1d` |
+| `--fast`, `--slow` | `9`, `21` | Moving average periods |
+| `--notional` | `25` | Maximum value in USDC for a new position, before rounding the size down |
+| `--max-exposure` | `100` | Maximum combined value of positions allowed when opening a new one |
+| `--stop` | `0.03` | Close a position if a closed candle is 3% against its entry price; `0` disables this check |
+| `--slippage` | `0.005` | Price allowance for IOC orders, as a fraction |
+| `--state` | Based on network and mode | Path to the saved bot state |
+| `--seconds` | Runs until stopped | Stop automatically after this many seconds |
+
+Stops are checked only when a candle closes. They are not resting stop orders on Hyperliquid. For exchange-held protective orders, see [Hyperliquid stop-loss and take-profit orders](/guides/orders#hyperliquid-order-manager).
+
+### Send orders from the multi-market bot {#multi-market-orders}
+
+Create a separate API wallet for each bot and use an account or subaccount dedicated to that bot. The bot manages the positions it finds in the selected markets, including positions opened manually. Store the credentials in a private `.env` file, then run:
+
+```sh
+node --env-file=.env hyperliquid-multi-market-bot.mts run --coins BTC,ETH --interval 5m --notional 25 --max-exposure 50 --execute
+```
+
+`--execute` requires `HYPERLIQUID_ACCOUNT_ADDRESS` and `HYPERLIQUID_API_WALLET_KEY`. Sending orders on Mainnet requires both `--execute` and `--mainnet`. Keep signing keys on a protected server and give the API wallet an expiry. Use strict IP whitelists on servers and infrastructure wherever supported, and grant only the minimum permissions needed.
+
+The bot sizes each order from the IOC limit price and floors the quantity to the market's `szDecimals`. Before reversing a position, it sends a reduce-only order. If that order is rejected or only partly filled, the bot stops without opening the opposite position. When checking `--max-exposure` in order-sending mode, the bot includes all positions and the value of open orders on the main perpetual DEX. This multi-market program does not cancel existing orders.
+
+### Restart the bot and check interrupted orders {#multi-market-restart}
+
+The bot writes the processed candle and the client order ID to disk before submitting an order. If a request times out, the order remains in the state file as unresolved. Stop the bot and check that order with the same market, network and interval settings:
+
+```sh
+node --env-file=.env hyperliquid-multi-market-bot.mts check --coins BTC,ETH --interval 5m
+```
+
+Add `--mainnet` only if the original bot was sending Mainnet orders. The `check` command reads `HYPERLIQUID_ACCOUNT_ADDRESS` and looks up unresolved orders without needing the API wallet key. It never sends a replacement order. If Hyperliquid cannot find the order, inspect the account's open orders and trade history before changing the state file.
+
+On restart, the bot checks the latest closed candle only if it has not already processed it. It skips a candle that closed more than two intervals ago. Use a different `--state` path when changing markets, intervals, moving average periods or stop settings. A lock file prevents two processes from using the same state file. After a forced termination, confirm that the process has stopped before deleting a remaining `.lock` file.
+
+Dry-run positions are also saved. To start a new simulation, choose another state file or delete the old dry-run state while the bot is stopped.
+
 ## Frequently asked questions
 
 ### How do I build a Hyperliquid trading bot in TypeScript?
@@ -105,9 +183,27 @@ Reading candles and streaming updates needs no credentials. Placing or cancellin
 ## Where to go next
 
 - [Hyperliquid API SDK quickstart](/getting-started)
+- [Build a Hyperliquid grid trading bot](/guides/hyperliquid-grid-bot)
 - [Place and cancel Hyperliquid orders](/guides/orders)
+- [Generate and rotate Hyperliquid API wallets](/guides/api-key#rotate-api-wallet)
 - [WebSocket streams](/guides/websockets)
 - [Is there a Hyperliquid TypeScript SDK?](/faq/is-there-a-hyperliquid-typescript-sdk)
 - [How do I use the Hyperliquid API in Node.js?](/faq/how-do-i-use-the-hyperliquid-api-in-nodejs)
 - [Use the Siebly SDKs from an MCP server or AI agent](/guides/mcp-server)
+- [TradingView webhook alerts to crypto exchange orders](/guides/tradingview-webhook)
+- [Crypto trading bot in TypeScript across 10 exchanges](https://docs.siebly.com/binance/guides/crypto-trading-bot-typescript.html)
+- [Build a Hyperliquid Telegram bot](/guides/hyperliquid-telegram-bot)
+- [Hyperliquid API and SDK overview on Siebly](https://siebly.io/)
 - [Hyperliquid SDK overview on Siebly.com](https://siebly.com/sdk/hyperliquid/)
+
+## More Hyperliquid and cross-exchange documentation
+
+Browse [all cross-exchange guides by task](https://docs.siebly.com/binance/guides/crypto-exchange-api-typescript.html#cross-exchange-guides).
+
+## Complete multi-market Hyperliquid trading bot program {#complete-multi-market-program}
+
+<<< @/../examples/hyperliquid-multi-market-bot.ts
+
+## Claude Code crypto trading bot {#claude-code-crypto-trading-bot}
+
+To set up a Claude Code project and run a paper trading bot on Hyperliquid and nine other exchanges, see the [Claude Code trading bot guide](/guides/claude-code-crypto-trading-bot).

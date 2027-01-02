@@ -1,6 +1,7 @@
 import { cp, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { canonicalBase } from '../shared/docs-urls.mjs';
+import { crossExchangeGroups, crossExchangeHub } from '../shared/cross-exchange-navigation.mjs';
 import { root, ids, catalogue } from './context.mjs';
 import { analyticsAttributes, context7WidgetAttributes, searchConsoleFile } from '../shared/site-services.mjs';
 
@@ -24,6 +25,14 @@ export async function assemblePortal(out, manifest) {
     const sdk = manifest.sdks[id];
     return `<a class="sdk-card" href="${base}${id}/"><div class="card-top"><span class="sdk-icon">${sdk.name[0]}</span><span class="version">v${escape(sdk.version)}</span></div><h2>${escape(sdk.name)}</h2><code>${escape(sdk.packageName)}</code><p>Quickstart, usage guides and API reference.</p><span class="card-link">Read documentation <span aria-hidden="true">→</span></span></a>`;
   }).join('\n');
+  const visibleGuide = (guide) => listed.includes(guide.sdk);
+  const guidePath = (guide) => guide.sdk + '/guides/' + guide.slug + '.html';
+  const guideGroups = crossExchangeGroups.map(group => {
+    const guides = group.guides.filter(visibleGuide);
+    if (!guides.length) return '';
+    return '<div><h3>' + escape(group.text) + '</h3><ul>' + guides.map(guide =>
+      '<li><a href="' + escape(base + guidePath(guide)) + '">' + escape(guide.link) + '</a></li>').join('') + '</ul></div>';
+  }).join('');
   const sdkNames = listed.map((id) => manifest.sdks[id].name).join(', ');
   const portalTitle = 'Crypto Exchange API SDKs for JavaScript and TypeScript | Siebly Docs';
   const portalDescription = `Open-source crypto exchange API SDK documentation for JavaScript and TypeScript across ${sdkNames}. Install a package, connect REST and WebSocket APIs, and explore the reference.`;
@@ -54,10 +63,20 @@ export async function assemblePortal(out, manifest) {
       }),
     },
   };
+  const guideList = [crossExchangeHub, ...crossExchangeGroups.flatMap(group => group.guides)].filter(visibleGuide);
+  portalSchema.hasPart = {
+    '@type': 'ItemList',
+    name: 'Crypto exchange API guides for 10 exchanges',
+    numberOfItems: guideList.length,
+    itemListElement: guideList.map((guide, index) => ({
+      '@type': 'ListItem', position: index + 1, name: guide.text,
+      url: new URL(guidePath(guide), site).href,
+    })),
+  };
   const seo = manifest.indexable
     ? `<link rel="canonical" href="${escape(site.href)}"><meta property="og:type" content="website"><meta property="og:title" content="${escape(portalTitle)}"><meta property="og:description" content="${escape(portalDescription)}"><meta property="og:url" content="${escape(site.href)}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escape(portalTitle)}"><meta name="twitter:description" content="${escape(portalDescription)}"><script type="application/ld+json">${JSON.stringify(portalSchema)}</script>`
     : '';
-  await writeFile(path.join(out, 'index.html'), `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(portalTitle)}</title><meta name="description" content="${escape(portalDescription)}"><meta name="robots" content="${manifest.indexable ? 'index,follow' : 'noindex,nofollow'}">${seo}${analytics}${widget}<link rel="icon" href="${base}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${base}portal.css"></head><body><header><a href="${base}" aria-label="Siebly documentation home"><picture><source media="(prefers-color-scheme: dark)" srcset="${base}brand/siebly-wordmark-dark.svg"><img src="${base}brand/siebly-wordmark-light.svg" alt="Siebly" width="98" height="28"></picture></a><nav><a href="https://siebly.com/">Siebly.com ↗</a><a href="https://siebly.io/">Siebly.io ↗</a><a href="https://github.com/sieblyio">GitHub ↗</a></nav></header><main><p class="eyebrow">DEVELOPER DOCUMENTATION</p><h1>Crypto Exchange API SDKs for JavaScript &amp; TypeScript</h1><p class="intro">Connect to exchange REST APIs and WebSockets.<br>Choose your SDK to get started.</p><div class="sdk-grid">${cards}</div><section><h2>Examples and support</h2><div class="resources"><a href="https://siebly.io/examples">Browse examples ↗</a><a href="https://siebly.io/support">Get support ↗</a><a href="${base}binance/guides/crypto-exchange-api-typescript.html">Crypto exchange APIs in TypeScript</a><a href="${base}hyperliquid/guides/mcp-server.html">Crypto MCP server and AI agents</a></div></section></main><footer>Built by Siebly. Open source SDKs for exchange APIs.</footer></body></html>`);
+  await writeFile(path.join(out, 'index.html'), `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(portalTitle)}</title><meta name="description" content="${escape(portalDescription)}"><meta name="robots" content="${manifest.indexable ? 'index,follow' : 'noindex,nofollow'}">${seo}${analytics}${widget}<link rel="icon" href="${base}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${base}portal.css"></head><body><header><a href="${base}" aria-label="Siebly documentation home"><picture><source media="(prefers-color-scheme: dark)" srcset="${base}brand/siebly-wordmark-dark.svg"><img src="${base}brand/siebly-wordmark-light.svg" alt="Siebly" width="98" height="28"></picture></a><nav><a href="https://siebly.com/">Siebly.com ↗</a><a href="https://siebly.io/">Siebly.io ↗</a><a href="https://github.com/sieblyio">GitHub ↗</a></nav></header><main><p class="eyebrow">DEVELOPER DOCUMENTATION</p><h1>Crypto Exchange API SDKs for JavaScript &amp; TypeScript</h1><p class="intro">Connect to exchange REST APIs and WebSockets.<br>Choose your SDK to get started.</p><div class="sdk-grid">${cards}</div><section id="cross-exchange-guides"><h2>Crypto exchange API guides for 10 exchanges</h2><p><a href="${base}binance/guides/crypto-exchange-api-typescript.html">Crypto exchange APIs in TypeScript</a>: read BTC prices from Hyperliquid and nine other exchanges in one program.</p><div class="guide-grid">${guideGroups}</div></section><section><h2>Examples and support</h2><div class="resources"><a href="https://siebly.io/examples">Browse examples ↗</a><a href="https://siebly.io/support">Get support ↗</a></div></section></main><footer>Built by Siebly. Open source SDKs for exchange APIs.</footer></body></html>`);
   await writeFile(path.join(out, '404.html'), `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Page not found | Siebly Docs</title>${analytics}${widget}<link rel="stylesheet" href="${base}portal.css"></head><body data-docs-not-found><main><h1>Page not found</h1><p>Choose an SDK to find its guides and API reference.</p><a href="${base}">All SDK documentation</a></main></body></html>`);
   await writeFile(path.join(out, '.nojekyll'), '');
   if (manifest.indexable) {
@@ -102,5 +121,9 @@ async function llmsIndex(out, manifest, site) {
     sections.push('', `## ${sdk.name}`, '');
     for (const url of guides) sections.push(`- [${await pageTitle(url)}](${url})`);
   }
+  const crossGuides = [crossExchangeHub, ...crossExchangeGroups.flatMap(group => group.guides)]
+    .filter(guide => manifest.sdks[guide.sdk]);
+  lines.push('', '## Cross-exchange guides', '',
+    ...crossGuides.map(guide => '- [' + guide.text + '](' + new URL(guide.sdk + '/guides/' + guide.slug + '.html', site).href + ')'));
   return [...lines, ...sections].join('\n') + '\n';
 }

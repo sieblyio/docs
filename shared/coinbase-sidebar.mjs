@@ -41,6 +41,7 @@ export function coinbaseSidebar(sdk, groups) {
           { text: 'Shared WebSocket client', link: '/api/classes/WebsocketClient' },
         ]),
       ] },
+      groups.find(group => group.text === 'Guides for 10 exchanges'),
       { text: 'SDK resources', items: [
         ...(product.slug === 'exchange' ? [
           { text: 'Exchange sandbox', link: '/guides/testing-environments#exchange-sandbox' },

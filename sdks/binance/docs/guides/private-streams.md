@@ -79,3 +79,5 @@ The 60-second timer and Ctrl+C/SIGTERM end this demonstration explicitly. Closin
 To stop just a user data subscription while keeping a connection, await `unsubscribeUserDataStream(WS_KEY_MAP.mainWSAPI)`. To end all connections owned by this API client, call `disconnectAll()`. This example uses a dedicated client, so it closes all its connections. Remove application timers and signal listeners during shutdown.
 
 [Order management](/guides/orders) · [WebSocket API client reference](/api/classes/WebsocketAPIClient) · [Binance subscription methods](https://developers.binance.com/docs/binance-spot-api-docs/websocket-api/user-data-stream-requests)
+
+For a Testnet or Demo Trading account, see [stream Binance Testnet order books and account updates](/guides/testing-environments#binance-test-websocket).

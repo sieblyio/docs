@@ -7,6 +7,8 @@ description: "Authenticate to the Hyperliquid API with the SDK. Use an API walle
 
 Public market data and account queries do not require a signature. Exchange actions, such as placing or cancelling an order, require a private key or signer.
 
+For a complete first integration, follow the [Hyperliquid API guide](/guides/hyperliquid-api-nodejs), or start with the [Hyperliquid TypeScript and JavaScript SDK overview](/).
+
 ## Read account state
 
 Set `accountAddress` to query an account without configuring a signer. This example reads its perpetual positions.
@@ -59,3 +61,11 @@ Pass `signer` instead of `privateKey` to supply a [`HyperliquidSigner`](/api/int
 ## Next steps
 
 [Place and cancel an order](/guides/orders), or [subscribe to account order updates](/guides/private-streams).
+
+To collect Hyperliquid balances together with balances from other exchanges, see [the crypto portfolio API guide](/guides/crypto-portfolio-api).
+
+Use the [API wallet manager](/guides/api-key#manage-api-wallets) to generate, approve and rotate Hyperliquid API wallets in TypeScript.
+
+For a frontend that signs with each user's own wallet, see [Hyperliquid browser trading app](/guides/hyperliquid-browser-trading).
+
+To check Hyperliquid API wallets alongside API keys on nine other exchanges, see [crypto exchange API authentication for 10 exchanges](/guides/crypto-exchange-api-authentication).

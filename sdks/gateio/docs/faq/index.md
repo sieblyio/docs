@@ -37,7 +37,7 @@ Pass a connection key such as `spotV4` or `perpFuturesUSDTV4` as the second argu
 
 ## [How do I authenticate Gate.io API requests in Node.js?](/guides/authentication)
 
-Configure your API key and secret, and the SDK signs private calls. Keep both server-side, apply strict IP whitelists, and grant only the minimum permissions required.
+Configure your API key and secret, and the SDK signs private calls. Keep both server-side, apply strict IP whitelists, and grant only the minimum permissions required. See the [Gate.io API key guide](/guides/api-key) to create a restricted key and check its permissions before deploying.
 
 ## [How do I place and cancel Gate.io orders in Node.js?](/faq/how-do-i-place-and-cancel-gateio-orders-in-nodejs)
 

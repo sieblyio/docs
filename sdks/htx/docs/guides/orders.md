@@ -32,3 +32,11 @@ Batch requests can contain accepted and rejected items. Check each item's result
 Futures orders use different contract quantities, account modes and method families. Start from the relevant [FuturesClient method](/api/classes/FuturesClient), not a Spot request with renamed fields.
 
 [Private account updates](/guides/private-streams) · [Error handling](/guides/errors) · [Testing without orders](/guides/testing-environments#test-without-placing-orders)
+
+## HTX orders in trading bots and cross-exchange programs
+
+- [Place, check and cancel crypto orders](https://docs.siebly.com/hyperliquid/guides/crypto-trading-api.html)
+- [List crypto trading pairs and map symbols](https://docs.siebly.com/hyperliquid/guides/crypto-trading-pairs-api.html)
+- [Build a crypto trading bot for 10 exchanges](https://docs.siebly.com/binance/guides/crypto-trading-bot-typescript.html)
+- [Connect TradingView webhooks to crypto exchanges](https://docs.siebly.com/hyperliquid/guides/tradingview-webhook.html)
+- [Build an AI crypto trading bot](https://docs.siebly.com/hyperliquid/guides/ai-crypto-trading-bot.html)

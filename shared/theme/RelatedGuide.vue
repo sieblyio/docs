@@ -15,6 +15,7 @@ const usage = computed(() => page.value.relativePath.includes('Websocket')
       <li><a :href="withBase(usage.href)">{{ usage.title }}</a></li>
       <li><a :href="withBase('/guides/errors.html')">Error handling</a></li>
       <li><a :href="withBase('/guides/troubleshooting.html')">Troubleshooting</a></li>
+      <li v-if="sdk.repository === 'https://github.com/sieblyio/hyperliquid-api'"><a :href="withBase('/')">Hyperliquid TypeScript and JavaScript SDK</a></li>
       <li><a :href="sdk.tutorial">{{ sdk.name }} tutorial on Siebly.io ↗</a></li>
     </ul>
   </nav>

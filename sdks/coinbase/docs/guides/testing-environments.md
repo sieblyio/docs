@@ -35,4 +35,6 @@ The SDK does not configure sandboxes for App, Prime, legacy Commerce or Advanced
 
 <!--@include: @/.vitepress/shared/testing/limits.md-->
 
+The [Coinbase Advanced Trade API guide](/guides/coinbase-advanced-trade-api) includes a program that reads sandbox accounts, orders and fills and triggers a mock preview error.
+
 [Configuration](/guides/configuration) · [Authentication](/guides/authentication) · [Production usage](/guides/production)

@@ -312,6 +312,63 @@ export default {
   ],
   "guides": [
     {
+      "text": "Complete Binance API guide",
+      "link": "/guides/binance-api-nodejs"
+    },
+    {
+      "text": "Binance SDK migration",
+      "link": "/guides/binance-sdk-migration"
+    },
+    {
+      "text": "Crypto exchange npm migration",
+      "link": "/guides/crypto-exchange-npm-migration"
+    },
+    {
+      "text": "Binance Earn and Staking API",
+      "link": "/guides/binance-earn-api"
+    },
+    {
+      "text": "Binance Margin API",
+      "link": "/guides/binance-margin-api"
+    },
+    {
+      "text": "Binance Spot API",
+      "link": "/guides/binance-spot-api"
+    },
+    { text: 'Binance Price API', link: '/guides/binance-price-api' },
+    { text: 'Binance Trading Pairs API', link: '/guides/binance-trading-pairs-api' },
+    { text: 'Binance Volume API', link: '/guides/binance-volume-api' },
+    {
+      "text": "Binance historical data API",
+      "link": "/guides/binance-historical-data-api"
+    },
+    {
+      "text": "Binance Convert API",
+      "link": "/guides/binance-convert-api"
+    },
+    {
+      "text": "Crypto long/short ratio API",
+      "link": "/guides/crypto-long-short-ratio-api"
+    },
+    {
+      "text": "Binance open interest API",
+      "link": "/guides/binance-open-interest-api"
+    },
+    {
+      "text": "Binance Order Book API",
+      "link": "/guides/binance-order-book-api"
+    },
+    { text: 'Binance Technical Indicators API', link: '/guides/binance-technical-indicators-api' },
+    { text: 'Binance Chart API', link: '/guides/binance-chart-api' },
+    { text: 'Binance Next.js API', link: '/guides/binance-nextjs' },
+    { text: 'Binance React API', link: '/guides/binance-react' },
+    { text: 'Binance MCP server', link: '/guides/binance-mcp-server' },
+    { text: 'Binance Candlestick Patterns API', link: '/guides/binance-candlestick-patterns-api' },
+    {
+      "text": "Binance Funding Rate API",
+      "link": "/guides/binance-funding-rate-api"
+    },
+    {
       "text": "API key setup",
       "link": "/guides/api-key"
     },
@@ -323,6 +380,11 @@ export default {
       "text": "Futures API",
       "link": "/guides/futures-api"
     },
+    { text: 'Binance Account Balance API', link: '/guides/binance-account-balance-api' },
+    { text: 'Binance Positions API', link: '/guides/binance-positions-api' },
+    { text: 'Binance Trade History API', link: '/guides/binance-trade-history-api' },
+    { text: 'Binance Order History API', link: '/guides/binance-order-history-api' },
+    { text: 'Binance Deposits and Withdrawals API', link: '/guides/binance-deposits-withdrawals-api' },
     {
       "text": "USD-M futures order management",
       "link": "/guides/usdm-orders"
@@ -342,6 +404,22 @@ export default {
     {
       "text": "Crypto exchange APIs in TypeScript",
       "link": "/guides/crypto-exchange-api-typescript"
+    },
+    {
+      "text": "Binance trading bot",
+      "link": "/guides/binance-trading-bot"
+    },
+    {
+      "text": "Binance Futures trading bot",
+      "link": "/guides/binance-futures-trading-bot"
+    },
+    {
+      "text": "TradingView Binance API",
+      "link": "/guides/binance-tradingview-webhook"
+    },
+    {
+      "text": "Crypto trading bot in TypeScript",
+      "link": "/guides/crypto-trading-bot-typescript"
     }
   ]
 };
